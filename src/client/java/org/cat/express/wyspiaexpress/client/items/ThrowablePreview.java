@@ -1,5 +1,6 @@
 package org.cat.express.wyspiaexpress.client.items;
 
+import dev.doctor4t.wathe.cca.WorldBlackoutComponent;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
@@ -123,9 +124,11 @@ public final class ThrowablePreview {
 
     public static boolean shouldHighlight(PlayerEntity target) {
         var client = MinecraftClient.getInstance();
+        var player = client.player;
         return blastPreview != null && previewItem(client) != null
                 && blastPreview.targets().contains(target.getUuid())
-                && !target.isInvisibleTo(client.player) && !GameUtil.isObscuredBySmoke(client.player, target);
+                && !WorldBlackoutComponent.KEY.get(player.getWorld()).isBlackoutActive()
+                && !GameUtil.isObscuredBySmoke(player, target) && !target.isInvisibleTo(player);
     }
 
     public static boolean hasGrenadePreview() {
