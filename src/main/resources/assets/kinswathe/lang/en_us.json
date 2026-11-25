@@ -1,7 +1,7 @@
 {
 
   "item.kinswathe.blowgun.tooltip": "Point, right-click and shoot\nTarget that be shooted will be poisoned",
-  "item.kinswathe.capture_device.tooltip": "Right-click to place down on floors\nTrap passing player and inform the user\nCapture Device will automatically disappear after a period of time\nInvisible to other players except Technicians, both placed and in hand\nTechnicians can see all trapped players",
+  "item.kinswathe.capture_device.tooltip": "Right-click to place down on floors\nTrap passing player and inform the user\nCapture Device will automatically disappear after a period of time\nPlaced Capture Devices are invisible to other players except Technicians\nTechnicians can see all trapped players",
   "item.kinswathe.dream_imprint.tooltip": "Use on a player to protect one extra hit of life\nOnce the protection is used, it will give 1 progress to the amount of delusion needed\nSingle use",
   "item.kinswathe.hunting_knife.tooltip": "Right-click, hold for a second and get close to your victim\nCompared to Knife, it has a longer holding-time\nIf stop holding after sprinting, two times holding-time cooldown\nAttack to knock back / push a player (no cooldown)",
   "item.kinswathe.knockout_drug.tooltip": "Use on a player to daze it for 20 seconds\nThe affected player will follow you\nUse sneaking key to release it\nSingle use",

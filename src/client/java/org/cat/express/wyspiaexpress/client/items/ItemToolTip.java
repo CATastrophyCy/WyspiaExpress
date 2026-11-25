@@ -3,17 +3,36 @@ package org.cat.express.wyspiaexpress.client.items;
 import dev.doctor4t.ratatouille.util.TextUtils;
 import dev.doctor4t.wathe.client.util.WatheItemTooltips;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.LoreComponent;
 import net.minecraft.entity.player.ItemCooldownManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.cat.express.wyspiaexpress.util.ItemUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class ItemToolTip {
+
+    public static void addHandVisibilityTip(ItemStack stack, List<Text> tooltip) {
+        if (!ItemUtil.isHiddenInHand(stack)) return;
+        var tip = Text.translatable("tip.wyspiaexpress.items.hidden_in_hand").formatted(Formatting.AQUA);
+        tooltip.remove(tip);
+        if (stack.isOf(KinsWatheItems.PHONE)) {
+            var lore = stack.getOrDefault(DataComponentTypes.LORE, LoreComponent.DEFAULT).styledLines();
+            int firstReveal = lore.size() > 1 ? tooltip.indexOf(lore.get(1)) : -1;
+            if (firstReveal >= 0) {
+                tooltip.add(firstReveal, tip);
+                return;
+            }
+        }
+        tooltip.add(tip);
+    }
 
     public static void addItemtip(@NotNull Item item, @NotNull ItemStack itemStack, @NotNull List<Text> list) {
         if (itemStack.isOf(item)) {

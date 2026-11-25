@@ -12,7 +12,10 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(HeldItemFeatureRenderer.class)
 public class ItemHandViewMixin {
 
-    @WrapOperation(method = "render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getMainHandStack()Lnet/minecraft/item/ItemStack;"))
+    @WrapOperation(method = "render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/entity/LivingEntity;FFFFFF)V", at = {
+            @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getMainHandStack()Lnet/minecraft/item/ItemStack;"),
+            @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getOffHandStack()Lnet/minecraft/item/ItemStack;")
+    })
     private ItemStack wyspiaexpress$view(LivingEntity instance, Operation<ItemStack> original)  {
         return ItemUtil.getVisibleHandStack(original.call(instance));
     }

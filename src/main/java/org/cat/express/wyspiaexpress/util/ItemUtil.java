@@ -123,8 +123,15 @@ public final class ItemUtil {
     }
 
     public static ItemStack getVisibleHandStack(ItemStack stack) {
+        return isHiddenInHand(stack) ? ItemStack.EMPTY : stack;
+    }
+
+    public static boolean isHiddenInHand(ItemStack stack) {
+        if (stack.isOf(WatheItems.NOTE) || stack.isOf(KinsWatheItems.CAPTURE_DEVICE) || stack.isOf(KinsWatheItems.PILL)) {
+            return true;
+        }
         var config = WyspiaExpressItems.ITEMS_BASIC_CONFIG.get(stack.getItem());
-        return config != null && !config.renderItemOnHand() ? ItemStack.EMPTY : stack;
+        return config != null && !config.renderItemOnHand();
     }
     public static boolean isHoldingItem(PlayerEntity viewer, LivingEntity entity, Item item) {
         ItemStack psychosisItem = PlayerMoodComponent.KEY.get(viewer).getPsychosisItems().get(entity.getUuid());

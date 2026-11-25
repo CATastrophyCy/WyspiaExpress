@@ -118,6 +118,8 @@
 
   "tip.wyspiaexpress.ability.morphling": "Press %s to cancel disguise",
 
+  "tip.wyspiaexpress.items.hidden_in_hand": "Invisible to other players while held",
+
   "tip.wyspiaexpress.items.megaphone": "A body has been reported!",
   "tip.wyspiaexpress.items.megaphone_spectator": "A body has been reported by %s!",
 
@@ -157,7 +159,7 @@
   "item.wyspiaexpress.smoke_bomb.tooltip": "Just like a grenade!\nCreates a large smoke area and \nslows down players caught within the explosion\nThe smoke area will linger and continue to slow down players",
 
   "item.wyspiaexpress.tape": "Tape",
-  "item.wyspiaexpress.tape.tooltip": "Use on another player to silence their pathetic cries\nSilenced players will suffocate if left outside for too long\nInvisible in hand\nMuzzled players will provide passive coin income for Morphling",
+  "item.wyspiaexpress.tape.tooltip": "Use on another player to silence their pathetic cries\nSilenced players will suffocate if left outside for too long\nMuzzled players will provide passive coin income for Morphling",
 
   "item.wyspiaexpress.tp_ready": "Teleport to Ready Area",
 
