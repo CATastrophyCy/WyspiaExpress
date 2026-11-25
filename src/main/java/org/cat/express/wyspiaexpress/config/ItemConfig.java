@@ -15,6 +15,9 @@ public class ItemConfig {
 
 
     // mine
+    @Comment("Configuration for LOVERS_PHONE")
+    public PhoneConfig loversPhoneConfig = new PhoneConfig();
+
     @Comment("Configuration for FAKE_REVOLVER")
     public FakeRevolverConfig fakeRevolverConfig = new FakeRevolverConfig();
 
@@ -60,6 +63,9 @@ public class ItemConfig {
     public FakeKnifeConfig fakeKnifeConfig = new FakeKnifeConfig();
 
     // kin's wathe
+    @Comment("Configuration for PHONE")
+    public PhoneConfig phoneConfig = new PhoneConfig();
+
     @Comment("Configuration for HUNTING_KNIFE")
     public HuntingKnifeConfig huntingKnifeConfig = new HuntingKnifeConfig();
 
@@ -92,6 +98,11 @@ public class ItemConfig {
 
 
     // mine
+    public static class PhoneConfig {
+        @Comment("Basic item configuration")
+        public ItemBasicConfig basic = new ItemBasicConfig();
+    }
+
     public static class FakeRevolverConfig{
         @Comment("Basic item configuration")
         public ItemBasicConfig basic = new ItemBasicConfig();

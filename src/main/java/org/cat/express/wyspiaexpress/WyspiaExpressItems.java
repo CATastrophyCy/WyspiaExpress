@@ -66,6 +66,7 @@ public class WyspiaExpressItems {
     }, "cooldown_refresher");
     public static void registerItemConfig(){
         // custom items
+        ITEMS_BASIC_CONFIG.put(LOVERS_PHONE, WyspiaExpress.ITEMS_CONFIG.itemConfig.loversPhoneConfig.basic);
         ITEMS_BASIC_CONFIG.put(FAKE_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.fakeRevolverConfig.basic);
         ITEMS_BASIC_CONFIG.put(MEGAPHONE, WyspiaExpress.ITEMS_CONFIG.itemConfig.megaphoneConfig.basic);
         ITEMS_BASIC_CONFIG.put(OUTLAW_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.outlawRevolverConfig.basic);
@@ -84,6 +85,7 @@ public class WyspiaExpressItems {
         ITEMS_BASIC_CONFIG.put(ModItems.FAKE_KNIFE, WyspiaExpress.ITEMS_CONFIG.itemConfig.fakeKnifeConfig.basic);
 
         // kin's wathe
+        ITEMS_BASIC_CONFIG.put(KinsWatheItems.PHONE, WyspiaExpress.ITEMS_CONFIG.itemConfig.phoneConfig.basic);
         ITEMS_BASIC_CONFIG.put(KinsWatheItems.HUNTING_KNIFE, WyspiaExpress.ITEMS_CONFIG.itemConfig.huntingKnifeConfig.basic);
         ITEMS_BASIC_CONFIG.put(KinsWatheItems.POISON_INJECTOR, WyspiaExpress.ITEMS_CONFIG.itemConfig.poisonInjectorConfig.basic);
         ITEMS_BASIC_CONFIG.put(KinsWatheItems.BLOWGUN, WyspiaExpress.ITEMS_CONFIG.itemConfig.blowgunConfig.basic);
