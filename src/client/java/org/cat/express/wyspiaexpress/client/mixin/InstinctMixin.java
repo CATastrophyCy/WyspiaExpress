@@ -7,6 +7,7 @@ import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.client.WatheClient;
+import dev.doctor4t.wathe.entity.NoteEntity;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.client.MinecraftClient;
@@ -45,6 +46,8 @@ public abstract class InstinctMixin {
     private static int wyspiaexpress$filterInstinctHighlights(Entity target, Operation<Integer> original) {
         PlayerEntity player = MinecraftClient.getInstance().player;
         if(WatheClient.isPlayerSpectatingOrCreative()) return original.call(target);
+
+        if (target instanceof NoteEntity && WyspiaExpress.RULES_CONFIG.hideNotesFromInstinct()) return -1;
         if (GameUtil.isObscuredBySmoke(player, target)) {
             return -1;
         }

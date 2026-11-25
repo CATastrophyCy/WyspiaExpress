@@ -94,6 +94,9 @@ public class RulesConfigModel {
     @Comment("Enable killer having role color instinct on killer-aligned neutrals")
     public boolean killerSpecialInstinct = false;
 
+    @Comment("Hide notes from instinct except for spectators")
+    public boolean hideNotesFromInstinct = true;
+
     @Comment("Killer instinct brightness. 0 keeps normal darkness, 1 matches spectators")
     @ConfigRange(min = 0, max = 1)
     public double killerInstinctBrightness = 0.4;
