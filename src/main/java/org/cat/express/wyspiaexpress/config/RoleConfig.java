@@ -174,6 +174,10 @@ public class RoleConfig {
         @Comment("Amount of cumulative time, in ticks, it takes to convert a player")
         public int conversionTime = 600;
 
+        @Comment("How much conversion you gain from killing a Cultist. 0.5 = half")
+        @ConfigRange(min = 0, max = 1)
+        public double cultistDeathConversion;
+
         @Comment("Conversion range, in blocks")
         public double conversionRange = 3.0;
 

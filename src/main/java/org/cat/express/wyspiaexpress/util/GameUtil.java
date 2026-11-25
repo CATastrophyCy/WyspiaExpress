@@ -179,6 +179,9 @@ public final class GameUtil {
             LoversComponent.KEY.get(serverWorld).onDeath(victim);
 
             if (killer == null) return;
+            if (component.isRole(victim, WyspiaExpressRoles.CULTIST)) {
+                PlayerCultistComponent.KEY.get(killer).onCultistKilled(component);
+            }
             // remove phantom invisibility depending on the config
             if (component.isRole(killer, Noellesroles.PHANTOM) && WyspiaExpress.ROLES_CONFIG.roleConfig.noellesRoles.phantomConfig.loseInvisibilityWhenKill()) {
                 if (deathReason != null) {

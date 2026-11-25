@@ -19,22 +19,23 @@ import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Collection;
 
 public class PlayerCultistComponent implements AutoSyncedComponent, ServerTickingComponent{
     public static final ComponentKey<PlayerCultistComponent> KEY = ComponentRegistry.getOrCreate(Identifier.of(WyspiaExpress.MOD_ID, "player_cultist_component"),
             PlayerCultistComponent.class);
     private final PlayerEntity player;
-    GameWorldComponent gameWorldComponent;
     private int conversionTick;
     public PlayerCultistComponent(@NotNull PlayerEntity player) {
         this.player = player;
-        this.gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
     }
     @Override
     public void serverTick() {
 
         var config = WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig;
+        var gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
         if(gameWorldComponent.isRole(this.player, WyspiaExpressRoles.CULT_LEADER)
                 && gameWorldComponent.isRunning()
                 && GameFunctions.isPlayerAliveAndSurvival(this.player)
@@ -46,31 +47,50 @@ public class PlayerCultistComponent implements AutoSyncedComponent, ServerTickin
                     PlayerLookup.around(player.getServerWorld(), player.getPos(), config.conversionRange());
 
             for (ServerPlayerEntity other : nearby) {
-                if (other == player || GameFunctions.isPlayerSpectatingOrCreative(other)
-                        || other.isInvisible() || gameWorldComponent.isRole(other, WyspiaExpressRoles.CULTIST) ) continue;
-
                 PlayerCultistComponent otherPlayer = PlayerCultistComponent.KEY.get(other);
-                if(!otherPlayer.isConverted()) {
-                    otherPlayer.conversionTick++;
-                    if(otherPlayer.isConverted()) {
-                        otherPlayer.forceSync();
-                        player.playSoundToPlayer(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 0.7f, 1.0f);
-                        ShopUtil.addCoin(player,config.conversionReward());
-                    }
-                    else otherPlayer.sync();
+                if (other == player || !otherPlayer.canGainConversion(gameWorldComponent)) continue;
+                if (otherPlayer.addConversion(1)) {
+                    otherPlayer.forceSync();
+                    player.playSoundToPlayer(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 0.7f, 1.0f);
+                    ShopUtil.addCoin(player, config.conversionReward());
+                } else {
+                    otherPlayer.sync();
                 }
-
             }
         }
+    }
+    public void onCultistKilled(GameWorldComponent game) {
+        var config = WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig;
+
+        if (!config.enableConversion() || !game.isRunning()
+                || game.isRole(player, WyspiaExpressRoles.CULT_LEADER) || !canGainConversion(game)) return;
+        int ticks = BigDecimal.valueOf(config.cultistDeathConversion())
+                .multiply(BigDecimal.valueOf(conversionTime())).setScale(0, RoundingMode.CEILING).intValueExact();
+        if(ticks <= 0 ) return;
+        addConversion(ticks);
+        forceSync();
+    }
+
+    private boolean canGainConversion(GameWorldComponent game) {
+        return GameFunctions.isPlayerAliveAndSurvival(player) && !player.isInvisible()
+                && !game.isRole(player, WyspiaExpressRoles.CULTIST) && !isConverted();
+    }
+
+    private boolean addConversion(int ticks) {
+        conversionTick += Math.min(ticks, conversionTime() - conversionTick);
+        return isConverted();
     }
     public int getConversionTick() {
         return this.conversionTick;
     }
+    private static int conversionTime() {
+        return Math.max(1, WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig.conversionTime());
+    }
     public double getConversionProgress(){
-        return (double) this.conversionTick / WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig.conversionTime();
+        return (double) conversionTick / conversionTime();
     }
     public boolean isConverted(){
-        return this.conversionTick > WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig.conversionTime();
+        return conversionTick >= conversionTime();
     }
     public void sync() {
         // sync only takes effect every second or if its 0
@@ -92,6 +112,6 @@ public class PlayerCultistComponent implements AutoSyncedComponent, ServerTickin
     }
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
-        this.conversionTick = tag.contains("tick") ? tag.getInt("tick") : 0;
+        this.conversionTick = tag.getInt("tick");
     }
 }

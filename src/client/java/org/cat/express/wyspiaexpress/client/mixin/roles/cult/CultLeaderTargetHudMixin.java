@@ -10,7 +10,6 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import org.BsXinQin.kinswathe.KinsWatheRoles;
-import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.client.WyspiaexpressClient;
 import org.cat.express.wyspiaexpress.client.roles.TargetAbilityUtil;
@@ -45,8 +44,7 @@ public abstract class CultLeaderTargetHudMixin {
                 targetInfo = Text.translatable("hud.wyspiaexpress.cult_leader.target").styled(
                         style -> style.withColor(WyspiaExpressRoles.CULT_LEADER.color()))
                         .append(Text.literal(" [ " +
-                                        (int) (((float) targetCultistComponent.getConversionTick() /
-                                                (WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig.conversionTime())) * 100) + "% ]")
+                                        (int) (targetCultistComponent.getConversionProgress() * 100) + "% ]")
                                 .styled(style -> style.withColor(Color.GREEN.getRGB())));
             } else {
                 targetInfo = Text.translatable("hud.wyspiaexpress.cult_leader.target_converted").styled(style -> style.withColor(Color.GREEN.getRGB()));
