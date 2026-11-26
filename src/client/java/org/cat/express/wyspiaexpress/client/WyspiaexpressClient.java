@@ -40,7 +40,8 @@ import org.cat.express.wyspiaexpress.client.items.ThrowablePreview;
 import org.cat.express.wyspiaexpress.client.roles.NoTargetAbilityUtil;
 import org.cat.express.wyspiaexpress.client.roles.TargetAbilityUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryAbilityPanel;
-import org.cat.express.wyspiaexpress.client.ui.PlayerConfigButtons;
+import org.cat.express.wyspiaexpress.client.ui.PlayerSettingsScreen;
+import org.cat.express.wyspiaexpress.client.util.PlayerProfileUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryTrash;
 import org.cat.express.wyspiaexpress.client.ui.SleepingHitbox;
 import org.cat.express.wyspiaexpress.mixin.generic.PlayerStaminaAccessor;
@@ -59,7 +60,8 @@ public class WyspiaexpressClient implements ClientModInitializer {
     public static PlayerEntity TARGET_PLAYER = null;
     @Override
     public void onInitializeClient() {
-        PlayerConfigButtons.register();
+        PlayerSettingsScreen.register();
+        PlayerProfileUtil.registerPronouns();
         InventoryTrash.register();
         registerGuidebook();
         registerInventoryFocus();

@@ -23,7 +23,8 @@ public record PlayerConfigC2SPacket(int option) implements CustomPayload {
             var player = context.player();
             var config = PlayerConfigComponent.KEY.get(player);
             var options = PlayerConfigComponent.Option.values();
-            if (packet.option >= 0 && packet.option < options.length && PlayerConfigComponent.canEdit(player)) {
+            if (packet.option >= 0 && packet.option < options.length
+                    && PlayerConfigComponent.canEdit(player, options[packet.option])) {
                 // Toggle authoritative state so consecutive clicks cannot reuse a stale client value.
                 var option = options[packet.option];
                 config.set(option, !config.isEnabled(option));

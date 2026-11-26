@@ -1,4 +1,18 @@
 {
+  "gui.wyspiaexpress.player_config.title": "Settings",
+  "gui.wyspiaexpress.player_config.locked": "Available in the lobby or while spectating.",
+  "gui.wyspiaexpress.player_config.round_preferences": "Round preferences",
+  "gui.wyspiaexpress.player_config.display": "Display",
+  "gui.wyspiaexpress.player_config.preview": "Name preview  %s",
+
+  "gui.wyspiaexpress.player_config.pronouns": "Pronouns",
+  "gui.wyspiaexpress.player_config.pronouns.he_him": "He/him",
+  "gui.wyspiaexpress.player_config.pronouns.she_her": "She/her",
+  "gui.wyspiaexpress.player_config.pronouns.they_them": "They/them",
+  "gui.wyspiaexpress.player_config.pronouns.he_they": "He/they",
+  "gui.wyspiaexpress.player_config.pronouns.she_they": "She/they",
+  "gui.wyspiaexpress.player_config.pronouns.hidden": "Hidden",
+
   "gui.wyspiaexpress.player_config.avoid_killer": "Don't want killer",
   "gui.wyspiaexpress.player_config.avoid_killer.tooltip": "Avoid getting assigned killer when possible. You are not to tell others you chose this!",
 

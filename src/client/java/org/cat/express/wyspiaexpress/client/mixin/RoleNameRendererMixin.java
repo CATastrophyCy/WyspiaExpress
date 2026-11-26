@@ -91,8 +91,15 @@ public abstract class RoleNameRendererMixin {
     @WrapOperation(method = "renderHud", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/entity/player/PlayerEntity;getDisplayName()Lnet/minecraft/text/Text;"))
     private static Text wyspiaexpress$savedMorphName(PlayerEntity player, Operation<Text> original) {
+        if (player.isInvisible()) return original.call(player);
         var profile = PlayerProfileUtil.morph(player);
-        return profile != null && !player.isInvisible() ? Text.literal(profile.getName()) : original.call(player);
+        if (profile != null) return PlayerProfileUtil.withPronouns(Text.literal(profile.getName()), profile.getId());
+        Text name = original.call(player);
+        var morph = MorphlingPlayerComponent.KEY.get(player);
+        if (morph.getMorphTicks() > 0) {
+            return name.equals(player.getDisplayName()) ? name : PlayerProfileUtil.withPronouns(name, morph.disguise);
+        }
+        return PlayerProfileUtil.withPronouns(name, player.getUuid());
     }
 
     @Inject(method = "renderHud", at = @At("TAIL"))

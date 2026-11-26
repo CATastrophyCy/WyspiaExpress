@@ -196,6 +196,7 @@ public class WyspiaExpress implements ModInitializer {
         StaminaS2CPacket.register();
         ResetAttackCooldownS2CPacket.register();
         PlayerConfigC2SPacket.register();
+        PronounsS2CPacket.register();
         LichReviveC2SPacket.register();
         CultLeaderReviveC2SPacket.register();
         OutlawRevolverC2SPacket.register();
