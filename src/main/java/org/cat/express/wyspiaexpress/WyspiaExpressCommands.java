@@ -8,6 +8,7 @@ import org.cat.express.wyspiaexpress.command.RoundTimeCommand;
 import org.cat.express.wyspiaexpress.command.SetMoodCommand;
 import org.cat.express.wyspiaexpress.command.SetRoleCommand;
 import org.cat.express.wyspiaexpress.command.SetTaskCommand;
+import org.cat.express.wyspiaexpress.command.SpawnCorpseCommand;
 import org.cat.express.wyspiaexpress.command.SpectatorVoiceCommand;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public final class WyspiaExpressCommands {
             SetMoodCommand::register,
             ModifierCommand::register,
             SetTaskCommand::register,
+            SpawnCorpseCommand::register,
             RoundTimeCommand::register,
             NotReadyCommand::register
     );

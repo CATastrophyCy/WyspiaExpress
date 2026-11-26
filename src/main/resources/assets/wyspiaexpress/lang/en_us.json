@@ -43,6 +43,10 @@
   "commands.settask.active_task": "%s has an active task. Complete it before changing the next-task timer.",
   "commands.settask.timer_set": "Set %1$s's next-task timer to %2$s seconds.",
 
+  "commands.spawncorpse.profile_missing": "Could not find a Minecraft profile for %s.",
+  "commands.spawncorpse.failed": "Could not spawn the corpse.",
+  "commands.spawncorpse.success": "Spawned a corpse of %1$s with cause %2$s at scale %3$s.",
+
   "commands.modifier.not_running": "The game must be running to use this command!",
   "commands.modifier.already_assigned": "%s already has the %s modifier.",
   "commands.modifier.not_assigned": "%s does not have the %s modifier.",

@@ -6,7 +6,7 @@
   "priority": 500,
   "client": [
     "InstinctKeyToggleMixin",
-    "PlayerBodyNullCheckMixin",
+    "PlayerBodyRendererMixin",
     "items.CaptureDeviceEntityMixin",
     "items.ItemArmPoseMixin",
     "items.ItemHandViewMixin",
