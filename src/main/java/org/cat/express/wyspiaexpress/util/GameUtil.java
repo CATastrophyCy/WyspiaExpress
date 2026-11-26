@@ -125,9 +125,7 @@ public final class GameUtil {
                     coroner.playerRole = role.identifier();
                     org.BsXinQin.kinswathe.component.BodyDeathReasonComponent.KEY.get(body).deathReason = deathReason;
                 }
-                if (PlayerCultistComponent.KEY.get(victim).isConverted()) {
-                    PlayerBodyEntityComponent.KEY.get(body).setConverted(true);
-                }
+                PlayerBodyEntityComponent.KEY.get(body).onCreate(victim);
                 world.spawnEntity(body);
             }
         }

@@ -51,7 +51,7 @@
     "noellesroles.RecallerSyncMixin",
     "noellesroles.VultureSyncMixin",
     "roles.CaptureDeviceMixin",
-    "roles.ConvertedDeadBodyMixin",
+    "generic.PlayerBodySpawnMixin",
     "roles.EddieHearDeadPeopleMixin",
     "roles.HitmanGunPickupMixin",
     "roles.ThiefItemRuleMixin",

@@ -1,10 +1,13 @@
 package org.cat.express.wyspiaexpress.components;
 
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
+import org.cat.express.wyspiaexpress.components.roles.PlayerCultistComponent;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
@@ -18,6 +21,13 @@ public class PlayerBodyEntityComponent implements AutoSyncedComponent {
     private boolean isConverted = false;
     public PlayerBodyEntityComponent(@NotNull PlayerBodyEntity playerBody) {
         this.playerBody = playerBody;
+    }
+
+    public void onCreate(PlayerEntity player) {
+        playerBody.getAttributeInstance(EntityAttributes.GENERIC_SCALE).setBaseValue(player.getScale());
+        if (PlayerCultistComponent.KEY.get(player).isConverted()) {
+            setConverted(true);
+        }
     }
 
     public void sync() {

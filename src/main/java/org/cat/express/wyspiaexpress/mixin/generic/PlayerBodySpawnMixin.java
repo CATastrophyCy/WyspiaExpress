@@ -1,4 +1,4 @@
-package org.cat.express.wyspiaexpress.mixin.roles;
+package org.cat.express.wyspiaexpress.mixin.generic;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -9,12 +9,11 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.cat.express.wyspiaexpress.components.PlayerBodyEntityComponent;
-import org.cat.express.wyspiaexpress.components.roles.PlayerCultistComponent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(GameFunctions.class)
-public abstract class ConvertedDeadBodyMixin {
+public abstract class PlayerBodySpawnMixin {
 
     @WrapOperation(
             method = "killPlayer(Lnet/minecraft/entity/player/PlayerEntity;ZLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Identifier;)V",
@@ -29,12 +28,8 @@ public abstract class ConvertedDeadBodyMixin {
             PlayerEntity killer,
             Identifier deathReason
     ) {
-        PlayerBodyEntity body = (PlayerBodyEntity) entity;
-        if(body != null){
-            PlayerEntity player = body.getWorld().getPlayerByUuid(body.getPlayerUuid());
-
-            if( player != null && PlayerCultistComponent.KEY.get(player).isConverted())
-                PlayerBodyEntityComponent.KEY.get(body).setConverted(true);
+        if (entity instanceof PlayerBodyEntity body) {
+            PlayerBodyEntityComponent.KEY.get(body).onCreate(victim);
         }
         return original.call(world, entity);
     }
