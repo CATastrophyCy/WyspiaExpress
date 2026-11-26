@@ -56,6 +56,7 @@ public class ShopUtil {
         for (Item item : ItemUtil.configuredCooldowns().keySet()) {
             itemCooldowns.set(item, GameConstants.getInTicks(0,0));
         }
+        itemCooldowns.remove(KinsWatheItems.WRENCH);
 
         AbilityCooldownComponent.KEY.get(player).reset();
         GuesserComponent.KEY.get(player).reset();

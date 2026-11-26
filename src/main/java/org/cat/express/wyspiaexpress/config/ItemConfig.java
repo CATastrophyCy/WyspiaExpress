@@ -340,8 +340,13 @@ public class ItemConfig {
     public static class WrenchConfig{
         @Comment("Basic item configuration")
         public ItemBasicConfig basic = new ItemBasicConfig();
-        @Comment("Cooldown, in seconds")
-        public int cooldown = 30;
+        @Comment("Cooldown after repairing a door pried open with a crowbar, in seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE / 20)
+        public int crowbarRepairCooldown = 30;
+
+        @Comment("Cooldown after repairing a door jammed with a lockpick, in seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE / 20)
+        public int lockpickRepairCooldown = 90;
 
         @Comment("Whether to enable light restoration function")
         public boolean lightRestoration = true;
@@ -349,8 +354,9 @@ public class ItemConfig {
         @Comment("Radius of light restoration")
         public int radius = 20;
 
-        @Comment("Cooldown of light restoration")
-        public int lightRestorationCooldown = 120;
+        @Comment("Cooldown after restoring nearby lights, in seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE / 20)
+        public int lightRestorationCooldown = 30;
 
     }
 }

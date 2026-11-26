@@ -129,19 +129,22 @@ public class WyspiaexpressClient implements ClientModInitializer {
     }
     private static void registerItemToolTips(){
         ItemTooltipCallback.EVENT.register(((itemStack, tooltipContext, tooltipType, list) -> {
-            ItemToolTip.addItemtip(WyspiaExpressItems.FAKE_REVOLVER, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.FUN_BOX, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.MEGAPHONE, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.OUTLAW_REVOLVER, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.RITUAL_DAGGER, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.TAPE, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.SENSE_DEAD, itemStack, list);
-            ItemToolTip.addItemtip(WyspiaExpressItems.SMOKE_BOMB, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.FAKE_REVOLVER, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.FUN_BOX, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.MEGAPHONE, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.OUTLAW_REVOLVER, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.RITUAL_DAGGER, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.TAPE, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.SENSE_DEAD, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.SMOKE_BOMB, itemStack, list);
+            ItemToolTip.addWrenchCooldowns(itemStack, list);
         }));
-        var handVisibility = Identifier.of(WyspiaExpress.MOD_ID, "hand_visibility");
-        ItemTooltipCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, handVisibility);
-        ItemTooltipCallback.EVENT.register(handVisibility, (stack, context, type, lines) ->
-                ItemToolTip.addHandVisibilityTip(stack, lines));
+        var finalTooltips = Identifier.of(WyspiaExpress.MOD_ID, "final_tooltips");
+        ItemTooltipCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, finalTooltips);
+        ItemTooltipCallback.EVENT.register(finalTooltips, (stack, context, type, lines) -> {
+            ItemToolTip.updateCooldownTip(stack, lines);
+            ItemToolTip.addHandVisibilityTip(stack, lines);
+        });
     }
     private static void registerAbilityKey(){
         if (FabricLoader.getInstance().isModLoaded("noellesroles")) {

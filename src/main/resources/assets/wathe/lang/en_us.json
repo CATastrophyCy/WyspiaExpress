@@ -7,7 +7,7 @@
   "item.wathe.derringer.tooltip": "Point, right-click and shoot\nCan only be shot once, so make it count!\nShot is replenished after a kill",
   "item.wathe.firecracker.tooltip": "Detonates 15 seconds after being placed on ground\nGood to simulate gunshots and lure people",
   "item.wathe.grenade.tooltip": "Right-click to throw, explodes on impact\nGood to clear groups of people, but be wary of the blast radius!\nSingle use",
-  "item.wathe.knife.tooltip": "Right-click, hold for a second and get close to your victim\nAfter a kill, cannot be used for 1 minute\nAttack to knock back / push a player (no cooldown)",
+  "item.wathe.knife.tooltip": "Right-click, hold for a second and get close to your victim\nGoes on cooldown after a kill\nAttack to knock back / push a player (no cooldown)",
   "item.wathe.lockpick.tooltip": "Use on any locked door to open it (no cooldown)\nSneak-use on a door to jam it for 1 minute",
   "item.wathe.note.tooltip": "Write a message and pin it for others to see\nSneak-use to write a message, then use on a wall or floor to place",
   "item.wathe.poison_vial.tooltip": "Slip in food or drinks to poison the next pickup\n",

@@ -425,7 +425,11 @@ public final class WyspiaGuidebookScreen extends Screen {
                 Text extra = item.offer.price() == null ? label("quantity", item.offer.amount()) : label("price", item.offer.price());
                 if (item.offer.price() != null && item.offer.amount() > 1) extra = extra.copy().append("  ").append(label("quantity", item.offer.amount()));
                 context.drawText(textRenderer, extra, x + 24, y + offset + 1, item.offer.price() == null ? MUTED : 0xF0C66E, false);
-                if (hover) hoveredTooltip = item.tooltip;
+                if (hover) {
+                    var tooltip = new ArrayList<>(item.tooltip);
+                    ItemToolTip.updateCooldownTip(item.offer.stack(), tooltip);
+                    hoveredTooltip = tooltip;
+                }
             } else if (part instanceof LinkPart link) {
                 context.drawText(textRenderer, link.text, pagePanel.x, y + 4, GOLD, false);
             } else if (part instanceof RulePart rule) {

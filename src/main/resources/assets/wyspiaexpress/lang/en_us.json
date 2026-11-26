@@ -140,6 +140,10 @@
 
   "tip.wyspiaexpress.items.hidden_in_hand": "Invisible to other players while held",
 
+  "tip.wyspiaexpress.wrench.crowbar_cooldown": "Pried door cooldown %ss",
+  "tip.wyspiaexpress.wrench.lockpick_cooldown": "Jammed door cooldown %ss",
+  "tip.wyspiaexpress.wrench.light_cooldown": "Light restoration cooldown %ss",
+
   "tip.wyspiaexpress.items.megaphone": "A body has been reported!",
   "tip.wyspiaexpress.items.megaphone_spectator": "A body has been reported by %s!",
 
@@ -167,7 +171,7 @@
   "item.wyspiaexpress.megaphone.tooltip": "Right click to report a dead body",
 
   "item.wyspiaexpress.outlaw_revolver": "Outlaw Revolver",
-  "item.wyspiaexpress.outlaw_revolver.tooltip": "You feel no remorse when shooting innocents with this revolver\nIt has a longer cooldown than normal revolver.\nThe cooldown is increased if you miss your shot",
+  "item.wyspiaexpress.outlaw_revolver.tooltip": "You feel no remorse when shooting innocents with this revolver\nThe cooldown is increased if you miss your shot",
 
   "item.wyspiaexpress.ritual_dagger": "Ritual Dagger",
   "item.wyspiaexpress.ritual_dagger.tooltip": "Sometimes force is needed to make them believe!\nPlayers stabbed with this will instead get stunned and converted to a Cultist\nPlayers in Psycho mode are stunned without being converted",

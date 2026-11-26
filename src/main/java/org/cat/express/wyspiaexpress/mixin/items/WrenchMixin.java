@@ -1,5 +1,10 @@
 package org.cat.express.wyspiaexpress.mixin.items;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import dev.doctor4t.wathe.block.SmallDoorBlock;
+import dev.doctor4t.wathe.block_entity.SmallDoorBlockEntity;
 import dev.doctor4t.wathe.cca.WorldBlackoutComponent;
 import dev.doctor4t.wathe.index.WatheProperties;
 import dev.doctor4t.wathe.index.WatheSounds;
@@ -15,6 +20,7 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.BsXinQin.kinswathe.items.WrenchItem;
@@ -28,6 +34,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(WrenchItem.class)
 public abstract class WrenchMixin {
+    @WrapOperation(method = "useOnBlock", at = @At(value = "INVOKE",
+            target = "Lorg/BsXinQin/kinswathe/KinsWatheItems;setItemAfterUsing(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/item/Item;Lnet/minecraft/util/Hand;)V"))
+    private void wyspiaexpress$setDoorRepairCooldown(PlayerEntity player, Item item, Hand hand, Operation<Void> original,
+                                                     ItemUsageContext context, @Local SmallDoorBlockEntity door,
+                                                     @Local BlockState state) {
+        var config = WyspiaExpress.ITEMS_CONFIG.itemConfig.wrenchConfig;
+        var neighbor = SmallDoorBlock.getNeighborDoorEntity(state, context.getWorld(), door.getPos());
+        boolean jammed = door.isJammed() || (neighbor != null && neighbor.isJammed());
+        ItemUtil.setItemCooldown(player, item, hand, jammed ? config.lockpickRepairCooldown() : config.crowbarRepairCooldown());
+    }
+
     @Inject(
             method = "useOnBlock",
             at = @At("HEAD"),
@@ -48,10 +65,9 @@ public abstract class WrenchMixin {
             return;
         }
 
-        ItemUtil.setItemCooldown(player, (Item)(Object)this, null, config.lightRestorationCooldown());
         BlockPos center = player.getBlockPos();
         BlockPos.Mutable pos = new BlockPos.Mutable();
-        world.playSound(null, center, SoundEvents.BLOCK_LEVER_CLICK, SoundCategory.PLAYERS, 0.8F, 1.0F);
+        boolean restoredLights = false;
 
         int minY = Math.max(center.getY() - config.radius(), world.getBottomY());
         int maxY = Math.min(center.getY() + config.radius(), world.getTopY() - 1);
@@ -65,14 +81,17 @@ public abstract class WrenchMixin {
                     if (!state.contains(Properties.LIT) || !state.contains(WatheProperties.ACTIVE)) continue;
 
                     BlockState newState = state.with(Properties.LIT, true).with(WatheProperties.ACTIVE, true);
-                    if (newState == state) continue;
-                    world.setBlockState(pos.toImmutable(), newState, Block.NOTIFY_ALL);
-                    world.playSound(null, pos, WatheSounds.BLOCK_LIGHT_TOGGLE, SoundCategory.BLOCKS, 0.5f, 0.5f);
+                    if (newState != state && world.setBlockState(pos.toImmutable(), newState, Block.NOTIFY_ALL)) {
+                        restoredLights = true;
+                        world.playSound(null, pos, WatheSounds.BLOCK_LIGHT_TOGGLE, SoundCategory.BLOCKS, 0.5f, 0.5f);
+                    }
                 }
             }
         }
-        cir.setReturnValue(ActionResult.SUCCESS);
-        cir.cancel();
-
+        if (restoredLights) {
+            ItemUtil.setItemCooldown(player, (Item)(Object)this, null, config.lightRestorationCooldown());
+            world.playSound(null, center, SoundEvents.BLOCK_LEVER_CLICK, SoundCategory.PLAYERS, 0.8F, 1.0F);
+        }
+        cir.setReturnValue(restoredLights ? ActionResult.SUCCESS : ActionResult.PASS);
     }
 }
