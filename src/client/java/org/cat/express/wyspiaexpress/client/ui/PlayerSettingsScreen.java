@@ -28,7 +28,7 @@ import java.util.Locale;
 
 public final class PlayerSettingsScreen extends Screen {
     private static final String KEY = "gui.wyspiaexpress.player_config.";
-    private static final int PANEL_HEIGHT = 168;
+    private static final int PANEL_HEIGHT = 186;
     private static final int ROW_HEIGHT = 20;
     private static final int GOLD = 0xFFF1CC8A;
     private static final int CREAM = 0xFFF4E6D2;
@@ -69,6 +69,8 @@ public final class PlayerSettingsScreen extends Screen {
         for (Option option : Option.values()) {
             if (option == Option.SPECTATOR_INFO) {
                 options.add(addDrawableChild(new OptionButton(displayX, panelY + 48, columnWidth, option)));
+            } else if (option == Option.PRONOUN_LABELS) {
+                options.add(addDrawableChild(new OptionButton(displayX, panelY + 132, columnWidth, option)));
             } else {
                 options.add(addDrawableChild(new OptionButton(panelX + 13, rowY, columnWidth, option)));
                 rowY += ROW_HEIGHT;
@@ -80,7 +82,7 @@ public final class PlayerSettingsScreen extends Screen {
             presets.add(addDrawableChild(new PronounButton(displayX + (index % 2) * (presetWidth + 4),
                     panelY + 81 + (index / 2) * 17, presetWidth, preset)));
         }
-        done = addDrawableChild(new ButtonWidget(panelX + panelWidth - 65, panelY + 144, 52, 15,
+        done = addDrawableChild(new ButtonWidget(panelX + panelWidth - 65, panelY + PANEL_HEIGHT - 24, 52, 15,
                 Text.translatable("gui.done"), button -> close(), java.util.function.Supplier::get) {
             @Override
             protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
@@ -104,8 +106,8 @@ public final class PlayerSettingsScreen extends Screen {
         context.drawBorder(panelX, panelY, panelWidth, PANEL_HEIGHT, BRASS);
         context.fill(panelX + 1, panelY + 1, right - 1, panelY + 3, 0xFFB48952);
         context.fill(panelX + 13, panelY + 29, right - 13, panelY + 30, BRASS);
-        context.fill(displayX - 10, panelY + 38, displayX - 9, panelY + 132, SEPARATOR);
-        context.fill(panelX + 13, panelY + 138, right - 13, panelY + 139, SEPARATOR);
+        context.fill(displayX - 10, panelY + 38, displayX - 9, bottom - 36, SEPARATOR);
+        context.fill(panelX + 13, bottom - 30, right - 13, bottom - 29, SEPARATOR);
         for (OptionButton button : options) button.drawBackground(context, mouseX, mouseY);
         Pronouns pronouns = PlayerProfileUtil.getPronouns(client.player.getUuid());
         for (PronounButton button : presets) button.drawBackground(context, mouseX, mouseY, pronouns);
@@ -120,7 +122,7 @@ public final class PlayerSettingsScreen extends Screen {
         context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "pronouns"), displayX, panelY + 70, CREAM);
         Text preview = PlayerProfileUtil.withPronouns(client.player.getName(), client.player.getUuid());
         context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "preview", preview),
-                panelX + 13, panelY + 148, MUTED);
+                panelX + 13, bottom - 20, MUTED);
     }
 
     @Override public boolean shouldPause() { return false; }
@@ -237,10 +239,10 @@ public final class PlayerSettingsScreen extends Screen {
         private boolean selected;
 
         private PronounButton(int x, int y, int width, Pronouns preset) {
-            super(x, y, width, 14, Text.translatable(KEY + "pronouns." + preset.asString()), button ->
+            super(x, y, width, 14, preset.label(), button ->
                     ClientPlayNetworking.send(new PronounsS2CPacket.Select(preset)), DEFAULT_NARRATION_SUPPLIER);
             this.preset = preset;
-            label = preset.withBadge(getMessage());
+            label = preset.withBadge(getMessage(), false);
         }
 
         private void drawBackground(DrawContext context, int mouseX, int mouseY, Pronouns pronouns) {
@@ -252,8 +254,14 @@ public final class PlayerSettingsScreen extends Screen {
 
         @Override
         protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
-            context.drawCenteredTextWithShadow(MinecraftClient.getInstance().textRenderer, label,
-                    getX() + width / 2, getY() + 3, selected ? GOLD : CREAM);
+            var font = MinecraftClient.getInstance().textRenderer;
+            float scale = Math.min(1, (width - 4f) / font.getWidth(label));
+            var matrices = context.getMatrices();
+            matrices.push();
+            matrices.translate(getX() + width / 2f, getY() + (height - font.fontHeight * scale) / 2f, 0);
+            matrices.scale(scale, scale, 1);
+            context.drawCenteredTextWithShadow(font, label, 0, 0, selected ? GOLD : CREAM);
+            matrices.pop();
         }
     }
 }

@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "wyspiaexpress:font/pronoun_symbols.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": ["♀♂🜬?∞"]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import net.minecraft.text.Text;
 import org.agmas.noellesroles.ConfigWorldComponent;
 import org.agmas.noellesroles.client.NoellesrolesClient;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
+import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent.Pronouns;
 import org.cat.express.wyspiaexpress.components.RoundResultComponent;
 import org.cat.express.wyspiaexpress.packets.PronounsS2CPacket;
@@ -30,20 +31,22 @@ public final class PlayerProfileUtil {
     public static void registerPronouns() {
         ClientPlayNetworking.registerGlobalReceiver(PronounsS2CPacket.ID, (packet, context) ->
                 packet.players().forEach((id, preset) -> {
-                    if (preset == Pronouns.HIDDEN) pronouns.remove(id);
+                    if (preset == Pronouns.NONE) pronouns.remove(id);
                     else pronouns.put(id, preset);
                 }));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> pronouns.clear());
     }
 
     public static Pronouns getPronouns(UUID player) {
-        return pronouns.getOrDefault(player, Pronouns.HIDDEN);
+        return pronouns.getOrDefault(player, Pronouns.NONE);
     }
 
     public static Text withPronouns(Text name, UUID player) {
         Pronouns preset = getPronouns(player);
-        if (preset == Pronouns.HIDDEN || name.getStyle().isObfuscated() || name.getString().isBlank()) return name;
-        return preset.withBadge(name);
+        if (preset == Pronouns.NONE || name.getStyle().isObfuscated() || name.getString().isBlank()) return name;
+        var viewer = MinecraftClient.getInstance().player;
+        return preset.withBadge(name, viewer != null
+                && PlayerConfigComponent.KEY.get(viewer).isEnabled(PlayerConfigComponent.Option.PRONOUN_LABELS));
     }
 
     public static SkinTextures skin(GameProfile profile) {

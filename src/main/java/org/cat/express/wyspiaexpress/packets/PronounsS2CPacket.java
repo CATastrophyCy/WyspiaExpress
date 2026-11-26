@@ -18,9 +18,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public record PronounsS2CPacket(Map<UUID, Pronouns> players) implements CustomPayload {
-    public static final Id<PronounsS2CPacket> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "pronouns"));
-    private static final PacketCodec<RegistryByteBuf, Pronouns> PRESET = PacketCodec.of(
-            (value, buf) -> buf.writeEnumConstant(value), buf -> buf.readEnumConstant(Pronouns.class));
+    public static final Id<PronounsS2CPacket> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "pronoun_presets"));
+    private static final PacketCodec<RegistryByteBuf, Pronouns> PRESET = PacketCodecs.string(16)
+            .xmap(Pronouns::fromId, Pronouns::asString).cast();
     public static final PacketCodec<RegistryByteBuf, PronounsS2CPacket> CODEC = PacketCodec.tuple(
             PacketCodecs.map(HashMap::new, Uuids.PACKET_CODEC, PRESET), PronounsS2CPacket::players, PronounsS2CPacket::new);
 
@@ -45,7 +45,7 @@ public record PronounsS2CPacket(Map<UUID, Pronouns> players) implements CustomPa
             var update = new PronounsS2CPacket(Map.of(joining.getUuid(), PlayerConfigComponent.KEY.get(joining).pronouns()));
             for (var player : server.getPlayerManager().getPlayerList()) {
                 Pronouns pronouns = PlayerConfigComponent.KEY.get(player).pronouns();
-                if (pronouns != Pronouns.HIDDEN) players.put(player.getUuid(), pronouns);
+                if (pronouns != Pronouns.NONE) players.put(player.getUuid(), pronouns);
                 if (player != joining) ServerPlayNetworking.send(player, update);
             }
             ServerPlayNetworking.send(joining, new PronounsS2CPacket(players));
@@ -53,7 +53,7 @@ public record PronounsS2CPacket(Map<UUID, Pronouns> players) implements CustomPa
     }
 
     public record Select(Pronouns pronouns) implements CustomPayload {
-        public static final Id<Select> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "select_pronouns"));
+        public static final Id<Select> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "select_pronoun_preset"));
         public static final PacketCodec<RegistryByteBuf, Select> CODEC = PacketCodec.tuple(PRESET, Select::pronouns, Select::new);
 
         @Override public Id<? extends CustomPayload> getId() { return ID; }

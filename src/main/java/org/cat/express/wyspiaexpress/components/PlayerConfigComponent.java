@@ -12,44 +12,43 @@ import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 
-import java.util.Locale;
-
 public final class PlayerConfigComponent implements AutoSyncedComponent {
     public static final ComponentKey<PlayerConfigComponent> KEY = ComponentRegistry.getOrCreate(
             Identifier.of(WyspiaExpress.MOD_ID, "player_config"), PlayerConfigComponent.class);
 
-    public enum Option { AVOID_KILLER, AVOID_NEUTRAL, AUTO_JOIN, SPECTATOR_INFO }
+    public enum Option { AVOID_KILLER, AVOID_NEUTRAL, AUTO_JOIN, SPECTATOR_INFO, PRONOUN_LABELS }
 
     public enum Pronouns implements StringIdentifiable {
-        HE_HIM(Symbol.MALE), SHE_HER(Symbol.FEMALE), THEY_THEM(Symbol.NEUTRAL),
-        HE_THEY(Symbol.MALE, Symbol.NEUTRAL), SHE_THEY(Symbol.FEMALE, Symbol.NEUTRAL), HIDDEN();
+        SHE_HER("she-her", "♀", 0xF4A9CA),
+        HE_HIM("he-him", "♂", 0x88C7FF),
+        THEY_THEM("they-them", "🜬", 0xCDB8F5),
+        ASK("ask", "?", 0xF2CE80),
+        ANY("any", "∞", 0x9FE0C0),
+        NONE("none", "", 0);
 
         private static final EnumCodec<Pronouns> CODEC = StringIdentifiable.createCodec(Pronouns::values);
+        private final String id;
         private final Text badge;
 
-        Pronouns(Symbol... symbols) {
-            var badge = Text.empty();
-            for (Symbol symbol : symbols) badge.append(symbol.text);
-            this.badge = badge;
+        Pronouns(String id, String symbol, int color) {
+            this.id = id;
+            this.badge = Text.literal(symbol).styled(style -> style.withColor(color).withItalic(false)
+                    .withFont(Identifier.of(WyspiaExpress.MOD_ID, "pronoun_symbols")));
         }
 
-        public Text withBadge(Text label) {
-            return this == HIDDEN ? label : label.copy().append(" ").append(badge);
+        public Text label() {
+            return Text.translatable("gui.wyspiaexpress.player_config.pronouns." + id);
         }
 
-        @Override public String asString() { return name().toLowerCase(Locale.ROOT); }
-
-        public static Pronouns fromId(String id) { return CODEC.byId(id, HIDDEN); }
-
-        private enum Symbol {
-            MALE("♂", 0x88C7FF), FEMALE("♀", 0xF4A9CA), NEUTRAL("⚲", 0xCDB8F5);
-
-            private final Text text;
-
-            Symbol(String glyph, int color) {
-                text = Text.literal(glyph).styled(style -> style.withColor(color).withItalic(false));
-            }
+        public Text withBadge(Text name, boolean showLabel) {
+            if (this == NONE) return name;
+            var result = name.copy().append(" ").append(badge);
+            return showLabel ? result.append(" ").append(label()) : result;
         }
+
+        @Override public String asString() { return id; }
+
+        public static Pronouns fromId(String id) { return CODEC.byId(id.replace('_', '-'), NONE); }
     }
 
     private final PlayerEntity player;
@@ -57,7 +56,8 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
     private boolean avoidNeutral;
     private boolean autoJoin;
     private boolean spectatorInfo = true;
-    private Pronouns pronouns = Pronouns.HIDDEN;
+    private boolean pronounLabels;
+    private Pronouns pronouns = Pronouns.NONE;
 
     public PlayerConfigComponent(PlayerEntity player) { this.player = player; }
 
@@ -74,11 +74,12 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
             case AVOID_NEUTRAL -> avoidNeutral;
             case AUTO_JOIN -> autoJoin;
             case SPECTATOR_INFO -> spectatorInfo;
+            case PRONOUN_LABELS -> pronounLabels;
         };
     }
 
     public static boolean canEdit(PlayerEntity player, Option option) {
-        return option == Option.SPECTATOR_INFO || player.isSpectator()
+        return option == Option.SPECTATOR_INFO || option == Option.PRONOUN_LABELS || player.isSpectator()
                 || !GameWorldComponent.KEY.get(player.getWorld()).isRunning();
     }
 
@@ -88,6 +89,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
             case AVOID_NEUTRAL -> avoidNeutral = enabled;
             case AUTO_JOIN -> autoJoin = enabled;
             case SPECTATOR_INFO -> spectatorInfo = enabled;
+            case PRONOUN_LABELS -> pronounLabels = enabled;
         }
         sync();
     }
@@ -100,6 +102,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
         tag.putBoolean("avoidNeutral", avoidNeutral);
         tag.putBoolean("autoJoin", autoJoin);
         tag.putBoolean("spectatorInfo", spectatorInfo);
+        tag.putBoolean("pronounLabels", pronounLabels);
         tag.putString("pronouns", pronouns.asString());
     }
 
@@ -109,6 +112,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
         avoidNeutral = tag.getBoolean("avoidNeutral");
         autoJoin = tag.getBoolean("autoJoin");
         spectatorInfo = !tag.contains("spectatorInfo") || tag.getBoolean("spectatorInfo");
+        pronounLabels = tag.getBoolean("pronounLabels");
         pronouns = Pronouns.fromId(tag.getString("pronouns"));
     }
 }
