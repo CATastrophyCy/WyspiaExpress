@@ -31,6 +31,18 @@ public final class SurvivalHud {
 
     private SurvivalHud() {}
 
+    public static float freezingOverlayOpacity() {
+        var player = MinecraftClient.getInstance().player;
+        if (player == null || !WyspiaExpress.RULES_CONFIG.freeze() || !WatheClient.isPlayerAliveAndInSurvival()
+                || !GameWorldComponent.KEY.get(player.getWorld()).isRunning()) return 0;
+
+        float threshold = (float) WyspiaExpress.RULES_CONFIG.freezeOverlayThreshold();
+        if (threshold == 0) return 0;
+        int freezeTicks = PlayerFreezeComponent.KEY.get(player).getFreezeTick();
+        float remaining = meter(freezeTicks, WyspiaExpress.RULES_CONFIG.freezeTimer()).remaining();
+        return Math.max(0, (threshold - remaining) / threshold);
+    }
+
     public static void render(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         var player = client.player;

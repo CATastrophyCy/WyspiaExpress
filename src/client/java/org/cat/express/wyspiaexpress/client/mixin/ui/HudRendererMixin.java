@@ -7,6 +7,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.client.ui.DurationHud;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.text.Text;
@@ -14,7 +15,9 @@ import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent.TargetStatus;
 import org.cat.express.wyspiaexpress.client.ui.SurvivalHud;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -24,6 +27,18 @@ import java.util.Locale;
 @Environment(EnvType.CLIENT)
 @Mixin(InGameHud.class)
 public abstract class HudRendererMixin {
+    @Shadow @Final private static Identifier POWDER_SNOW_OUTLINE;
+
+    @Shadow
+    private void renderOverlay(DrawContext context, Identifier texture, float opacity) {}
+
+    @Inject(method = "render", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/LayeredDrawer;render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V"))
+    private void wyspiaexpress$renderFreezingOverlay(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+        float opacity = SurvivalHud.freezingOverlayOpacity();
+        if (opacity > 0) renderOverlay(context, POWDER_SNOW_OUTLINE, opacity);
+    }
+
     @Inject(method = "render", at = @At("TAIL"))
     public void renderExtraBars(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();

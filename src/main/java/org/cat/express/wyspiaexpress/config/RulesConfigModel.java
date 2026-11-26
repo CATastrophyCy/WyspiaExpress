@@ -81,6 +81,10 @@ public class RulesConfigModel {
     @ConfigRange(min = 1, max = 107374182)
     public int freezeTimer = 60;
 
+    @Comment("Show the frost overlay below this fraction of the freezing bar. 0.5 is 50%, 0 disables it")
+    @ConfigRange(min = 0, max = 1)
+    public double freezeOverlayThreshold = 0.5;
+
     @Comment("Enable depression killing")
     public boolean depressionKilling = false;
 
