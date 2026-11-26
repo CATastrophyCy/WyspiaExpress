@@ -120,7 +120,8 @@ public abstract class InstinctMixin {
                         return;
                     }
                 }
-                if (worldModifierComponent.isModifier(targetPlayer, WyspiaExpressRoles.ELUSIVE)
+                var modifiers = worldModifierComponent.getModifiers().get(targetPlayer.getUuid());
+                if (modifiers != null && modifiers.contains(WyspiaExpressRoles.ELUSIVE)
                         && !(LoversComponent.isLover(gameWorldComponent.getRole(player))
                         && LoversComponent.KEY.get(player.getWorld()).arePartners(player.getUuid(), targetPlayer.getUuid()))) {
                     double distance = player.squaredDistanceTo(targetPlayer);
