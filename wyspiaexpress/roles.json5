@@ -418,8 +418,6 @@
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
 				"maximumPlayerSpawn": 99,
-				"playersPerAdditionalSpawn": 12,
-				"maximumSpawn": 4,
 				"playersPerAdditionalSpawn": 24,
 				"maximumSpawn": 2,
 				"seePoison": true
@@ -447,14 +445,10 @@
 					],
 					"passiveIncome": true,
 					"taskIncome": 50,
-					"items": ["FAKE_REVOLVER"],
-					"itemAmount": [1],
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
-					"playersPerAdditionalSpawn": 12,
-					"maximumSpawn": 1,
 					"playersPerAdditionalSpawn": 24,
 					"maximumSpawn": 2,
 					"seePoison": true
