@@ -186,8 +186,6 @@
 				"taskIncome": 15,
 				"items": [],
 				"itemAmount": [],
-				"minimumPlayerSpawn": 1,
-				"maximumPlayerSpawn": 99,
 				"minimumPlayerSpawn": 6,
 				"maximumPlayerSpawn": 23,
 				"playersPerAdditionalSpawn": 0,
@@ -405,9 +403,10 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"KNIFE;300;-1;WEAPON",
+					"KNIFE;250;-1;WEAPON",
 					"PSYCHO_MODE;450;-1;WEAPON",
 					"GRENADE;400;-1;WEAPON",
+					"FAKE_REVOLVER;50;-1;TOOL",
 					"POISON_VIAL;50;-1;POISON",
 					"FIRECRACKER;5;-1;TOOL",
 					"NOTE;10;-1;TOOL",
@@ -415,12 +414,14 @@
 				],
 				"passiveIncome": true,
 				"taskIncome": 50,
-				"items": ["FAKE_REVOLVER"],
-				"itemAmount": [1],
+				"items": [],
+				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
 				"maximumPlayerSpawn": 99,
 				"playersPerAdditionalSpawn": 12,
 				"maximumSpawn": 4,
+				"playersPerAdditionalSpawn": 24,
+				"maximumSpawn": 2,
 				"seePoison": true
 			},
 			// Teleport cooldown, in seconds
@@ -438,6 +439,7 @@
 						"WRENCH;75;-1;TOOL",
 						"CROWBAR;75;-1;TOOL",
 						"BODY_BAG;75;-1;TOOL",
+						"FAKE_REVOLVER;50;-1;TOOL",
 						"SCORPION;50;-1;POISON",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
@@ -447,10 +449,14 @@
 					"taskIncome": 50,
 					"items": ["FAKE_REVOLVER"],
 					"itemAmount": [1],
+					"items": [],
+					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 12,
 					"maximumSpawn": 1,
+					"playersPerAdditionalSpawn": 24,
+					"maximumSpawn": 2,
 					"seePoison": true
 				}
 			}
@@ -1342,7 +1348,7 @@
 					],
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
-					"playersPerAdditionalSpawn": 12,
+					"playersPerAdditionalSpawn": 24,
 					"maximumSpawn": 3,
 					"seePoison": true
 				}
