@@ -2,7 +2,7 @@
 	// Enable role picking for killers
 	"enableRolePicking": true,
 	// Number of roles to pick
-	"pickRoles": 3,
+	"pickRoles": 2,
 	// Amount of time, in seconds before a random role is assigned instead
 	"randomRoleTime": 120,
 	/*  === ROLE CONFIGURATION GUIDE ===
@@ -333,6 +333,8 @@
 			"cooldown": 150,
 			// Amount of cumulative time, in ticks, it takes to convert a player
 			"conversionTime": 440,
+			// How much conversion you gain from killing a Cultist. 0.5 = half
+			"cultistDeathConversion": 0.55,
 			// Conversion range, in blocks
 			"conversionRange": 2.3,
 			// Revive stun duration, in ticks
