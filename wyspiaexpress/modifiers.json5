@@ -22,7 +22,7 @@
 		// Enable bomber
 		"enabled": true,
 		// 1 out of chance of bomber appearing on a random civilian
-		"chance": 1000,
+		"chance": 100,
 		// Amount of grenade to give to player
 		"grenadeAmount": 0,
 		// Amount of smoke bomb to give to player

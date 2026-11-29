@@ -188,6 +188,8 @@
 				"itemAmount": [],
 				"minimumPlayerSpawn": 1,
 				"maximumPlayerSpawn": 99,
+				"minimumPlayerSpawn": 6,
+				"maximumPlayerSpawn": 23,
 				"playersPerAdditionalSpawn": 0,
 				"maximumSpawn": 1,
 				"seePoison": true
@@ -524,7 +526,7 @@
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 6,
-					"maximumSpawn": 3,
+					"maximumSpawn": 2,
 					"seePoison": false
 				},
 				// Enable ability sound
