@@ -12,6 +12,8 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
@@ -211,6 +213,8 @@ public final class LoversComponent implements AutoSyncedComponent {
             player.sendMessage(Text.translatable("message.wyspiaexpress.lovers.partner_unavailable"), true);
             return false;
         }
+        player.playSound(SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1.0f,1.0f);
+        partner.playSound(SoundEvents.ENTITY_ENDERMAN_TELEPORT, 1.0f,1.0f);
         player.teleport(partner.getServerWorld(), partner.getX(), partner.getY(), partner.getZ(),
                 Set.of(), player.getYaw(), player.getPitch());
         AbilityCooldownComponent.KEY.get(player).setAbilityCooldown(WyspiaExpress.ROLES_CONFIG.roleConfig.loversConfig.cooldown());
