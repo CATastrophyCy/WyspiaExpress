@@ -20,6 +20,10 @@ public class RulesConfigModel {
     @ConfigRange(min = 0, max = 100)
     public double crawlSpeedMultiplier = 2.0;
 
+    @Comment("Multiply movement speed when standing on a vent block or panel. 1 leaves speed unchanged")
+    @ConfigRange(min = 0, max = 100)
+    public double ventSpeedMultiplier = 1.5;
+
     @Comment("By setting this to true shooting a protected player won't drop your revolver regardless if they are innocent or not")
     public boolean disableProtectionGunDrop = true;
 

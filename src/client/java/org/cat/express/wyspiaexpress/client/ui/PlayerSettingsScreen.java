@@ -71,6 +71,8 @@ public final class PlayerSettingsScreen extends Screen {
                 options.add(addDrawableChild(new OptionButton(displayX, panelY + 48, columnWidth, option)));
             } else if (option == Option.PRONOUN_LABELS) {
                 options.add(addDrawableChild(new OptionButton(displayX, panelY + 132, columnWidth, option)));
+            } else if (option == Option.HIGHLIGHT_VENTS) {
+                options.add(addDrawableChild(new OptionButton(panelX + 13, panelY + 128, columnWidth, option)));
             } else {
                 options.add(addDrawableChild(new OptionButton(panelX + 13, rowY, columnWidth, option)));
                 rowY += ROW_HEIGHT;
@@ -118,6 +120,9 @@ public final class PlayerSettingsScreen extends Screen {
         drawGear(context, panelX + 13, panelY + 9, GOLD, 0xFF2D2219);
         context.drawTextWithShadow(textRenderer, title, panelX + 31, panelY + 11, CREAM);
         context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "round_preferences"), panelX + 13, panelY + 36, GOLD);
+        if (PlayerConfigComponent.canEdit(client.player, Option.HIGHLIGHT_VENTS)) {
+            context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "admin"), panelX + 13, panelY + 116, GOLD);
+        }
         context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "display"), displayX, panelY + 36, GOLD);
         context.drawTextWithShadow(textRenderer, Text.translatable(KEY + "pronouns"), displayX, panelY + 70, CREAM);
         Text preview = PlayerProfileUtil.withPronouns(client.player.getName(), client.player.getUuid());
@@ -204,6 +209,7 @@ public final class PlayerSettingsScreen extends Screen {
         private void update() {
             var player = MinecraftClient.getInstance().player;
             active = player != null && PlayerConfigComponent.canEdit(player, option);
+            visible = option != Option.HIGHLIGHT_VENTS || active;
             enabled = player != null && PlayerConfigComponent.KEY.get(player).isEnabled(option);
             setMessage(Text.translatable("options.generic_value", label, state()));
             setTooltip(active ? description : lockedDescription);
@@ -212,6 +218,7 @@ public final class PlayerSettingsScreen extends Screen {
         private Text state() { return Text.translatable(enabled ? "options.on" : "options.off"); }
 
         private void drawBackground(DrawContext context, int mouseX, int mouseY) {
+            if (!visible) return;
             boolean selected = active && (isMouseOver(mouseX, mouseY) || isFocused());
             if (selected) context.fill(getX(), getY(), getRight(), getBottom(), 0xFF473628);
             context.fill(getX(), getBottom() - 1, getRight(), getBottom(), SEPARATOR);

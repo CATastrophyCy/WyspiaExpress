@@ -79,6 +79,7 @@ public class WyspiaExpress implements ModInitializer {
         WatheMapEffects.registerMapEffect(MAP_EFFECT.identifier, MAP_EFFECT);
         WyspiaExpressRoles.init();
         WyspiaExpressItems.init();
+        WyspiaExpressBlocks.init();
         InvisibleArmor.initialize();
         WyspiaExpressSounds.init();
         WyspiaExpressEntities.init();

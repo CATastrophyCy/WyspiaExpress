@@ -1,0 +1,22 @@
+{
+  "multipart": [
+    { "when": { "north": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel" } },
+    { "when": { "east": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 90, "uvlock": true } },
+    { "when": { "south": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 180, "uvlock": true } },
+    { "when": { "west": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 270, "uvlock": true } },
+    { "when": { "up": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel", "x": 270, "uvlock": true } },
+    { "when": { "down": "true" }, "apply": { "model": "wathe:block/anthracite_steel_panel", "x": 90, "uvlock": true } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel" } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 90, "uvlock": true } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 180, "uvlock": true } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel", "y": 270, "uvlock": true } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel", "x": 270, "uvlock": true } },
+    { "when": { "down": "false", "east": "false", "north": "false", "south": "false", "up": "false", "west": "false" },
+      "apply": { "model": "wathe:block/anthracite_steel_panel", "x": 90, "uvlock": true } }
+  ]
+}

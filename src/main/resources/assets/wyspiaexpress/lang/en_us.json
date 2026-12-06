@@ -3,6 +3,7 @@
   "gui.wyspiaexpress.player_config.locked": "Available in the lobby or while spectating.",
   "gui.wyspiaexpress.player_config.round_preferences": "Round preferences",
   "gui.wyspiaexpress.player_config.display": "Display",
+  "gui.wyspiaexpress.player_config.admin": "Admin",
   "gui.wyspiaexpress.player_config.preview": "Name preview  %s",
 
   "gui.wyspiaexpress.player_config.pronouns": "Pronouns",
@@ -26,6 +27,9 @@
 
   "gui.wyspiaexpress.player_config.spectator_info": "Spectator info",
   "gui.wyspiaexpress.player_config.spectator_info.tooltip": "Show the stats and statuses of the player you are looking at. Their name and role stay visible when this is off.",
+
+  "gui.wyspiaexpress.player_config.highlight_vents": "Highlight vents",
+  "gui.wyspiaexpress.player_config.highlight_vents.tooltip": "Outline nearby vent blocks and panels for yourself.",
 
   "commands.setrole.fail": "The game must be running to use this command!",
   "commands.setrole.success": "Set player %s to role %s",
@@ -147,6 +151,10 @@
 
   "tip.wyspiaexpress.items.megaphone": "A body has been reported!",
   "tip.wyspiaexpress.items.megaphone_spectator": "A body has been reported by %s!",
+
+  "itemGroup.wyspiaexpress.vents": "Wyspia Vents",
+  "block.wyspiaexpress.vent_anthracite_steel": "Anthracite Vent Block",
+  "block.wyspiaexpress.vent_anthracite_steel_panel": "Anthracite Vent Panel",
 
   "item.wyspiaexpress.cooldown_refresher": "Cooldown Refresher",
   "item.wyspiaexpress.cooldown_refresher.tooltip": "Debug item: reset all your item, ability and Guesser cooldowns.",

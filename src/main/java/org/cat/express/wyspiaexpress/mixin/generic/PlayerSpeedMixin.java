@@ -10,6 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
+import org.cat.express.wyspiaexpress.WyspiaExpressBlocks;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.PsychoModeState;
 import org.cat.express.wyspiaexpress.util.GameUtil;
@@ -41,6 +42,10 @@ public abstract class PlayerSpeedMixin extends LivingEntity {
             multiplier -= (float) WyspiaExpress.ITEMS_CONFIG.itemConfig.smokeBombConfig.slowness();
         if (isCrawling(self)) {
             multiplier *= getCrawlingSpeedMultiplier(self);
+        }
+        if (isOnGround() && (WyspiaExpressBlocks.isVent(getWorld().getBlockState(getSteppingPos()))
+                || getWorld().getBlockState(getBlockPos()).isOf(WyspiaExpressBlocks.VENT_ANTHRACITE_STEEL_PANEL))) {
+            multiplier *= (float) WyspiaExpress.RULES_CONFIG.ventSpeedMultiplier();
         }
         multiplier *= PsychoModeState.get(self).movementMultiplier();
         return original * multiplier;
