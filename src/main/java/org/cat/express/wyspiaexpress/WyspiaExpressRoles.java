@@ -73,16 +73,14 @@ public class WyspiaExpressRoles {
         });
         AllowPlayerDeath.EVENT.register(((victim, killer,identifier) -> {
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(victim.getWorld());
-
-            if (killer != null) {
-                if (LoversComponent.KEY.get(victim.getWorld()).arePartners(victim.getUuid(), killer.getUuid()))
-                    return false;
-                if (gameWorldComponent.isRole(victim, LICH) && gameWorldComponent.isRole(killer, LICH_GHOUL))
-                    return false;
-                if (gameWorldComponent.isRole(victim, CULT_LEADER) && gameWorldComponent.isRole(killer, CULTIST))
-                    return false;
-            }
-
+            if (killer == null) return true;
+            if (LoversComponent.KEY.get(victim.getWorld()).arePartners(victim.getUuid(), killer.getUuid()))
+                return false;
+            if (gameWorldComponent.isRole(victim, LICH) && gameWorldComponent.isRole(killer, LICH_GHOUL))
+                return false;
+            if ((gameWorldComponent.isRole(victim, CULT_LEADER) || gameWorldComponent.isRole(victim, CULTIST))
+                    && gameWorldComponent.isRole(killer, CULTIST))
+                return false;
             return true;
         }));
     }
