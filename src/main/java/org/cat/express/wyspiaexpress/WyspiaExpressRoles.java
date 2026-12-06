@@ -216,7 +216,7 @@ public class WyspiaExpressRoles {
             false,
             false,
             Role.MoodType.FAKE,
-            200,
+            300,
             true
     ));
     public static Modifier GUESSER = registerModifier(new Modifier(
@@ -362,25 +362,33 @@ public class WyspiaExpressRoles {
             }
 
             Set<String> roleIDs = new HashSet<>();
-            var game = GameWorldComponent.KEY.get(player.getWorld());
+            var world = player.getWorld();
+            var game = GameWorldComponent.KEY.get(world);
             boolean killerMode = game.getGameMode() == WyspiaExpress.KILLER_MODDED_GAMEMODE;
-            boolean neutralMode = game.getGameMode() == WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE;
             ArrayList<Role> allowedKillerRoles = RoleUtil.getKillerRoles(game);
             if (killerMode) allowedKillerRoles.removeIf(candidate -> HIDDEN_ROLES.contains(candidate)
                     || Harpymodloader.NON_MURDER_ROLES.contains(candidate)
                     || !WyspiaExpressKillerModdedGameMode.allowsRole(candidate));
-            if (neutralMode) COPYCAT_ROLES.removeIf(candidate -> !allowedKillerRoles.contains(candidate));
-            int choices = killerMode || neutralMode ? Math.max(1, Math.min(WyspiaExpress.ROLES_CONFIG.pickRoles(), allowedKillerRoles.size()))
-                    : WyspiaExpress.ROLES_CONFIG.pickRoles();
+            allowedKillerRoles.removeIf(candidate -> {
+                var config = ROLES_BASIC_CONFIG.get(candidate);
+                int maximum = Harpymodloader.ROLE_MAX.getOrDefault(candidate.identifier(), Integer.MAX_VALUE);
+                if (config != null) maximum = Math.min(maximum, config.maximumSpawn());
+                long living = world.getPlayers().stream()
+                        .filter(GameFunctions::isPlayerAliveAndSurvival)
+                        .filter(killer -> game.isRole(killer, candidate))
+                        .count();
+                return living >= maximum;
+            });
+            COPYCAT_ROLES.retainAll(allowedKillerRoles);
+            int choices = Math.clamp(WyspiaExpress.ROLES_CONFIG.pickRoles(), 1, Math.max(1, allowedKillerRoles.size()));
             while(roleIDs.size() < choices){
                 String roleID;
                 if(COPYCAT_ROLES.isEmpty()){
-                    ArrayList<Role> killerRoles = killerMode || neutralMode ? new ArrayList<>(allowedKillerRoles) : RoleUtil.getKillerRoles();
-                    if (killerRoles.isEmpty()) {
+                    if (allowedKillerRoles.isEmpty()) {
                         roleIDs.add(RoleUtil.getRoleName(WatheRoles.KILLER));
                         break;
                     }
-                    COPYCAT_ROLES.addAll(killerRoles);
+                    COPYCAT_ROLES.addAll(allowedKillerRoles);
                     Collections.shuffle(COPYCAT_ROLES);
                 }
                 roleID = RoleUtil.getRoleName(COPYCAT_ROLES.getFirst());
