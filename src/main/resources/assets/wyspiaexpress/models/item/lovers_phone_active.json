@@ -1,0 +1,6 @@
+{
+  "parent": "kinswathe:item/phone",
+  "textures": {
+    "layer0": "wyspiaexpress:item/lover_phone_2"
+  }
+}

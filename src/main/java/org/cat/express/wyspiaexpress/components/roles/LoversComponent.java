@@ -86,6 +86,11 @@ public final class LoversComponent implements AutoSyncedComponent {
 
     public boolean arePartners(UUID first, UUID second) { return second.equals(getPartner(first)); }
 
+    public boolean isPhoneGroup(UUID player, UUID group) {
+        Pair pair = getPair(player);
+        return pair != null && pair.lives > 0 && pair.voiceGroup.equals(group);
+    }
+
     public void pair(UUID first, UUID second) {
         if (first.equals(second) || getPair(first) != null || getPair(second) != null) {
             throw new IllegalArgumentException("Lovers must be two distinct, unpaired players");

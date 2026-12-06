@@ -1,3 +1,12 @@
 {
-  "parent": "kinswathe:item/phone"
+  "parent": "kinswathe:item/phone",
+  "textures": {
+    "layer0": "wyspiaexpress:item/lover_phone_1"
+  },
+  "overrides": [
+    {
+      "predicate": { "wyspiaexpress:phone_active": 1.0 },
+      "model": "wyspiaexpress:item/lovers_phone_active"
+    }
+  ]
 }

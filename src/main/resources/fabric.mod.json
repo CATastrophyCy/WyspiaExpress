@@ -20,6 +20,7 @@
       "org.cat.express.wyspiaexpress.WyspiaExpress"
     ],
     "cardinal-components": ["org.cat.express.wyspiaexpress.WyspiaExpressComponents"],
+    "voicechat": ["org.cat.express.wyspiaexpress.voicechat.LoversVoicePlugin"],
     "controlify": [
       "org.cat.express.wyspiaexpress.client.compat.WatheControlifyPlugin"
     ]

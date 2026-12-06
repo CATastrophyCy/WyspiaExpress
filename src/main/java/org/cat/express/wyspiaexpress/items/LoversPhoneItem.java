@@ -25,6 +25,6 @@ public final class LoversPhoneItem extends Item {
         if (user instanceof ServerPlayerEntity player && !LoversComponent.KEY.get(world).togglePhone(player)) {
             return TypedActionResult.fail(user.getStackInHand(hand));
         }
-        return TypedActionResult.success(user.getStackInHand(hand), world.isClient());
+        return TypedActionResult.consume(user.getStackInHand(hand));
     }
 }

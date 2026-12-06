@@ -18,6 +18,7 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.minecraft.client.util.InputUtil;
@@ -46,11 +47,13 @@ import org.cat.express.wyspiaexpress.client.ui.PlayerSettingsScreen;
 import org.cat.express.wyspiaexpress.client.util.PlayerProfileUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryTrash;
 import org.cat.express.wyspiaexpress.client.ui.SleepingHitbox;
+import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
 import org.cat.express.wyspiaexpress.mixin.generic.PlayerStaminaAccessor;
 import org.cat.express.wyspiaexpress.packets.StaminaS2CPacket;
 import org.cat.express.wyspiaexpress.packets.ResetAttackCooldownS2CPacket;
 import org.cat.express.wyspiaexpress.packets.VersionCheckNetwork;
 import org.cat.express.wyspiaexpress.util.VersionUtil;
+import org.cat.express.wyspiaexpress.voicechat.LoversVoicePlugin;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.concurrent.CompletableFuture;
@@ -73,6 +76,14 @@ public class WyspiaexpressClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ResetAttackCooldownS2CPacket.ID, (packet, context) ->
                 context.player().resetLastAttackedTicks());
         registerItemToolTips();
+        ModelPredicateProviderRegistry.register(WyspiaExpressItems.LOVERS_PHONE,
+                Identifier.of(WyspiaExpress.MOD_ID, "phone_active"), (stack, world, entity, seed) -> {
+                    var player = MinecraftClient.getInstance().player;
+                    if (player == null) return 0;
+                    var group = LoversVoicePlugin.getClientGroup();
+                    return group != null && LoversComponent.KEY.get(player.getWorld())
+                            .isPhoneGroup(player.getUuid(), group.getId()) ? 1 : 0;
+                });
         registerItemsBlood();
         registerAbilityKey();
         registerAbilityPacket();
