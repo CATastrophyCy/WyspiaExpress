@@ -33,29 +33,32 @@ public class PlayerShieldMixin {
                 && PlayerPsychoComponent.KEY.get(killer).getPsychoTicks() > 0) {
             killer.resetLastAttackedTicks();
         }
+
+        PlayerPsychoComponent psycho = PlayerPsychoComponent.KEY.get(victim);
+        boolean psychoRework = WyspiaExpress.RULES_CONFIG.psycho.rework();
+        boolean psychoCanBlock = GameConstants.DeathReasons.POISON.equals(deathReason)
+                || GameConstants.DeathReasons.KNIFE.equals(deathReason)
+                || GameConstants.DeathReasons.BAT.equals(deathReason)
+                || GameConstants.DeathReasons.GRENADE.equals(deathReason)
+                || GameConstants.DeathReasons.GUN.equals(deathReason);
+        if (psychoRework && psycho.getPsychoTicks() > 0 && psychoCanBlock) {
+            wyspiaexpress$blockWithPsycho(victim, deathReason);
+            ci.cancel();
+            return;
+        }
+
         if (!AllowPlayerDeath.EVENT.invoker().allowDeath(victim, killer, deathReason)) {
             wyspiaexpress$showProtection(victim, deathReason, WyspiaExpress.RULES_CONFIG.blockStunTicks());
             ci.cancel();
             return;
         }
 
-        PlayerPsychoComponent psycho = PlayerPsychoComponent.KEY.get(victim);
         if (psycho.getPsychoTicks() > 0) {
-            if (GameConstants.DeathReasons.POISON.equals(deathReason)
-                    || GameConstants.DeathReasons.KNIFE.equals(deathReason)
-                    || GameConstants.DeathReasons.BAT.equals(deathReason)
-                    || GameConstants.DeathReasons.GRENADE.equals(deathReason)
-                    || GameConstants.DeathReasons.GUN.equals(deathReason)) {
-                if (WyspiaExpress.RULES_CONFIG.psycho.rework() || psycho.getArmour() > 0) {
-                    if (!WyspiaExpress.RULES_CONFIG.psycho.rework()) psycho.setArmour(psycho.getArmour() - 1);
-                    PsychoModeState.get(victim).blockHit();
-                    victim.resetLastAttackedTicks();
-                    ResetAttackCooldownS2CPacket.send(victim);
-                    victim.playSoundToPlayer(WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 5F, 1F);
-                    wyspiaexpress$showProtection(victim, deathReason, WyspiaExpress.RULES_CONFIG.psychoStunTicks());
-                    ci.cancel();
-                    return;
-                }
+            if (!psychoRework && psychoCanBlock && psycho.getArmour() > 0) {
+                psycho.setArmour(psycho.getArmour() - 1);
+                wyspiaexpress$blockWithPsycho(victim, deathReason);
+                ci.cancel();
+                return;
             }
             // Otherwise Wathe's own armour check would still absorb this death.
             psycho.stopPsycho();
@@ -63,6 +66,15 @@ public class PlayerShieldMixin {
 
         if (GameFunctions.isPlayerAliveAndSurvival(victim)
                 && LoversComponent.KEY.get(victim.getWorld()).trySurviveLethalHit(victim)) ci.cancel();
+    }
+
+    @Unique
+    private static void wyspiaexpress$blockWithPsycho(PlayerEntity victim, Identifier deathReason) {
+        PsychoModeState.get(victim).blockHit();
+        victim.resetLastAttackedTicks();
+        ResetAttackCooldownS2CPacket.send(victim);
+        victim.playSoundToPlayer(WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 5F, 1F);
+        wyspiaexpress$showProtection(victim, deathReason, WyspiaExpress.RULES_CONFIG.psychoStunTicks());
     }
 
     @Unique
