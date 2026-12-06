@@ -24,6 +24,8 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.resource.ResourceType;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import org.BsXinQin.kinswathe.KinsWatheItems;
@@ -144,6 +146,9 @@ public class WyspiaexpressClient implements ClientModInitializer {
         ItemTooltipCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, finalTooltips);
         ItemTooltipCallback.EVENT.register(finalTooltips, (stack, context, type, lines) -> {
             ItemToolTip.updateCooldownTip(stack, lines);
+            if (ItemToolTip.canSeePoisonedItem(stack)) {
+                lines.add(Text.translatable("tip.wyspiaexpress.items.poisoned").formatted(Formatting.GREEN));
+            }
             ItemToolTip.addHandVisibilityTip(stack, lines);
         });
     }

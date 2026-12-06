@@ -1,7 +1,9 @@
 package org.cat.express.wyspiaexpress.client.items;
 
 import dev.doctor4t.ratatouille.util.TextUtils;
+import dev.doctor4t.wathe.api.event.CanSeePoison;
 import dev.doctor4t.wathe.client.util.WatheItemTooltips;
+import dev.doctor4t.wathe.index.WatheDataComponentTypes;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LoreComponent;
@@ -19,6 +21,12 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class ItemToolTip {
+
+    public static boolean canSeePoisonedItem(ItemStack stack) {
+        var player = MinecraftClient.getInstance().player;
+        return player != null && stack.contains(WatheDataComponentTypes.POISONER)
+                && CanSeePoison.EVENT.invoker().visible(player);
+    }
 
     public static void addWrenchCooldowns(ItemStack stack, List<Text> tooltip) {
         if (!stack.isOf(KinsWatheItems.WRENCH)) return;
