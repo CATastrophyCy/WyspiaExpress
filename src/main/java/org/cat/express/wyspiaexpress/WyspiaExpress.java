@@ -199,7 +199,7 @@ public class WyspiaExpress implements ModInitializer {
         PronounsS2CPacket.register();
         LichReviveC2SPacket.register();
         CultLeaderReviveC2SPacket.register();
-        OutlawRevolverC2SPacket.register();
+        CustomRevolverC2SPacket.register();
         NoTargetAbilityC2SPacket.register();
         RolePickC2SPacket.register();
         GuessC2SPacket.register();

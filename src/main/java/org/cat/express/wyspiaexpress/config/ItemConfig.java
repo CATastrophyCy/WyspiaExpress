@@ -30,6 +30,9 @@ public class ItemConfig {
     @Comment("Configuration for OUTLAW_REVOLVER")
     public OutlawRevolverConfig outlawRevolverConfig = new OutlawRevolverConfig();
 
+    @Comment("Configuration for VILLAIN_REVOLVER")
+    public VillainRevolverConfig villainRevolverConfig = new VillainRevolverConfig();
+
     @Comment("Configuration for RITUAL_DAGGER")
     public RitualDaggerConfig ritualDaggerConfig = new RitualDaggerConfig();
 
@@ -156,6 +159,18 @@ public class ItemConfig {
         public int missCooldown = 90;
 
     }
+    public static class VillainRevolverConfig {
+        @Comment("Basic item configuration")
+        public ItemBasicConfig basic = new ItemBasicConfig();
+        @Comment("Cooldown after shooting, in seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE / 20)
+        public int cooldown = 12;
+        @Comment("Cooldown after killing a player, in seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE / 20)
+        public int killCooldown = 30;
+
+    }
+
     public static class RitualDaggerConfig{
         @Comment("Basic item configuration")
         public ItemBasicConfig basic = new ItemBasicConfig();

@@ -133,6 +133,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
             ItemToolTip.addTooltip(WyspiaExpressItems.FUN_BOX, itemStack, list);
             ItemToolTip.addTooltip(WyspiaExpressItems.MEGAPHONE, itemStack, list);
             ItemToolTip.addTooltip(WyspiaExpressItems.OUTLAW_REVOLVER, itemStack, list);
+            ItemToolTip.addTooltip(WyspiaExpressItems.VILLAIN_REVOLVER, itemStack, list);
             ItemToolTip.addTooltip(WyspiaExpressItems.RITUAL_DAGGER, itemStack, list);
             ItemToolTip.addTooltip(WyspiaExpressItems.TAPE, itemStack, list);
             ItemToolTip.addTooltip(WyspiaExpressItems.SENSE_DEAD, itemStack, list);
@@ -178,6 +179,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
     }
     private static void registerItemsBlood(){
         wathe_blood.Weapons.addWeapon(WyspiaExpressItems.OUTLAW_REVOLVER, 3.0F, 1.0F, 9, 12, new Vec3d(0.5F, 0.5F, 0.5F));
+        wathe_blood.Weapons.addWeapon(WyspiaExpressItems.VILLAIN_REVOLVER, 3.0F, 1.0F, 9, 12, new Vec3d(0.5F, 0.5F, 0.5F));
         wathe_blood.Weapons.addWeapon(KinsWatheItems.HUNTING_KNIFE, 1.0F, 0.3, 7, 8, new Vec3d(0.3, 0.3, 0.3));
     }
 }

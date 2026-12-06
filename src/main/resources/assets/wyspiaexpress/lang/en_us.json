@@ -172,6 +172,8 @@
 
   "item.wyspiaexpress.outlaw_revolver": "Outlaw Revolver",
   "item.wyspiaexpress.outlaw_revolver.tooltip": "You feel no remorse when shooting innocents with this revolver\nThe cooldown is increased if you miss your shot",
+  "item.wyspiaexpress.villain_revolver": "Villain's Revolver",
+  "item.wyspiaexpress.villain_revolver.tooltip": "Point, right-click and shoot\nKilling a player increases the cooldown\nStays with you when you shoot an innocent\nDrops as a regular revolver on death",
 
   "item.wyspiaexpress.ritual_dagger": "Ritual Dagger",
   "item.wyspiaexpress.ritual_dagger.tooltip": "Sometimes force is needed to make them believe!\nPlayers stabbed with this will instead get stunned and converted to a Cultist\nPlayers in Psycho mode are stunned without being converted",

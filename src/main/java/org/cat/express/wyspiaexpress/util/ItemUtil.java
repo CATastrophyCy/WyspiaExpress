@@ -54,7 +54,13 @@ public final class ItemUtil {
 
     public static int nativeCooldownTicks(Item item) {
         captureNativeCooldowns();
+        if (item == WyspiaExpressItems.VILLAIN_REVOLVER) item = WatheItems.REVOLVER;
         return nativeCooldowns.getOrDefault(item, 0);
+    }
+
+    public static ItemStack getDeathDrop(ItemStack stack) {
+        return stack.isOf(WyspiaExpressItems.VILLAIN_REVOLVER)
+                ? stack.copyComponentsToNewStack(WatheItems.REVOLVER, stack.getCount()) : stack;
     }
 
     public static void refreshConfiguredCooldowns() {
@@ -97,6 +103,7 @@ public final class ItemUtil {
                 Map.entry(WyspiaExpressItems.FAKE_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.fakeRevolverConfig.cooldown()),
                 Map.entry(WyspiaExpressItems.MEGAPHONE, WyspiaExpress.ITEMS_CONFIG.itemConfig.megaphoneConfig.cooldown()),
                 Map.entry(WyspiaExpressItems.OUTLAW_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.outlawRevolverConfig.cooldown()),
+                Map.entry(WyspiaExpressItems.VILLAIN_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.villainRevolverConfig.cooldown()),
                 Map.entry(WyspiaExpressItems.RITUAL_DAGGER, WyspiaExpress.ITEMS_CONFIG.itemConfig.ritualDaggerConfig.cooldown()),
                 Map.entry(WyspiaExpressItems.TAPE, WyspiaExpress.ITEMS_CONFIG.itemConfig.tapeConfig.cooldown()),
                 Map.entry(WyspiaExpressItems.SENSE_DEAD, WyspiaExpress.ITEMS_CONFIG.itemConfig.senseDeadConfig.cooldown()),
@@ -133,7 +140,11 @@ public final class ItemUtil {
         return config != null && !config.renderItemOnHand();
     }
     public static boolean isHoldingItem(PlayerEntity viewer, LivingEntity entity, Item item) {
+        return getVisibleMainHandStack(viewer, entity).isOf(item);
+    }
+
+    public static ItemStack getVisibleMainHandStack(PlayerEntity viewer, LivingEntity entity) {
         ItemStack psychosisItem = PlayerMoodComponent.KEY.get(viewer).getPsychosisItems().get(entity.getUuid());
-        return psychosisItem != null ? psychosisItem.isOf(item) : entity.getMainHandStack().isOf(item);
+        return psychosisItem != null ? psychosisItem : entity.getMainHandStack();
     }
 }

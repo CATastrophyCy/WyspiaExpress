@@ -20,6 +20,7 @@
     "generic.KeepGameGoingMixin",
     "generic.PassiveIncomeMixin",
     "generic.PlayerDeathMixin",
+    "generic.PlayerInventoryDeathDropsMixin",
     "generic.PlayerMoodMixin",
     "generic.PlayerPsychoMixin",
     "generic.PlayerShieldMixin",

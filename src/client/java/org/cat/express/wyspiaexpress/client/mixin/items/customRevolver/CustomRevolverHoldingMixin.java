@@ -1,11 +1,11 @@
-package org.cat.express.wyspiaexpress.client.mixin.items.outlawRevolver;
+package org.cat.express.wyspiaexpress.client.mixin.items.customRevolver;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Arm;
-import org.cat.express.wyspiaexpress.WyspiaExpressItems;
+import org.cat.express.wyspiaexpress.items.CustomRevolverItem;
 import org.cat.express.wyspiaexpress.util.ItemUtil;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BipedEntityModel.class)
-public class OutlawRevolverHoldingMixin <T extends LivingEntity> {
+public class CustomRevolverHoldingMixin <T extends LivingEntity> {
     @Shadow
     @Final
     public ModelPart leftArm;
@@ -30,14 +30,14 @@ public class OutlawRevolverHoldingMixin <T extends LivingEntity> {
     public ModelPart head;
 
     @Inject(method = "positionRightArm", at = @At("TAIL"))
-    private void wyspiaexpress$holdRevolverRightArm(T entity, CallbackInfo ci) {
+    private void wyspiaexpress$holdCustomRevolverRightArm(T entity, CallbackInfo ci) {
         if (isHoldingGun(entity) && entity.getMainArm() == Arm.RIGHT) {
             holdGun(this.rightArm, this.leftArm, this.head, true);
         }
     }
 
     @Inject(method = "positionLeftArm", at = @At("TAIL"))
-    private void wyspiaexpress$holdRevolverLeftArm(T entity, CallbackInfo ci) {
+    private void wyspiaexpress$holdCustomRevolverLeftArm(T entity, CallbackInfo ci) {
         if (isHoldingGun(entity) && entity.getMainArm() != Arm.RIGHT) {
             holdGun(this.rightArm, this.leftArm, this.head, false);
         }
@@ -45,7 +45,7 @@ public class OutlawRevolverHoldingMixin <T extends LivingEntity> {
 
     @Unique
     private boolean isHoldingGun(T entity) {
-        return ItemUtil.isHoldingItem(MinecraftClient.getInstance().player, entity, WyspiaExpressItems.OUTLAW_REVOLVER);
+        return ItemUtil.getVisibleMainHandStack(MinecraftClient.getInstance().player, entity).getItem() instanceof CustomRevolverItem;
     }
     @Unique
     private static void holdGun(ModelPart holdingArm, ModelPart otherArm, ModelPart head, boolean rightArmed) {

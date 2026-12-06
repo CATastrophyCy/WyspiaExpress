@@ -1,4 +1,4 @@
-package org.cat.express.wyspiaexpress.client.mixin.items.outlawRevolver;
+package org.cat.express.wyspiaexpress.client.mixin.items.customRevolver;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -17,13 +17,15 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
+import org.cat.express.wyspiaexpress.items.CustomRevolverItem;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(HeldItemRenderer.class)
-public class OutlawRevolverMixin {
+public class CustomRevolverMixin {
     @Shadow
     private ItemStack mainHand;
 
@@ -43,10 +45,7 @@ public class OutlawRevolverMixin {
     ) {
 
         original.call(instance, entity, stack, renderMode, leftHanded, matrices, vertexConsumers, world, light, overlay, seed);
-        boolean isRevolver = stack.isOf(WyspiaExpressItems.OUTLAW_REVOLVER)
-                || stack.isOf(WyspiaExpressItems.FAKE_REVOLVER);
-
-        if (entity instanceof PlayerEntity playerEntity && isRevolver) {
+        if (entity instanceof PlayerEntity playerEntity && isCustomRevolver(stack)) {
             if (!playerEntity.getUuid().equals(MinecraftClient.getInstance().player.getUuid()) || !renderMode.isFirstPerson()) {
                 MatrixParticleManager.setMuzzlePosForPlayer(playerEntity, MatrixUtils.matrixToVec(matrices));
             }
@@ -63,15 +62,13 @@ public class OutlawRevolverMixin {
     private boolean wyspiaexpress$ignoreNbtUpdate(boolean original, @Local(ordinal = 0) ItemStack newItemStack) {
         if (!original) {
             // Check the mainHand directly like Wathe does, instead of the method arguments
-            boolean oldIsRevolver = this.mainHand.isOf(WyspiaExpressItems.FAKE_REVOLVER) ||
-                    this.mainHand.isOf(WyspiaExpressItems.OUTLAW_REVOLVER);
-
-            boolean newIsRevolver = newItemStack.isOf(WyspiaExpressItems.FAKE_REVOLVER) ||
-                    newItemStack.isOf(WyspiaExpressItems.OUTLAW_REVOLVER);
-            if (oldIsRevolver && newIsRevolver) {
-                return true;
-            }
+            return isCustomRevolver(this.mainHand) && isCustomRevolver(newItemStack);
         }
         return original;
+    }
+
+    @Unique
+    private static boolean isCustomRevolver(ItemStack stack) {
+        return stack.getItem() instanceof CustomRevolverItem || stack.isOf(WyspiaExpressItems.FAKE_REVOLVER);
     }
 }

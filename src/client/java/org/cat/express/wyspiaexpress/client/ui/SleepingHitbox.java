@@ -12,6 +12,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.explosion.Explosion;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
+import org.cat.express.wyspiaexpress.items.CustomRevolverItem;
 import org.cat.express.wyspiaexpress.client.items.ThrowablePreview;
 import org.cat.express.wyspiaexpress.util.GameUtil;
 
@@ -54,7 +55,7 @@ public final class SleepingHitbox {
             return player.getEntityInteractionRange();
         }
         if (held.isOf(WatheItems.DERRINGER)) return 7;
-        if (held.isOf(WatheItems.REVOLVER) || held.isOf(WyspiaExpressItems.OUTLAW_REVOLVER)
+        if (held.isOf(WatheItems.REVOLVER) || held.getItem() instanceof CustomRevolverItem
                 || held.isOf(KinsWatheItems.BLOWGUN)) return 15;
         if (held.isOf(WatheItems.KNIFE) || held.isOf(KinsWatheItems.HUNTING_KNIFE)
                 || held.isOf(WyspiaExpressItems.RITUAL_DAGGER) || held.isOf(KinsWatheItems.PAN)) return 3;

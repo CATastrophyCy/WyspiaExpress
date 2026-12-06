@@ -45,6 +45,7 @@ public enum EnumShopEntry {
     FUN_BOX,
     MEGAPHONE,
     OUTLAW_REVOLVER,
+    VILLAIN_REVOLVER,
     RITUAL_DAGGER,
     SENSE_DEAD,
     SMOKE_BOMB,

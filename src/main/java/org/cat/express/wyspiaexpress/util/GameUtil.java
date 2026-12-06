@@ -133,7 +133,7 @@ public final class GameUtil {
         for (int slot = 0; slot < inventory.size(); slot++) {
             ItemStack stack = inventory.getStack(slot);
             if (GameFunctions.shouldDropOnDeath(stack, victim)) {
-                victim.dropItem(stack, true, false);
+                victim.dropItem(ItemUtil.getDeathDrop(stack), true, false);
                 inventory.setStack(slot, ItemStack.EMPTY);
             }
         }

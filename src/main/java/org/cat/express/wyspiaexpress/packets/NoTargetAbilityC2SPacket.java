@@ -82,6 +82,7 @@ public record NoTargetAbilityC2SPacket() implements CustomPayload {
         player.getItemCooldownManager().set(WyspiaExpressItems.OUTLAW_REVOLVER, 0);
         player.getItemCooldownManager().set(WyspiaExpressItems.FAKE_REVOLVER, 0);
         player.getItemCooldownManager().set(WatheItems.REVOLVER, 0);
+        player.getItemCooldownManager().set(WyspiaExpressItems.VILLAIN_REVOLVER, 0);
         player.getItemCooldownManager().set(WatheItems.DERRINGER, 0);
         if( WyspiaExpress.ROLES_CONFIG.roleConfig.outlawConfig.enableAbilitySound()) {
             player.getWorld().playSound(player, player.getX(), player.getY(), player.getZ(), WyspiaExpressSounds.ITEM_ABILITY_OUTLAW, SoundCategory.PLAYERS,

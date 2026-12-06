@@ -48,6 +48,7 @@ public class WyspiaExpressItems {
     public static final Item TP_READY = registerItem(new TpReadyItem(new Item.Settings().maxCount(1)), "tp_ready");
     public static final Item MEGAPHONE = registerItem(new MegaphoneItem(new Item.Settings().maxCount(4)), "megaphone");
     public static final Item OUTLAW_REVOLVER = registerItem(new OutlawRevolverItem(new Item.Settings().maxCount(1)), "outlaw_revolver");
+    public static final Item VILLAIN_REVOLVER = registerItem(new VillainRevolverItem(new Item.Settings().maxCount(1)), "villain_revolver");
     public static final Item RITUAL_DAGGER = registerItem(new RitualDaggerItem(new Item.Settings().maxCount(1)), "ritual_dagger");
     public static final Item TAPE = registerItem(new TapeItem(new Item.Settings().maxCount(4)), "tape");
     public static final Item SMOKE_BOMB = registerItem(new SmokeBombItem(new Item.Settings().maxCount(1)), "smoke_bomb");
@@ -70,6 +71,7 @@ public class WyspiaExpressItems {
         ITEMS_BASIC_CONFIG.put(FAKE_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.fakeRevolverConfig.basic);
         ITEMS_BASIC_CONFIG.put(MEGAPHONE, WyspiaExpress.ITEMS_CONFIG.itemConfig.megaphoneConfig.basic);
         ITEMS_BASIC_CONFIG.put(OUTLAW_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.outlawRevolverConfig.basic);
+        ITEMS_BASIC_CONFIG.put(VILLAIN_REVOLVER, WyspiaExpress.ITEMS_CONFIG.itemConfig.villainRevolverConfig.basic);
         ITEMS_BASIC_CONFIG.put(TAPE, WyspiaExpress.ITEMS_CONFIG.itemConfig.tapeConfig.basic);
         ITEMS_BASIC_CONFIG.put(RITUAL_DAGGER, WyspiaExpress.ITEMS_CONFIG.itemConfig.ritualDaggerConfig.basic);
         ITEMS_BASIC_CONFIG.put(SMOKE_BOMB, WyspiaExpress.ITEMS_CONFIG.itemConfig.smokeBombConfig.basic);
@@ -106,6 +108,7 @@ public class WyspiaExpressItems {
         registerItemGroup(FAKE_REVOLVER, WatheItems.EQUIPMENT_GROUP);
         registerItemGroup(MEGAPHONE, WatheItems.EQUIPMENT_GROUP);
         registerItemGroup(OUTLAW_REVOLVER, WatheItems.EQUIPMENT_GROUP);
+        registerItemGroup(VILLAIN_REVOLVER, WatheItems.EQUIPMENT_GROUP);
         registerItemGroup(RITUAL_DAGGER, WatheItems.EQUIPMENT_GROUP);
         registerItemGroup(TAPE, WatheItems.EQUIPMENT_GROUP);
         registerItemGroup(SMOKE_BOMB, WatheItems.EQUIPMENT_GROUP);

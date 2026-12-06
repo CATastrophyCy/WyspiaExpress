@@ -170,6 +170,7 @@ public class ShopUtil {
                 itemCooldown.set(KinsWatheItems.POISON_INJECTOR, GameConstants.getInTicks(0, 0));
                 itemCooldown.set(WatheItems.KNIFE, GameConstants.getInTicks(0, 0));
                 itemCooldown.set(WatheItems.REVOLVER, GameConstants.getInTicks(0, 0));
+                itemCooldown.set(WyspiaExpressItems.VILLAIN_REVOLVER, GameConstants.getInTicks(0, 0));
                 itemCooldown.set(WatheItems.GRENADE, GameConstants.getInTicks(0, 0));
                 itemCooldown.set(WyspiaExpressItems.OUTLAW_REVOLVER, GameConstants.getInTicks(0, 0));
                 itemCooldown.set(WyspiaExpressItems.FAKE_REVOLVER, GameConstants.getInTicks(0, 0));
@@ -351,6 +352,9 @@ public class ShopUtil {
                 break;
             case OUTLAW_REVOLVER:
                 item = WyspiaExpressItems.OUTLAW_REVOLVER;
+                break;
+            case VILLAIN_REVOLVER:
+                item = WyspiaExpressItems.VILLAIN_REVOLVER;
                 break;
             case RITUAL_DAGGER:
                 item = WyspiaExpressItems.RITUAL_DAGGER;

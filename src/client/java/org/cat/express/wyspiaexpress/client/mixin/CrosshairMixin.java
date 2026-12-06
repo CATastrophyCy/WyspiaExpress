@@ -21,6 +21,7 @@ import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
+import org.cat.express.wyspiaexpress.items.CustomRevolverItem;
 import org.cat.express.wyspiaexpress.util.GameUtil;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -61,7 +62,7 @@ public class CrosshairMixin {
         ItemCooldownManager manager = player.getItemCooldownManager();
         if (    mainHandStack.isOf(WatheItems.REVOLVER) ||
                 mainHandStack.isOf(KinsWatheItems.BLOWGUN) ||
-                mainHandStack.isOf(WyspiaExpressItems.OUTLAW_REVOLVER)
+                mainHandStack.getItem() instanceof CustomRevolverItem
         ) {
             ci.cancel();
             context.getMatrices().push();
