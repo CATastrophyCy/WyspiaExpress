@@ -19,6 +19,7 @@
     "generic.HornStartMixin",
     "generic.KeepGameGoingMixin",
     "generic.PassiveIncomeMixin",
+    "generic.PlayerBodyHitboxMixin",
     "generic.PlayerDeathMixin",
     "generic.PlayerInventoryDeathDropsMixin",
     "generic.PlayerMoodMixin",
