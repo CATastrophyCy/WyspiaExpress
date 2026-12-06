@@ -53,6 +53,8 @@
 	"freeze": true,
 	// The time, in seconds, it takes for a player to die when staying outside for too long
 	"freezeTimer": 75,
+	// Show the frost overlay below this fraction of the freezing bar. 0.5 is 50%, 0 disables it
+	"freezeOverlayThreshold": 0.5,
 	// Enable depression killing
 	"depressionKilling": true,
 	// The time, in seconds, it takes for a player to die when staying depressed for too long
@@ -61,6 +63,8 @@
 	"enableItemBoundChecking": true,
 	// Enable killer having role color instinct on killer-aligned neutrals
 	"killerSpecialInstinct": false,
+	// Hide notes from instinct except for spectators
+	"hideNotesFromInstinct": true,
 	// Killer instinct brightness. 0 keeps normal darkness, 1 matches spectators
 	"killerInstinctBrightness": 0.5
 }

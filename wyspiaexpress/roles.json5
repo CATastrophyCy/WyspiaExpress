@@ -2,7 +2,7 @@
 	// Enable role picking for killers
 	"enableRolePicking": true,
 	// Number of roles to pick
-	"pickRoles": 2,
+	"pickRoles": 3,
 	// Amount of time, in seconds before a random role is assigned instead
 	"randomRoleTime": 120,
 	/*  === ROLE CONFIGURATION GUIDE ===
@@ -42,7 +42,6 @@
 				"shopEntries": [
 					"KNIFE;250;-1;WEAPON",
 					"REVOLVER;350;-1;WEAPON",
-					"KNOCKOUT_DRUG;50;-1;POISON",
 					"CAPTURE_DEVICE;35;-1;TOOL",
 					"SMOKE_BOMB;35;-1;TOOL",
 					"PAN;75;-1;TOOL",
@@ -55,8 +54,8 @@
 				],
 				"passiveIncome": true,
 				"taskIncome": 50,
-				"items": ["PILL", "CROWBAR"],
-				"itemAmount": [1, 1],
+				"items": ["PILL", "CROWBAR", "KNOCKOUT_DRUG"],
+				"itemAmount": [1, 1, 1],
 				"minimumPlayerSpawn": 12,
 				"maximumPlayerSpawn": 99,
 				"playersPerAdditionalSpawn": 12,
@@ -73,10 +72,10 @@
 			"stage2ShopEntries": [
 				"KNIFE;100;-1;WEAPON",
 				"POISON_INJECTOR;125;-1;WEAPON",
-				"BLOWGUN;225;-1;WEAPON",
+				"BLOWGUN;200;-1;WEAPON",
 				"REVOLVER;300;-1;WEAPON",
-				"PSYCHO_MODE;450;-1;WEAPON",
-				"GRENADE;400;-1;WEAPON",
+				"PSYCHO_MODE;400;-1;WEAPON",
+				"GRENADE;350;-1;WEAPON",
 				"LOCKPICK;150;-1;TOOL",
 				"FIRECRACKER;5;-1;TOOL",
 				"NOTE;10;-1;TOOL",
@@ -147,7 +146,7 @@
 				"minimumPlayerSpawn": 15,
 				"maximumPlayerSpawn": 99,
 				"playersPerAdditionalSpawn": 0,
-				"maximumSpawn": 1,
+				"maximumSpawn": 5,
 				"seePoison": true
 			},
 			// Ability cooldown, in seconds
@@ -318,7 +317,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
-				"taskIncome": 30,
+				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
@@ -425,7 +424,7 @@
 				"seePoison": true
 			},
 			// Teleport cooldown, in seconds
-			"cooldown": 60,
+			"cooldown": 120,
 			// Config options for LOVER_2. Pair spawn rules use Lover 1
 			"lover2Config": {
 				// Basic role configuration for Lover 2
@@ -592,7 +591,7 @@
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},
@@ -696,7 +695,7 @@
 					"minimumPlayerSpawn": 1,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				},
 				// Cooldown after the disguise ends, in seconds
@@ -730,7 +729,7 @@
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				},
 				// Ability cooldown, in seconds
@@ -766,7 +765,7 @@
 					"minimumPlayerSpawn": 6,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},
@@ -984,7 +983,7 @@
 					"minimumPlayerSpawn": 1,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},
@@ -1014,7 +1013,7 @@
 					"minimumPlayerSpawn": 15,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},
@@ -1076,7 +1075,7 @@
 					"minimumPlayerSpawn": 6,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},
@@ -1109,7 +1108,7 @@
 					"minimumPlayerSpawn": 15,
 					"maximumPlayerSpawn": 99,
 					"playersPerAdditionalSpawn": 0,
-					"maximumSpawn": 1,
+					"maximumSpawn": 5,
 					"seePoison": true
 				}
 			},

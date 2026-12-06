@@ -11,6 +11,15 @@
 		"blackOutCooldown": 150,
 		// Cooldown for POWER_RESTORE, in seconds
 		"powerRestoreCooldown": 240,
+		// Configuration for LOVERS_PHONE
+		"loversPhoneConfig": {
+			// Basic item configuration
+			"basic": {
+				"renderItemOnHand": false,
+				"canPunchPlayers": false,
+				"dropOnDeath": false
+			}
+		},
 		// Configuration for FAKE_REVOLVER
 		"fakeRevolverConfig": {
 			// Basic item configuration
@@ -70,6 +79,19 @@
 			"cooldown": 90,
 			// Cooldown when hitting nothing, in seconds, minimum 0
 			"missCooldown": 12
+		},
+		// Configuration for VILLAIN_REVOLVER
+		"villainRevolverConfig": {
+			// Basic item configuration
+			"basic": {
+				"renderItemOnHand": true,
+				"canPunchPlayers": false,
+				"dropOnDeath": true
+			},
+			// Cooldown after shooting, in seconds
+			"cooldown": 12,
+			// Cooldown after killing a player, in seconds
+			"killCooldown": 30
 		},
 		// Configuration for RITUAL_DAGGER
 		"ritualDaggerConfig": {
@@ -198,6 +220,15 @@
 				"dropOnDeath": false
 			}
 		},
+		// Configuration for PHONE
+		"phoneConfig": {
+			// Basic item configuration
+			"basic": {
+				"renderItemOnHand": false,
+				"canPunchPlayers": false,
+				"dropOnDeath": false
+			}
+		},
 		// Configuration for HUNTING_KNIFE
 		"huntingKnifeConfig": {
 			// Basic item configuration
@@ -305,14 +336,16 @@
 				"canPunchPlayers": false,
 				"dropOnDeath": false
 			},
-			// Cooldown, in seconds
-			"cooldown": 45,
+			// Cooldown after repairing a door pried open with a crowbar, in seconds
+			"crowbarRepairCooldown": 30,
+			// Cooldown after repairing a door jammed with a lockpick, in seconds
+			"lockpickRepairCooldown": 90,
 			// Whether to enable light restoration function
 			"lightRestoration": true,
 			// Radius of light restoration
 			"radius": 18,
-			// Cooldown of light restoration
-			"lightRestorationCooldown": 45
+			// Cooldown after restoring nearby lights, in seconds
+			"lightRestorationCooldown": 30
 		}
 	}
 }
