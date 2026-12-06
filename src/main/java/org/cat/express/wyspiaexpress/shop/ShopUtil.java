@@ -24,6 +24,7 @@ import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 import org.BsXinQin.kinswathe.component.PlayerEffectComponent;
 import org.BsXinQin.kinswathe.roles.technician.TechnicianComponent;
 import org.agmas.noellesroles.ModItems;
+import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
 import org.cat.express.wyspiaexpress.components.AbilityCooldownComponent;
@@ -62,6 +63,8 @@ public class ShopUtil {
         GuesserComponent.KEY.get(player).reset();
         AbilityPlayerComponent.KEY.get(player).reset(); // Kin's Wathe
         org.agmas.noellesroles.AbilityPlayerComponent.KEY.get(player).reset();
+        var morph = MorphlingPlayerComponent.KEY.get(player);
+        if (morph.getMorphTicks() < 0) morph.setMorphTicks(0);
         org.aussiebox.starexpress.cca.AbilityComponent.KEY.get(player).reset();
         var stupidExpress = pro.fazeclan.river.stupid_express.cca.AbilityCooldownComponent.KEY.get(player);
         stupidExpress.setCooldown(0);

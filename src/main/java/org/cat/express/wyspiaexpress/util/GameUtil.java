@@ -298,6 +298,7 @@ public final class GameUtil {
         ShopUtil.setCoin(target, WyspiaExpress.ROLES_CONFIG.roleConfig.cultLeaderConfig.startingCoin());
         sendRoleAnnouncement(target, WyspiaExpressRoles.CULTIST, game);
         ModdedRoleAssigned.EVENT.invoker().assignModdedRole(target, WyspiaExpressRoles.CULTIST);
+        ItemUtil.replaceVillainRevolvers(target);
 
         // Removing the bond first prevents the partner's conversion from coming back to this player.
         if (partnerId != null) {

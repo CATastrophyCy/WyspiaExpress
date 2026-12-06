@@ -15,6 +15,7 @@
     "generic.AutoStartMixin",
     "generic.BlackoutDetailsAccessor",
     "generic.BlackoutDurationMixin",
+    "generic.CorpseRaycastMixin",
     "generic.GunShootPayloadMixin",
     "generic.HornStartMixin",
     "generic.KeepGameGoingMixin",

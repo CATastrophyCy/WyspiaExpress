@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "priority": 500,
   "client": [
+    "CorpseHitboxRenderMixin",
     "InstinctKeyToggleMixin",
     "PlayerBodyRendererMixin",
     "items.CaptureDeviceEntityMixin",

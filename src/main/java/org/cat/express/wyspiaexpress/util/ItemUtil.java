@@ -7,6 +7,7 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.inventory.Inventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -59,8 +60,45 @@ public final class ItemUtil {
     }
 
     public static ItemStack getDeathDrop(ItemStack stack) {
-        return stack.isOf(WyspiaExpressItems.VILLAIN_REVOLVER)
-                ? stack.copyComponentsToNewStack(WatheItems.REVOLVER, stack.getCount()) : stack;
+        return stack.isOf(WyspiaExpressItems.VILLAIN_REVOLVER) ? toRegularRevolver(stack) : stack;
+    }
+
+    public static void replaceVillainRevolvers(PlayerEntity player) {
+        var inventory = player.getInventory();
+        boolean replaced = replaceVillainRevolvers(inventory);
+        if (replaceVillainRevolvers(player.playerScreenHandler.getCraftingInput())) replaced = true;
+        var screen = player.currentScreenHandler;
+        var cursor = screen.getCursorStack();
+        if (cursor.isOf(WyspiaExpressItems.VILLAIN_REVOLVER)) {
+            screen.setCursorStack(toRegularRevolver(cursor));
+            replaced = true;
+        }
+        if (!replaced) return;
+
+        var cooldowns = player.getItemCooldownManager();
+        var villainCooldown = cooldowns.entries.get(WyspiaExpressItems.VILLAIN_REVOLVER);
+        var regularCooldown = cooldowns.entries.get(WatheItems.REVOLVER);
+        if (villainCooldown != null && (regularCooldown == null || regularCooldown.endTick < villainCooldown.endTick)) {
+            cooldowns.set(WatheItems.REVOLVER, villainCooldown.endTick - cooldowns.tick);
+        }
+        inventory.markDirty();
+        screen.sendContentUpdates();
+    }
+
+    private static boolean replaceVillainRevolvers(Inventory inventory) {
+        boolean replaced = false;
+        for (int slot = 0; slot < inventory.size(); slot++) {
+            ItemStack stack = inventory.getStack(slot);
+            if (stack.isOf(WyspiaExpressItems.VILLAIN_REVOLVER)) {
+                inventory.setStack(slot, toRegularRevolver(stack));
+                replaced = true;
+            }
+        }
+        return replaced;
+    }
+
+    private static ItemStack toRegularRevolver(ItemStack stack) {
+        return stack.copyComponentsToNewStack(WatheItems.REVOLVER, stack.getCount());
     }
 
     public static void refreshConfiguredCooldowns() {
