@@ -748,8 +748,8 @@
 						"KNIFE;125;-1;WEAPON",
 						"REVOLVER;300;-1;WEAPON",
 						"GRENADE;350;-1;WEAPON",
-						"POISON_VIAL;100;-1;POISON",
-						"SCORPION;50;-1;POISON",
+						"POISON_VIAL;80;-1;POISON",
+						"SCORPION;40;-1;POISON",
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
@@ -1328,7 +1328,7 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"REVOLVER;400;-1;WEAPON",
+						"VILLAIN_REVOLVER;400;-1;WEAPON",
 						"SMOKE_BOMB;75;-1;TOOL",
 						"CROWBAR;100;-1;TOOL",
 						"LOCKPICK;125;-1;TOOL"

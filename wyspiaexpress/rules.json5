@@ -20,7 +20,7 @@
 	// Multiply to crawling speed. i.e. 1.5 means crawling is 50% faster
 	"crawlSpeedMultiplier": 2.2,
 	// Multiply movement speed when standing on or inside a vent. 1 leaves speed unchanged
-	"ventSpeedMultiplier": 1.5,
+	"ventSpeedMultiplier": 1.75,
 	// By setting this to true shooting a protected player won't drop your revolver regardless if they are innocent or not
 	"disableProtectionGunDrop": true,
 	// Maximum time left, in minutes, for a civilian death or conversion to add time. -1 disables the limit
@@ -54,7 +54,7 @@
 	// The time, in seconds, it takes for a player to die when staying outside for too long
 	"freezeTimer": 75,
 	// Show the frost overlay below this fraction of the freezing bar. 0.5 is 50%, 0 disables it
-	"freezeOverlayThreshold": 0.5,
+	"freezeOverlayThreshold": 0.3,
 	// Enable depression killing
 	"depressionKilling": true,
 	// The time, in seconds, it takes for a player to die when staying depressed for too long

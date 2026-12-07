@@ -37,5 +37,12 @@
 		"pitch": 0.0
 	},
 	// TP wheel locations. Format: "Name": "x, y, z[, yaw[, pitch]][, namespace:dimension]"
-	"teleportLocations": {}
+	"teleportLocations": {
+		"Lobby Bar": "-885.7186566094787, 0.0, -324.8215368334499, 177.6142, 21.97754, minecraft:overworld",
+		"Museum Entrance": "-919.9357186269209, 0.0, -337.96156533804736, -0.045068994, 2.862274, minecraft:overworld",
+		"Credit Room": "-864.9387748519952, 0.0, -349.56315305803247, 0.7149658, 12.266649, minecraft:overworld",
+		"Train Kitchen": "-943.7105407405534, 1.0, -363.97035951059144, -60.67578, 15.639982, minecraft:overworld",
+		"Train Bar": "-833.2486448772055, 1.0, -359.81259324596346, -131.39185, 12.26676, minecraft:overworld",
+		"Train Stairs": "-898.1036946080659, 4.0, -363.81261697645897, -5.22876, 12.982339, minecraft:overworld"
+	}
 }
