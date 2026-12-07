@@ -28,12 +28,14 @@
 		"-917.5,7.5,-362.5,-2,6",
 		"-925.15,7.5,-359.5,0,0"
 	],
-	// The position the TP item tps player to
+	// Ready area position for Auto Join and the Ready Area option in the TP wheel
 	"readyTrainTp": {
 		"x": -1002.5,
 		"y": 2.0,
 		"z": -361.5,
 		"yaw": -90.0,
 		"pitch": 0.0
-	}
+	},
+	// TP wheel locations. Format: "Name": "x, y, z[, yaw[, pitch]][, namespace:dimension]"
+	"teleportLocations": {}
 }
