@@ -144,6 +144,9 @@ public final class ConfigSystemTest {
         var extra=new TreeMap<>(defaults);extra.put("rules.typo",new JsonPrimitive(1));rejects(()->schema.decodeComplete(extra,"extra"),"extra snapshot setting");
         Path dir=Files.createTempDirectory("wyspia-config-checks");
         write(dir,"rules.json5","// shared\n{freeze:true,freezeTimer:73}");
+        write(dir,"server.json5","""
+                {teleportLocations: {"Ready Area": "12, 72, -3", "Dining Car": "44, 72, -3, -90, 5, minecraft:overworld"}}
+                """);
         write(dir,"roles.json5","{roleConfig:{outlawConfig:{cooldown:81,basic:{items:[\"KNIFE\"],itemAmount:[2]}}}}");
         write(dir,"gamemodes/wyspiaexpress/killer_modded/rules.json5","{freeze:false,maxTimeForDeathBonus:6}");
         write(dir,"gamemodes/wyspiaexpress/killer_modded/mode.json5","{hideGamemode:true}");
@@ -216,6 +219,14 @@ public final class ConfigSystemTest {
         var bundle=ConfigBundle.fromProfiles(profiles,schema);
         var roundtrip=ConfigBundle.decode(bundle.compressed(),bundle.digest(),schema);
         for(String name:profiles.keySet())check(roundtrip.profile(name).equals(profiles.get(name)),"network equality "+name);
+        var teleportLocations = (Map<?, ?>) roundtrip.profile("shared").get("server.teleportLocations");
+        check(List.copyOf(teleportLocations.keySet()).equals(List.of("Ready Area", "Dining Car")),"teleport wheel order survives config sync");
+        var diningCar = ServerConfigModel.TeleportLocation.parse((String) teleportLocations.get("Dining Car"));
+        check(diningCar.x() == 44 && diningCar.yaw() == -90 && diningCar.pitch() == 5
+                && diningCar.dimension().toString().equals("minecraft:overworld"),"teleport supports rotation and dimension");
+        var readyArea = ServerConfigModel.TeleportLocation.parse((String) teleportLocations.get("Ready Area"));
+        check(readyArea.yaw() == null && readyArea.pitch() == null && readyArea.dimension() == null,"plain coordinates preserve rotation and dimension");
+        rejects(()->ServerConfigModel.TeleportLocation.parse("NaN, 72, -3"),"nonfinite teleport coordinate");
         check(roundtrip.profile("other:mode").equals(profiles.get("shared")),"unconfigured mode shared fallback");
         rejects(()->ConfigBundle.decode(bundle.compressed(),"0".repeat(64),schema),"digest mismatch");
         byte[] corrupt=bundle.compressed();corrupt[0]=0;rejects(()->ConfigBundle.decode(corrupt,bundle.digest(),schema),"corrupt gzip");

@@ -49,7 +49,8 @@ public final class ConfigSchema {
             try {
                 Object value = field.get(node);
                 if (value == null) throw new IllegalStateException("Null default: " + key);
-                if (field.getType().isPrimitive() || value instanceof String || value instanceof Enum<?> || value instanceof List<?>) {
+                if (field.getType().isPrimitive() || value instanceof String || value instanceof Enum<?>
+                        || value instanceof List<?> || value instanceof Map<?, ?>) {
                     leaves.put(key, new Leaf(field.getGenericType(), field.getAnnotation(ConfigRange.class), JSON.toJsonTree(value)));
                     ConfigValues.bind(node, field.getName(), key);
                 } else collect(key, value);
@@ -104,6 +105,16 @@ public final class ConfigSchema {
             if (key.endsWith(".shopEntries")) {
                 for (Object item : (List<?>) decoded) validateShop((String) item);
             }
+            if (key.equals("server.teleportLocations")) {
+                for (var entry : ((Map<?, ?>) decoded).entrySet()) {
+                    if (((String) entry.getKey()).isBlank()) throw new IllegalArgumentException("location names cannot be blank");
+                    try {
+                        ServerConfigModel.TeleportLocation.parse((String) entry.getValue());
+                    } catch (IllegalArgumentException e) {
+                        throw new IllegalArgumentException(entry.getKey() + ": " + e.getMessage(), e);
+                    }
+                }
+            }
             if (key.endsWith(".itemAmount") && ((List<?>) decoded).stream().anyMatch(n -> ((Integer)n) < 0))
                 throw new IllegalArgumentException("item amounts cannot be negative");
             return decoded;
@@ -127,6 +138,15 @@ public final class ConfigSchema {
             var result = new ArrayList<>();
             for (var element : value.getAsJsonArray()) result.add(convert(parameterized.getActualTypeArguments()[0], element));
             return List.copyOf(result);
+        }
+        if (type instanceof ParameterizedType parameterized && parameterized.getRawType() == Map.class
+                && parameterized.getActualTypeArguments()[0] == String.class) {
+            if (!value.isJsonObject()) throw new IllegalArgumentException("expected an object");
+            var result = new LinkedHashMap<String, Object>();
+            for (var entry : value.getAsJsonObject().entrySet()) {
+                result.put(entry.getKey(), convert(parameterized.getActualTypeArguments()[1], entry.getValue()));
+            }
+            return Collections.unmodifiableMap(result);
         }
         if (!(type instanceof Class<?> cls) || !value.isJsonPrimitive()) throw new IllegalArgumentException("wrong value type");
         JsonPrimitive primitive = value.getAsJsonPrimitive();

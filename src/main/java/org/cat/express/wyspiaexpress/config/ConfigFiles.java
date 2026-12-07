@@ -85,6 +85,22 @@ final class ConfigFiles {
         return JsonParser.parseString(readJson5(file).toJson(JsonGrammar.STRICT)).getAsJsonObject();
     }
 
+    static boolean addTeleportLocation(Path file, String name, String position) throws IOException {
+        var config = readJson5(file);
+        var field = config.get("teleportLocations");
+        if (field == null) {
+            field = new blue.endless.jankson.JsonObject();
+            config.put("teleportLocations", field);
+        }
+        if (!(field instanceof blue.endless.jankson.JsonObject locations)) {
+            throw new IllegalArgumentException("Expected teleportLocations to be an object in " + file);
+        }
+        if (locations.containsKey(name)) return false;
+        locations.put(name, new blue.endless.jankson.JsonPrimitive(position));
+        saveShared(file, config);
+        return true;
+    }
+
     private static blue.endless.jankson.JsonObject readJson5(Path file) {
         try {
             return JSON5.load(file.toFile());

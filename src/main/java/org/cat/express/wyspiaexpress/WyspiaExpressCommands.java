@@ -1,6 +1,7 @@
 package org.cat.express.wyspiaexpress;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import org.cat.express.wyspiaexpress.command.LobbyTeleportCommand;
 import org.cat.express.wyspiaexpress.command.ModifierCommand;
 import org.cat.express.wyspiaexpress.command.NotReadyCommand;
 import org.cat.express.wyspiaexpress.command.ReviveCommand;
@@ -23,7 +24,8 @@ public final class WyspiaExpressCommands {
             SetTaskCommand::register,
             SpawnCorpseCommand::register,
             RoundTimeCommand::register,
-            NotReadyCommand::register
+            NotReadyCommand::register,
+            LobbyTeleportCommand::register
     );
 
     private WyspiaExpressCommands() {}

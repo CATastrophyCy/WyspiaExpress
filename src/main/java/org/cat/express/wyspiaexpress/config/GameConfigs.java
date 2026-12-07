@@ -8,6 +8,7 @@ import net.minecraft.server.MinecraftServer;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
+import java.io.IOException;
 import java.util.*;
 import java.util.function.Supplier;
 import java.util.function.BooleanSupplier;
@@ -68,6 +69,11 @@ public final class GameConfigs {
     }
 
     public static ConfigSchema schema() { return schema; }
+
+    public static boolean addTeleportLocation(String name, String position) throws IOException {
+        return ConfigFiles.addTeleportLocation(
+                FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress/server.json5"), name, position);
+    }
 
     public static void initializeClientFiles() {
         ConfigFiles.prepareClient(FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress"),

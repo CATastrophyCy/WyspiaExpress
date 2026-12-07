@@ -205,5 +205,6 @@ public class WyspiaExpress implements ModInitializer {
         RolePickC2SPacket.register();
         GuessC2SPacket.register();
         RitualDaggerC2SPacket.register();
+        ReadyTeleportC2SPacket.register();
     }
 }

@@ -66,7 +66,7 @@ public final class ConfigModelProcessor extends AbstractProcessor {
         if (type.getKind().isPrimitive()) return Set.of(TypeKind.BOOLEAN, TypeKind.INT, TypeKind.LONG, TypeKind.FLOAT, TypeKind.DOUBLE).contains(type.getKind());
         Element element = processingEnv.getTypeUtils().asElement(type);
         if (element == null) return false;
-        return element.getKind() == ElementKind.ENUM || element.toString().equals("java.lang.String") || element.toString().equals("java.util.List");
+        return element.getKind() == ElementKind.ENUM || Set.of("java.lang.String", "java.util.List", "java.util.Map").contains(element.toString());
     }
 
     private void collect(TypeElement type, Map<String, TypeElement> nodes, Set<String> visiting) {

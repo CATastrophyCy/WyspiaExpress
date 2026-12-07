@@ -106,10 +106,9 @@ public class WyspiaExpressGameFunctions {
             boolean gameRunning = status == GameWorldComponent.GameStatus.ACTIVE
                     || status == GameWorldComponent.GameStatus.STARTING
                     || status == GameWorldComponent.GameStatus.STOPPING;
-            Box readyArea = MapVariablesWorldComponent.KEY.get(world).getReadyArea();
             for (net.minecraft.entity.player.PlayerEntity player : world.getPlayers()) {
                 if (!(player instanceof ServerPlayerEntity serverPlayer)) continue;
-                if (gameRunning || (readyArea != null && readyArea.contains(serverPlayer.getPos()) ) ) {
+                if (gameRunning) {
                     removeTeleportItem(serverPlayer);
                 } else {
                     giveTeleportItem(serverPlayer);

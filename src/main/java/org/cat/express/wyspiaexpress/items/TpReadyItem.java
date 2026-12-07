@@ -1,5 +1,6 @@
 package org.cat.express.wyspiaexpress.items;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -10,7 +11,7 @@ import net.minecraft.text.TextColor;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
-import org.cat.express.wyspiaexpress.util.GameUtil;
+import org.cat.express.wyspiaexpress.packets.ReadyTeleportC2SPacket;
 import org.jetbrains.annotations.NotNull;
 
 public class TpReadyItem extends Item{
@@ -24,25 +25,22 @@ public class TpReadyItem extends Item{
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-
-        if (world.isClient()) {
-            return TypedActionResult.pass(stack);
+        if (!canUse(world)) return TypedActionResult.fail(stack);
+        if (user instanceof ServerPlayerEntity player) {
+            ServerPlayNetworking.send(player, ReadyTeleportC2SPacket.Open.INSTANCE);
         }
-        GameWorldComponent gwc = GameWorldComponent.KEY.get(world);
-        GameWorldComponent.GameStatus status = gwc.getGameStatus();
-        boolean gameRunning = status == GameWorldComponent.GameStatus.ACTIVE
-                || status == GameWorldComponent.GameStatus.STARTING
-                || status == GameWorldComponent.GameStatus.STOPPING;
-        if (gameRunning) {
-            return TypedActionResult.fail(stack);
-        }
-        if (!(user instanceof ServerPlayerEntity serverPlayer)) {
-            return TypedActionResult.pass(stack);
-        }
+        return TypedActionResult.consume(stack);
+    }
 
+    public static boolean canUse(World world) {
+        return switch (GameWorldComponent.KEY.get(world).getGameStatus()) {
+            case ACTIVE, STARTING, STOPPING -> false;
+            default -> true;
+        };
+    }
 
-        GameUtil.teleportToReadyArea(serverPlayer);
-        return TypedActionResult.success(stack);
+    public static boolean isReadyAreaName(String name) {
+        return "Ready Area".equalsIgnoreCase(name.strip());
     }
 }
 
