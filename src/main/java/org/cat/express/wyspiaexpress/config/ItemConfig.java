@@ -293,6 +293,9 @@ public class ItemConfig {
         public ItemBasicConfig basic = new ItemBasicConfig();
         @Comment("Cooldown, in seconds")
         public int cooldown = 45;
+        @Comment("Sprint speed while using the hunting knife")
+        @ConfigRange(min = 0, max = 10)
+        public double sprintSpeed = 0.15;
 
     }
     public static class PoisonInjectorConfig{

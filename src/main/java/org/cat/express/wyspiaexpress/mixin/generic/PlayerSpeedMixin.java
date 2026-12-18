@@ -8,6 +8,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
+import org.BsXinQin.kinswathe.KinsWatheItems;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressBlocks;
@@ -20,7 +21,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = PlayerEntity.class, priority = 2000)
+// Apply after Kin's Hunter sprint (2500) and before stun (5000).
+@Mixin(value = PlayerEntity.class, priority = 3000)
 public abstract class PlayerSpeedMixin extends LivingEntity {
 
     protected PlayerSpeedMixin(EntityType<? extends LivingEntity> entityType, World world) {
@@ -37,6 +39,9 @@ public abstract class PlayerSpeedMixin extends LivingEntity {
     @ModifyReturnValue(method = "getMovementSpeed", at = @At("RETURN"))
     public float wyspiaexpress$overrideMovementSpeed(float original) {
         PlayerEntity self = (PlayerEntity) (Object) this;
+        if (self.isSprinting() && self.getActiveItem().isOf(KinsWatheItems.HUNTING_KNIFE)) {
+            original = (float) WyspiaExpress.ITEMS_CONFIG.itemConfig.huntingKnifeConfig.sprintSpeed();
+        }
         float multiplier = 1.0f;
         if(GameUtil.isUnderSmokeEffect(self) && GameFunctions.isPlayerAliveAndSurvival(self))
             multiplier -= (float) WyspiaExpress.ITEMS_CONFIG.itemConfig.smokeBombConfig.slowness();
