@@ -35,6 +35,7 @@ import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.RoleComponent;
 import org.cat.express.wyspiaexpress.components.roles.LichReviveComponent;
+import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.cat.express.wyspiaexpress.util.RoleUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -124,6 +125,7 @@ public abstract class HMLGameInitializeMixin {
             Role role = gameWorld.getRole(player);
             if (role == null) continue;
 
+            ShopUtil.giveStartingGold(player, gameWorld);
             ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role);
             RoleCategoryStatisticsManager.getInstance().recordRoundRole(player, role);
         }

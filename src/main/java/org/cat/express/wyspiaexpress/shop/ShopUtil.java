@@ -44,6 +44,13 @@ public class ShopUtil {
     public static final List<Item> FUN_BOX_RARE_POOL = new ArrayList<>();
     public static final List<Item> FUN_BOX_NORMAL_POOL = new ArrayList<>();
 
+    public static void giveStartingGold(PlayerEntity player, GameWorldComponent game) {
+        var gold = WyspiaExpress.RULES_CONFIG.gold;
+        if (game.canUseKillerFeatures(player)) setCoin(player, gold.killerStartingGold());
+        else if (game.isInnocent(player)) setCoin(player, gold.civilianStartingGold());
+        else setCoin(player, gold.neutralStartingGold());
+    }
+
     public static void addCoin(@NotNull PlayerEntity player, int amount) {
         PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(player);
         playerShopComponent.addToBalance(amount);

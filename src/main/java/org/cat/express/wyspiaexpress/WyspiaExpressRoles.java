@@ -19,7 +19,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.BsXinQin.kinswathe.KinsWatheConfig;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
 import org.agmas.harpymodloader.events.ModifierAssigned;
@@ -32,7 +31,6 @@ import org.cat.express.wyspiaexpress.components.*;
 import org.cat.express.wyspiaexpress.components.roles.PlayerCultistComponent;
 import org.cat.express.wyspiaexpress.config.RolesConfig.RoleBasicConfig;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressKillerModdedGameMode;
-import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.cat.express.wyspiaexpress.packets.StaminaS2CPacket;
 import org.cat.express.wyspiaexpress.util.GameUtil;
 import org.cat.express.wyspiaexpress.util.RoleUtil;
@@ -355,9 +353,6 @@ public class WyspiaExpressRoles {
             if(!role.equals(COPYCAT))return;
 
             player.removeStatusEffect(StatusEffects.NIGHT_VISION);
-            if (KinsWatheConfig.HANDLER.instance().EnableWatheModify) {
-                ShopUtil.addCoin(player, - (KinsWatheConfig.HANDLER.instance().InitialKillerIncome - 100));
-            }
 
             Set<String> roleIDs = new HashSet<>();
             var world = player.getWorld();

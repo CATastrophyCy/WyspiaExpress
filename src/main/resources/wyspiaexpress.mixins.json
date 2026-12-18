@@ -45,6 +45,7 @@
     "kinswathe.HackerPhoneComponentMixin",
     "kinswathe.KillGoldMixin",
     "kinswathe.KinsGuideConfigMixin",
+    "kinswathe.StartingGoldMixin",
     "noellesroles.DefenseVialEffectMixin",
     "noellesroles.ExecutionerRoleMixin",
     "noellesroles.NoellesRolesMixin",

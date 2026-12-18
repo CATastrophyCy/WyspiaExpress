@@ -34,6 +34,7 @@ import org.cat.express.wyspiaexpress.components.RoleComponent;
 import org.cat.express.wyspiaexpress.components.RoundResultComponent;
 import org.cat.express.wyspiaexpress.components.roles.LichReviveComponent;
 import org.cat.express.wyspiaexpress.config.GameConfigs;
+import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.cat.express.wyspiaexpress.util.RoleUtil;
 import pro.fazeclan.river.stupid_express.constants.SERoles;
 
@@ -531,6 +532,7 @@ final class RoundBuilder {
             Role role = gameWorld.getRole(player);
             if (role == null) continue;
 
+            ShopUtil.giveStartingGold(player, gameWorld);
             ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role);
             RoleCategoryStatisticsManager.getInstance().recordRoundRole(player, role);
         }

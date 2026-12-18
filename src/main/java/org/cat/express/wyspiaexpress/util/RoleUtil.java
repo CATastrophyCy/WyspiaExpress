@@ -4,7 +4,6 @@ import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.ScoreboardRoleSelectorComponent;
-import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -19,7 +18,6 @@ import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedGameMode;
-import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.jetbrains.annotations.NotNull;
 import pro.fazeclan.river.stupid_express.constants.SERoles;
 
@@ -285,8 +283,6 @@ public final class RoleUtil {
         for (UUID uuid : killers) {
             selector.killerRounds.put(uuid, selector.killerRounds.getOrDefault(uuid, 1) + 1);
             game.addRole(uuid, WatheRoles.KILLER);
-            PlayerEntity player = world.getPlayerByUuid(uuid);
-            if (player != null) ShopUtil.setCoin(player, GameConstants.MONEY_START);
         }
         return killers.size();
     }
