@@ -15,6 +15,8 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
+import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
+import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
@@ -71,6 +73,9 @@ public final class PlayerTaskComponent implements AutoSyncedComponent, ClientTic
             if (!task.isFulfilled(player)) continue;
             ((TaskCompletionAccess) component).wyspiaexpress$restoreTaskMood(
                     WyspiaExpress.TASKS_CONFIG.taskMoodReward());
+            var role = GameWorldComponent.KEY.get(player.getWorld()).getRole(player);
+            var config = WyspiaExpressRoles.ROLES_BASIC_CONFIG.get(role);
+            if (config != null && config.taskIncome() != 0) ShopUtil.addCoin(player, config.taskIncome());
             if (player instanceof ServerPlayerEntity serverPlayer)
                 ServerPlayNetworking.send(serverPlayer, new TaskCompletePayload());
             component.tasks.remove(task.getType());

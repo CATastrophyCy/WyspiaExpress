@@ -21,8 +21,9 @@ public class RolesConfigModel {
     === ROLE CONFIGURATION GUIDE ===
     Inside each role's 'basic' config, you can configure:
     - enableShop: Whether this role has access to the shop, as well as rendering the money hud
-    - passiveIncome: Whether they generate passive income. Has no effect on other mod's role that has passive income
-    - taskIncome: Amount of income from tasks. Know that civilian and some roles have default 50 income, and this adds on top of that
+    - passiveIncome: Whether this role gets passive income in HML
+    - passiveIncomeAmount: Gold every 10 seconds in WyspiaExpress gamemodes. Set to 0 to disable
+    - taskIncome: Gold received for completing a task, before modifier bonuses
     - items & itemAmount: Starting items and their quantities
     - minimumPlayerSpawn : Min players required to spawn this role
     - maximumPlayerSpawn : Max players that allows this role to spawn

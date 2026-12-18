@@ -6,13 +6,13 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
-import org.cat.express.wyspiaexpress.gameplay.PlayerMoodService;
 
 public final class SetMoodCommand {
     private SetMoodCommand() {}
@@ -36,7 +36,7 @@ public final class SetMoodCommand {
             return 0;
         }
         float amount = FloatArgumentType.getFloat(context, "amount");
-        PlayerMoodService.setMoodAdmin(player, amount);
+        PlayerMoodComponent.KEY.get(player).setMood(amount);
         context.getSource().sendFeedback(() -> Text.literal("Set ").append(player.getDisplayName())
                 .append("'s mood to " + amount + "."), true);
         return 1;

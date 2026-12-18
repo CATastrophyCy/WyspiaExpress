@@ -15,6 +15,9 @@ public class RoleBasicConfig {
 
     public boolean passiveIncome = false;
 
+    @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+    public int passiveIncomeAmount = 0;
+
     public int taskIncome = 0;
 
     public List<EnumShopEntry> items = new ArrayList<>();

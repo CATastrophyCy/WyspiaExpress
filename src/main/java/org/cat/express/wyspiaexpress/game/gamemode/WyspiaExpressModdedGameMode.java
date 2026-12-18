@@ -17,7 +17,6 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
-import org.BsXinQin.kinswathe.KinsWatheConfig;
 import org.BsXinQin.kinswathe.KinsWatheRoles;
 import org.cat.express.wyspiaexpress.components.RoundResultComponent;
 import org.cat.express.wyspiaexpress.components.RoundResultComponent.Outcome;
@@ -119,8 +118,8 @@ public class WyspiaExpressModdedGameMode extends GameMode {
     @Override
     public void tickServerGameLoop(ServerWorld world, GameWorldComponent gameWorld) {
         if (!gameWorld.isRunning()) return;
-        int passiveIncome = GameConstants.PASSIVE_MONEY_TICKER.apply(world.getTime());
-        payPassiveIncome(world, gameWorld, passiveIncome);
+        boolean incomeTick = world.getTime() % GameConstants.getInTicks(0, 10) == 0;
+        if (incomeTick) payPassiveIncome(world, gameWorld);
 
         // Timeout always awards passengers the win, before any team or neutral ending checks.
         GameFunctions.WinStatus result = GameTimeComponent.KEY.get(world).hasTime()
@@ -143,24 +142,21 @@ public class WyspiaExpressModdedGameMode extends GameMode {
             GameFunctions.stopGame(world);
         }
         // These were TAIL patches. They still run through the stopping fade unless a neutral blocks the tick.
-        payAdditionalIncome(world, gameWorld, passiveIncome);
+        payAdditionalIncome(world, gameWorld, incomeTick ? WyspiaExpress.RULES_CONFIG.gold.passiveIncome() : 0);
     }
 
-    private void payPassiveIncome(ServerWorld world, GameWorldComponent gameWorld, int amount) {
+    private void payPassiveIncome(ServerWorld world, GameWorldComponent gameWorld) {
         for (ServerPlayerEntity player : world.getPlayers()) {
             Role role = gameWorld.getRole(player);
-            if (role == null) continue;
-            // Noelle/Kin's outer income wrappers return early, bypassing Wyspia's alive/tape checks.
-            boolean upstreamIncome = receivesUpstreamIncome(role);
-            if (!upstreamIncome && !GameFunctions.isPlayerAliveAndSurvival(player)) continue;
-            boolean silenced = SilenceComponent.KEY.get(player).isSilenced();
-            if (!upstreamIncome && world.getTime() % GameConstants.getInTicks(0, 10) == 0 && silenced
+            if (role == null || !GameFunctions.isPlayerAliveAndSurvival(player)) continue;
+            if (SilenceComponent.KEY.get(player).isSilenced()
                     && role.getMoodType() == Role.MoodType.REAL
                     && WyspiaExpress.ITEMS_CONFIG.itemConfig.tapeConfig.enableMoodLost()) {
                 PlayerMoodComponent mood = PlayerMoodComponent.KEY.get(player);
                 mood.setMood(mood.getMood() - WyspiaExpress.ITEMS_CONFIG.itemConfig.tapeConfig.moodLostAmount());
             }
-            if (amount <= 0 || !receivesPassiveIncome(gameWorld, player, role)) continue;
+            int amount = getPassiveIncome(gameWorld, player, role);
+            if (amount <= 0) continue;
             int bonus = 0;
             if ((role == StarryExpressRoles.MUZZLER || role == Noellesroles.MORPHLING)
                     && WyspiaExpress.ROLES_CONFIG.roleConfig.starryExpress.muzzlerConfig.enablePayout()) {
@@ -175,18 +171,11 @@ public class WyspiaExpressModdedGameMode extends GameMode {
         }
     }
 
-    private boolean receivesPassiveIncome(GameWorldComponent gameWorld, ServerPlayerEntity player, Role role) {
-        if (role == SERoles.AVARICIOUS) return false;
+    private int getPassiveIncome(GameWorldComponent gameWorld, ServerPlayerEntity player, Role role) {
         var config = WyspiaExpressRoles.ROLES_BASIC_CONFIG.get(role);
-        return gameWorld.canUseKillerFeatures(player) || (config != null && config.passiveIncome())
-                || receivesUpstreamIncome(role);
-    }
-
-    private boolean receivesUpstreamIncome(Role role) {
-        return role == Noellesroles.NOISEMAKER || role == Noellesroles.MIMIC
-                || role == Noellesroles.JESTER || role == Noellesroles.EXECUTIONER
-                || role == KinsWatheRoles.COOK || role == KinsWatheRoles.DREAMER || role == KinsWatheRoles.JUDGE
-                || (role == KinsWatheRoles.HACKER && KinsWatheConfig.HANDLER.instance().HackerHasShop);
+        if (config != null) return config.passiveIncomeAmount();
+        return gameWorld.canUseKillerFeatures(player) || role == Noellesroles.JESTER
+                ? WyspiaExpress.RULES_CONFIG.gold.passiveIncome() : 0;
     }
 
     private void payAdditionalIncome(ServerWorld world, GameWorldComponent gameWorld, int passiveIncome) {

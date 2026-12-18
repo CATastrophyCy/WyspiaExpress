@@ -9,6 +9,10 @@ public class RulesConfigModel {
     public GoldConfig gold = new GoldConfig();
 
     public static class GoldConfig {
+        @Comment("Gold every 10 seconds for Magnate and eligible roles without a role config")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int passiveIncome = 5;
+
         @Comment("Gold for a kill at full income")
         @ConfigRange(min = 0, max = Integer.MAX_VALUE)
         public int killerKillGold = 75;
