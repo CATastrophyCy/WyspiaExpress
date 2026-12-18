@@ -25,6 +25,7 @@ public class WyspiaExpressComponents implements EntityComponentInitializer, Worl
         registry.beginRegistration(PlayerEntity.class, PlayerTaskComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerTaskComponent::new);
         registry.beginRegistration(PlayerEntity.class, GuesserComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(GuesserComponent::new);
         registry.beginRegistration(PlayerEntity.class, AbilityCooldownComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(AbilityCooldownComponent::new);
+        registry.beginRegistration(PlayerEntity.class, KillerGoldComponent.KEY).respawnStrategy(RespawnCopyStrategy.ALWAYS_COPY).end(KillerGoldComponent::new);
         registry.beginRegistration(PlayerEntity.class, PlayerDepressedComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerDepressedComponent::new);
         registry.beginRegistration(PlayerEntity.class, PlayerFreezeComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerFreezeComponent::new);
         registry.beginRegistration(PlayerEntity.class, PlayerRolePickingComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerRolePickingComponent::new);

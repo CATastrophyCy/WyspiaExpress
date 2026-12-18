@@ -6,6 +6,26 @@ import java.util.List;
 
 @ConfigModel("RulesConfig")
 public class RulesConfigModel {
+    public GoldConfig gold = new GoldConfig();
+
+    public static class GoldConfig {
+        @Comment("Gold for a kill at full income")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int killerKillGold = 75;
+
+        @Comment("Percentage of base kill gold lost after each kill")
+        @ConfigRange(min = 0, max = 100)
+        public int killerKillGoldDecrease = 20;
+
+        @Comment("Percentage of base kill gold recovered every 10 seconds")
+        @ConfigRange(min = 0, max = 100)
+        public int killerKillGoldRecovery = 10;
+
+        @Comment("Minimum percentage of base kill gold")
+        @ConfigRange(min = 0, max = 100)
+        public int killerKillGoldMinimum = 20;
+    }
+
     public InventoryTrashConfig inventoryTrash = new InventoryTrashConfig();
 
     public static class InventoryTrashConfig {

@@ -43,6 +43,7 @@
     "kinswathe.DreamerKillerComponentMixin",
     "kinswathe.HackerComponentMixin",
     "kinswathe.HackerPhoneComponentMixin",
+    "kinswathe.KillGoldMixin",
     "kinswathe.KinsGuideConfigMixin",
     "noellesroles.DefenseVialEffectMixin",
     "noellesroles.ExecutionerRoleMixin",

@@ -85,6 +85,8 @@
   "hud.wyspiaexpress.hitman.status.poisoned": "Poisoned",
   "hud.wyspiaexpress.hitman.status.deluded": "Deluded",
 
+  "hud.wyspiaexpress.kill_gold": "%s gold/kill",
+  "hud.wyspiaexpress.gold_recovery": "Next boost in %ss",
   "hud.wyspiaexpress.duration.blackout": "Blackout",
   "hud.wyspiaexpress.duration.blackout_range": "Min %ss · Max %ss",
   "hud.wyspiaexpress.duration.glowing": "Glowing",
