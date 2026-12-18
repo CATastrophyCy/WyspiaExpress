@@ -4,6 +4,7 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.StringIdentifiable;
@@ -99,6 +100,11 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
     }
 
     public void sync() { KEY.sync(player); }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player;
+    }
 
     @Override
     public void writeToNbt(NbtCompound tag, RegistryWrapper.WrapperLookup lookup) {

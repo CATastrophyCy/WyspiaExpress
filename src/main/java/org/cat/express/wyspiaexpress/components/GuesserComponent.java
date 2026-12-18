@@ -3,6 +3,7 @@ package org.cat.express.wyspiaexpress.components;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
@@ -28,6 +29,12 @@ public final class GuesserComponent implements AutoSyncedComponent, ServerTickin
         if (cooldown > 0 && (--cooldown == 0 || cooldown % 20 == 0)) KEY.sync(player);
     }
     @Override public void clientTick() { if (cooldown > 0) --cooldown; }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player;
+    }
+
     @Override public void writeToNbt(NbtCompound tag, RegistryWrapper.WrapperLookup lookup) { tag.putInt("cooldown", cooldown); }
     @Override public void readFromNbt(NbtCompound tag, RegistryWrapper.WrapperLookup lookup) { cooldown = Math.max(0, tag.getInt("cooldown")); }
 }

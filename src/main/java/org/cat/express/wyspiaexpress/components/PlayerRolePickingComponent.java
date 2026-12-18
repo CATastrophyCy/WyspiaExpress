@@ -89,6 +89,11 @@ public class PlayerRolePickingComponent implements AutoSyncedComponent, ServerTi
     }
 
     @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player;
+    }
+
+    @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
         tag.putInt("tick", this.tick);
 

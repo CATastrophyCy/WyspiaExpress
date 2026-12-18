@@ -3,6 +3,7 @@ package org.cat.express.wyspiaexpress.components;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.jetbrains.annotations.NotNull;
@@ -53,6 +54,11 @@ public class PlayerSenseDeadComponent implements AutoSyncedComponent, ServerTick
     public void reset() {
         this.duration = 0;
         this.forceSync();
+    }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player;
     }
 
     @Override
