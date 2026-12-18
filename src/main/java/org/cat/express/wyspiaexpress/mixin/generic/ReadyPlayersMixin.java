@@ -52,7 +52,7 @@ public abstract class ReadyPlayersMixin {
         if (game.getGameMode() == WyspiaExpress.ALTERNATE_GAMEMODE) {
             WyspiaExpress.ALTERNATE_GAMEMODE.selectRound(world, game, participants.size());
         }
-        WorldComponent.KEY.get(world).startRound();
+        WorldComponent.KEY.get(world).reset();
         if (!(game.getGameMode() instanceof WyspiaExpressModdedGameMode)) {
             RoundResultComponent.KEY.get(world).startRound(participants);
         }

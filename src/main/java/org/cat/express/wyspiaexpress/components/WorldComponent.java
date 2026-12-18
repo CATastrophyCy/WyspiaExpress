@@ -50,18 +50,15 @@ public class WorldComponent implements AutoSyncedComponent {
         KEY.sync(this.world);
     }
 
-    public void reset() {
-        playerDead.clear();
-        startRound();
-        sync();
-    }
-
     public UUID roundId() { return roundId; }
 
-    public void startRound() {
+    public void reset() {
         // Invalidates cooldown snapshots for players who stayed offline across a round boundary.
         roundId = UUID.randomUUID();
+        playerDead.clear();
+        JudgeCooldownComponent.KEY.get(world).reset();
         hackerReveals.clear();
+        sync();
     }
 
     public void recordHack(PlayerEntity target, Role role) {

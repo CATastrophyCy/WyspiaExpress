@@ -30,7 +30,7 @@ public enum EnumShopEntry {
     PILL,
     MEDICAL_KIT, // this seems to work fine with any role
     ACID_BARREL,
-    HUNTING_KNIFE, // this requires the user to have Hunter role to be able to sprint faster
+    HUNTING_KNIFE,
     KNOCKOUT_DRUG, // this seems to work fine with any role
     DREAM_IMPRINT, // this requires the user to have Dreamer role to work properly
     BLOWGUN, // this seems to work fine with any role

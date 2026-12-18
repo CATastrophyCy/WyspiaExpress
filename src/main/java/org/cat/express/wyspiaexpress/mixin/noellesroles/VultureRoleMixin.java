@@ -1,9 +1,11 @@
 package org.cat.express.wyspiaexpress.mixin.noellesroles;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -55,5 +57,11 @@ public abstract class VultureRoleMixin {
         original.call(event, player, role);
         GameUtil.sendRoleChangedMessage(((ServerPlayerEntity) player).getServerWorld(),
                 player, Noellesroles.VULTURE, role);
+    }
+
+    @WrapWithCondition(method = "lambda$registerPackets$12", remap = false,
+            at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/PlayerShopComponent;setBalance(I)V"))
+    private static boolean keepBalance(PlayerShopComponent shop, int amount) {
+        return false;
     }
 }
