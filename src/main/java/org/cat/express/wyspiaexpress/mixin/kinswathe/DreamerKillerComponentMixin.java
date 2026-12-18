@@ -1,11 +1,9 @@
 package org.cat.express.wyspiaexpress.mixin.kinswathe;
 
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.MathHelper;
@@ -21,6 +19,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -69,9 +68,9 @@ public abstract class DreamerKillerComponentMixin {
                 player, KinsWatheRoles.DREAMER, role);
     }
 
-    @WrapWithCondition(method = "triggerBecomeKiller", remap = false,
+    @ModifyArg(method = "triggerBecomeKiller", remap = false, index = 0,
             at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/PlayerShopComponent;addToBalance(I)V"))
-    private boolean keepBalance(PlayerShopComponent shop, int amount) {
-        return false;
+    private int getPromotionReward(int amount) {
+        return WyspiaExpress.ROLES_CONFIG.roleConfig.kinsWatheRoles.dreamerConfig.promotionReward();
     }
 }
