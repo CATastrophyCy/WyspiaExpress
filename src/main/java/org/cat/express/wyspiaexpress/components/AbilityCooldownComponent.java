@@ -1,7 +1,10 @@
 package org.cat.express.wyspiaexpress.components;
+
+import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.jetbrains.annotations.NotNull;
@@ -53,6 +56,11 @@ public class AbilityCooldownComponent implements AutoSyncedComponent, ServerTick
     public void reset() {
         this.cooldown = 0;
         this.forceSync();
+    }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player || GameFunctions.isPlayerSpectatingOrCreative(recipient);
     }
 
     @Override

@@ -6,6 +6,7 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.jetbrains.annotations.NotNull;
@@ -57,6 +58,11 @@ public class PlayerFreezeComponent implements AutoSyncedComponent, ServerTicking
     public void reset() {
         this.freezeTick = 0;
         this.forceSync();
+    }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return recipient == player || GameFunctions.isPlayerSpectatingOrCreative(recipient);
     }
 
     @Override
