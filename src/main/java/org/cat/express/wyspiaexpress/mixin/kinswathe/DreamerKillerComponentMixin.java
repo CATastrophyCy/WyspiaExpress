@@ -1,9 +1,11 @@
 package org.cat.express.wyspiaexpress.mixin.kinswathe;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.MathHelper;
@@ -65,5 +67,11 @@ public abstract class DreamerKillerComponentMixin {
         original.call(event, player, role);
         GameUtil.sendRoleChangedMessage(((ServerPlayerEntity) player).getServerWorld(),
                 player, KinsWatheRoles.DREAMER, role);
+    }
+
+    @WrapWithCondition(method = "triggerBecomeKiller", remap = false,
+            at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/PlayerShopComponent;addToBalance(I)V"))
+    private boolean keepBalance(PlayerShopComponent shop, int amount) {
+        return false;
     }
 }

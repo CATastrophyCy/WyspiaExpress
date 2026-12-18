@@ -60,6 +60,8 @@
     "roles.HitmanGunPickupMixin",
     "roles.ThiefItemRuleMixin",
     "roles.ThiefPacketC2SMixin",
+    "stupidexpress.AmnesiacGoldMixin",
+    "stupidexpress.AvariciousGoldMixin",
     "starryexpress.StarryExpressMixin",
     "starryexpress.AllergicSyncMixin",
     "starryexpress.SilenceSyncMixin",
