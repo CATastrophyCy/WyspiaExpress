@@ -558,6 +558,10 @@ public class RoleConfig {
             @Comment("Maximum delusion requirement")
             public int maximumRequirement = 4;
 
+            @Comment("Coins gained when the Dreamer becomes a killer")
+            @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+            public int promotionReward = 100;
+
             @Comment("Enable instinct")
             public boolean enableInstinct = false;
 
