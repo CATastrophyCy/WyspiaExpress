@@ -505,6 +505,10 @@ public class RoleConfig {
         public static class JudgeConfig{
             @Comment("Basic role configuration")
             public RoleBasicConfig basic = new RoleBasicConfig();
+
+            @Comment("Cooldown in seconds before any Judge can mark the same player again. 0 disables it")
+            @ConfigRange(min = 0, max = 107374182)
+            public int targetCooldown = 60;
         }
 
         public static class BellringerConfig{

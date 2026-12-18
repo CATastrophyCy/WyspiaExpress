@@ -39,6 +39,7 @@ public class WyspiaExpressComponents implements EntityComponentInitializer, Worl
     }
     @Override
     public void registerWorldComponentFactories(@NotNull WorldComponentFactoryRegistry registry) {
+        registry.register(JudgeCooldownComponent.KEY, JudgeCooldownComponent::new);
         registry.register(LoversComponent.KEY, LoversComponent::new);
         registry.register(LichReviveComponent.KEY, LichReviveComponent::new);
         registry.register(WorldComponent.KEY, WorldComponent::new);

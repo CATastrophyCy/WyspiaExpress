@@ -25,6 +25,7 @@
     "roles.cult.CultLeaderAbilityHudMixin",
     "roles.executioner.ExecutionerInstinctMixin",
     "roles.hitman.HitmanInstinctMixin",
+    "roles.judge.JudgePlayerWidgetMixin",
     "roles.lovers.LoversInstinctMixin",
     "roles.phantom.PhantomPsychosisMixin",
     "roles.villain_licensed.VillainLicensedInstinctMixin",

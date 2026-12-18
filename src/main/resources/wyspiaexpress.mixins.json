@@ -43,6 +43,7 @@
     "kinswathe.DreamerKillerComponentMixin",
     "kinswathe.HackerComponentMixin",
     "kinswathe.HackerPhoneComponentMixin",
+    "kinswathe.JudgeAbilityMixin",
     "kinswathe.KillGoldMixin",
     "kinswathe.KinsGuideConfigMixin",
     "kinswathe.StartingGoldMixin",
