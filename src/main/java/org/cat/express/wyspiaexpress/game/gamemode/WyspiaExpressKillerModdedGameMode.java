@@ -31,7 +31,7 @@ public final class WyspiaExpressKillerModdedGameMode extends WyspiaExpressModded
         RoundBuilder round = new RoundBuilder(world, gameWorld, players)
                 .prepareRound()
                 .discardInvalidForcedRoles(this::isRoleAllowed);
-        int killerQuota = players.size() / GameConfigs.killerDividend(gameWorld);
+        int killerQuota = round.killerQuota();
         int assignedKillerCount = round.assignBaseKillers(killerQuota);
         round.assignVigilantes(players.size() / GameConfigs.vigilanteDividend(gameWorld));
         if (WyspiaExpress.ROLES_CONFIG.enableRolePicking()) round.assignCopycatRoles();
@@ -44,7 +44,6 @@ public final class WyspiaExpressKillerModdedGameMode extends WyspiaExpressModded
         round.assignNeutralPool(eligibleRoles.stream().filter(WyspiaExpressRoles.KILLER_SIDED_NEUTRALS::contains).toList(),
                 players.size() / WyspiaExpress.MODE_CONFIG.killerAlignedNeutralDividend(), Pool.KILLER_ALIGNED_NEUTRAL);
         round.assignCivilianReplacements(eligibleRoles)
-                .assignAmnesiacFallback()
                 .configureLichRevives(killerQuota);
         round.recordDraftHistory();
         round.completeAssignments(assignedKillerCount);

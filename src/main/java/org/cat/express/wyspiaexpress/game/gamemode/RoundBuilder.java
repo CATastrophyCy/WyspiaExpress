@@ -157,11 +157,9 @@ final class RoundBuilder {
         int forcedCount = assignForcedRoles(candidates, rolePool);
         int remainingQuota = Math.max(0, quota - forcedCount);
         draftCandidates.put(historyPool, RoleUtil.eligibleNeutralCandidates(gameWorld, candidates));
-        List<ServerPlayerEntity> selectedPlayers = new ArrayList<>(
-                selectPlayersForNeutralPool(candidates, remainingQuota, historyPool));
-        int assignedCount = assignNeutralRoleCopies(selectedPlayers, rolePool, remainingQuota);
+        List<ServerPlayerEntity> picks = selectPlayersForNeutralPool(candidates, remainingQuota, historyPool);
+        int assignedCount = assignNeutralRoleCopies(picks, rolePool, remainingQuota);
         // A partner can come from the shortlist, but Lover 2 does not fill a neutral slot.
-        List<ServerPlayerEntity> picks = selectedPlayers;
         while (assignedCount < remainingQuota
                 && picks.stream().anyMatch(player -> gameWorld.isRole(player, WyspiaExpressRoles.LOVER_2))) {
             int slots = remainingQuota - assignedCount;
@@ -169,9 +167,7 @@ final class RoundBuilder {
             int added = assignNeutralRoleCopies(picks, rolePool, slots);
             if (added == 0) break;
             assignedCount += added;
-            selectedPlayers.addAll(picks);
         }
-        assignAmnesiacFallback(selectedPlayers);
         return forcedCount + assignedCount;
     }
 
@@ -189,15 +185,14 @@ final class RoundBuilder {
         return gameWorld.areWeightsEnabled() ? selectionWeights.applyAsDouble(pool, player) : 1;
     }
 
-    RoundBuilder assignAmnesiacFallback() {
-        return assignAmnesiacFallback(unassignedCivilians());
+    int killerQuota() {
+        int groups = participants.size() / GameConfigs.killerDividend(gameWorld);
+        return (int) (groups * WyspiaExpress.MODE_CONFIG.killerPerDividend());
     }
 
-    RoundBuilder assignAmnesiacFallback(List<ServerPlayerEntity> candidates) {
-        for (ServerPlayerEntity player : candidates) {
-            if (gameWorld.isRole(player, WatheRoles.CIVILIAN)) gameWorld.addRole(player, SERoles.AMNESIAC);
-        }
-        return this;
+    int neutralQuota(int dividend) {
+        int groups = participants.size() / dividend;
+        return (int) (groups * WyspiaExpress.MODE_CONFIG.neutralPerDividend());
     }
 
     RoundBuilder configureLichRevives(int targetKillerCount) {
@@ -281,25 +276,32 @@ final class RoundBuilder {
         List<Role> civilianRoles = new ArrayList<>(eligibleRoles);
         civilianRoles.removeIf(role -> !role.isInnocent() || role.canUseKiller());
         List<ServerPlayerEntity> candidates = unassignedCivilians();
-        if (candidates.isEmpty() || civilianRoles.isEmpty()) return this;
+        int civilianCount = candidates.size();
         Collections.shuffle(civilianRoles);
-
-        List<ServerPlayerEntity> unassignedCandidates = new ArrayList<>(candidates);
         for (Role role : civilianRoles) {
-            int copyCount = Math.min(RoleUtil.getRemainingRoleSpawnLimit(role, gameWorld),
-                    unassignedCandidates.size());
+            if (candidates.isEmpty()) return this;
+            int copies = Math.min(RoleUtil.getRemainingRoleSpawnLimit(role, gameWorld), candidates.size());
             if (!Harpymodloader.ROLE_MAX.containsKey(role.identifier())
                     && !WyspiaExpressRoles.ROLES_BASIC_CONFIG.containsKey(role)) {
-                copyCount = Math.min(Math.round((float) candidates.size() / civilianRoles.size()), copyCount);
+                copies = Math.min(Math.round((float) civilianCount / civilianRoles.size()), copies);
             }
-            if (copyCount > 0) {
-                copyCount = world.random.nextInt(copyCount) + 1;
-            }
-
-            assignRoleCopies(copyCount, role, unassignedCandidates);
-            removeAssignedPlayers(unassignedCandidates);
-
+            if (copies > 0) copies = world.random.nextInt(copies) + 1;
+            assignRoleCopies(copies, role, candidates);
+            removeAssignedPlayers(candidates);
         }
+
+        // Fill any slots left open by the first roll before falling back to Amnesiac.
+        candidates.removeIf(player -> !gameWorld.isRole(player, WatheRoles.CIVILIAN));
+        if (candidates.isEmpty()) return this;
+        Collections.shuffle(civilianRoles);
+        for (Role role : civilianRoles) {
+            int copies = Math.min(RoleUtil.getRemainingRoleSpawnLimit(role, gameWorld), candidates.size());
+            if (copies == 0) continue;
+            assignRoleCopies(copies, role, candidates);
+            removeAssignedPlayers(candidates);
+            if (candidates.isEmpty()) return this;
+        }
+        for (ServerPlayerEntity player : candidates) gameWorld.addRole(player, SERoles.AMNESIAC);
         return this;
     }
 

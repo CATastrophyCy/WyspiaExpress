@@ -56,16 +56,15 @@ public class WyspiaExpressModdedGameMode extends GameMode {
     @Override
     public void initializeGame(ServerWorld world, GameWorldComponent gameWorld, List<ServerPlayerEntity> players) {
         RoundBuilder round = createLegacyRoundBuilder(world, gameWorld, players).prepareRound();
-        int killerQuota = players.size() / GameConfigs.killerDividend(gameWorld);
+        int killerQuota = round.killerQuota();
         if (!WyspiaExpress.GAMEMODES_CONFIG.useCustomWeightedAssignment()) round.useNativeTeamSelection();
         int assignedKillerCount = round.assignBaseKillers(killerQuota);
         round.assignVigilantes(players.size() / GameConfigs.vigilanteDividend(gameWorld));
         if (WyspiaExpress.ROLES_CONFIG.enableRolePicking()) round.assignCopycatRoles();
         else round.assignKillerReplacements(role -> true);
 
-        assignLegacyNeutrals(world, gameWorld, round, players.size() / WyspiaExpress.GAMEMODES_CONFIG.neutralDividend());
+        assignLegacyNeutrals(world, gameWorld, round, round.neutralQuota(WyspiaExpress.GAMEMODES_CONFIG.neutralDividend()));
         round.assignCivilianReplacements(round.eligibleRoles(role -> true))
-                .assignAmnesiacFallback()
                 .configureLichRevives(killerQuota);
         round.completeAssignments(assignedKillerCount);
     }
@@ -107,7 +106,6 @@ public class WyspiaExpressModdedGameMode extends GameMode {
         List<ServerPlayerEntity> alignedCandidates = new ArrayList<>(selectedNeutralPlayers);
         alignedCandidates.removeIf(player -> !org.agmas.harpymodloader.Harpymodloader.OVERWRITE_ROLES.contains(gameWorld.getRole(player)));
         round.assignNeutralRoleCopies(alignedCandidates, killerAlignedNeutralRoles, alignedQuota);
-        round.assignAmnesiacFallback(selectedNeutralPlayers);
     }
 
     @Override

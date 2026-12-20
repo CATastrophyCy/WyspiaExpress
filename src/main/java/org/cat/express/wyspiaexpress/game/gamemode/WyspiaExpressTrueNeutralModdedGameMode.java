@@ -49,12 +49,11 @@ public final class WyspiaExpressTrueNeutralModdedGameMode extends WyspiaExpressM
 
         // Main threats and aligned neutrals have separate quotas and histories.
         int trueNeutralCount = round.assignNeutralPool(eligibleRoles.stream().filter(WyspiaExpressTrueNeutralModdedGameMode::isMainRole).toList(),
-                players.size() / WyspiaExpress.MODE_CONFIG.trueNeutralDividend(), Pool.TRUE_NEUTRAL);
+                round.neutralQuota(WyspiaExpress.MODE_CONFIG.trueNeutralDividend()), Pool.TRUE_NEUTRAL);
         round.assignVigilantes(players.size() / GameConfigs.vigilanteDividend(gameWorld));
         round.assignNeutralPool(eligibleRoles.stream().filter(WyspiaExpressRoles.KILLER_SIDED_NEUTRALS::contains).toList(),
                 players.size() / WyspiaExpress.MODE_CONFIG.killerAlignedNeutralDividend(), Pool.KILLER_ALIGNED_NEUTRAL);
-        round.assignCivilianReplacements(eligibleRoles)
-                .assignAmnesiacFallback();
+        round.assignCivilianReplacements(eligibleRoles);
         round.recordDraftHistory();
         round.completeAssignments(trueNeutralCount,
                 WyspiaExpressTrueNeutralModdedGameMode::isMainRole);
