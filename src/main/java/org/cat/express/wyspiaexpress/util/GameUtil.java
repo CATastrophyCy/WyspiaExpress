@@ -42,6 +42,7 @@ import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 
 import org.BsXinQin.kinswathe.component.PlayerEffectComponent;
+import org.BsXinQin.kinswathe.roles.kidnapper.KidnapperComponent;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
@@ -443,6 +444,11 @@ public final class GameUtil {
             }
             player.sendMessage(timedMessage, false);
         }
+    }
+
+    public static boolean isCrawlBlocked(PlayerEntity player) {
+        return player.isSleeping() || PlayerEffectComponent.KEY.get(player).stunTicks > 0
+                || KidnapperComponent.KEY.get(player).controlTicks > 0;
     }
 
     public static boolean isUnderSmokeEffect(@Nullable Entity entity) {

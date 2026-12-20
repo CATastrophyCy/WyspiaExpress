@@ -6,6 +6,7 @@
   "priority": 500,
   "client": [
     "CorpseHitboxRenderMixin",
+    "ForceCrawlClientMixin",
     "InstinctKeyToggleMixin",
     "PlayerBodyRendererMixin",
     "items.CaptureDeviceEntityMixin",
