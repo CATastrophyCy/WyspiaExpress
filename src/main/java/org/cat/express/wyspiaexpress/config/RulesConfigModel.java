@@ -24,17 +24,26 @@ public class RulesConfigModel {
         @ConfigRange(min = 0, max = Integer.MAX_VALUE)
         public int killerKillGold = 75;
 
-        @Comment("Percentage of base kill gold lost after each kill")
-        @ConfigRange(min = 0, max = 100)
-        public int killerKillGoldDecrease = 20;
+        @Comment("Gold lost from the next reward after each kill")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int killerKillGoldDecrease = 15;
 
-        @Comment("Percentage of base kill gold recovered every 10 seconds")
-        @ConfigRange(min = 0, max = 100)
-        public int killerKillGoldRecovery = 10;
+        @Comment("Gold recovered every 10 seconds")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int killerKillGoldRecovery = 5;
 
-        @Comment("Minimum percentage of base kill gold")
-        @ConfigRange(min = 0, max = 100)
-        public int killerKillGoldMinimum = 20;
+        @Comment("Minimum gold per kill")
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int killerKillGoldMinimum = 30;
+
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int neutralKillGold = 75;
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int neutralKillGoldDecrease = 15;
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int neutralKillGoldRecovery = 5;
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int neutralKillGoldMinimum = 30;
     }
 
     public InventoryTrashConfig inventoryTrash = new InventoryTrashConfig();

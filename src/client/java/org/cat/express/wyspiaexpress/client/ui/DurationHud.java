@@ -18,8 +18,9 @@ import org.aussiebox.starexpress.cca.StarstruckComponent;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.BlackoutDuration;
-import org.cat.express.wyspiaexpress.components.KillerGoldComponent;
+import org.cat.express.wyspiaexpress.components.KillGoldComponent;
 import org.cat.express.wyspiaexpress.components.PsychoModeState;
+import org.cat.express.wyspiaexpress.util.RoleUtil;
 
 import java.util.ArrayList;
 
@@ -81,11 +82,11 @@ public final class DurationHud {
             }
         }
 
-        var gold = KillerGoldComponent.KEY.get(player);
+        var gold = KillGoldComponent.KEY.get(player);
         if (gold.isReduced() && GameFunctions.isPlayerAliveAndSurvival(player)
-                && gameWorld.canUseKillerFeatures(player) && WyspiaExpress.RULES_CONFIG.gold.killerKillGold() > 0) {
+                && (gameWorld.canUseKillerFeatures(player) || RoleUtil.isNeutral(role)) && gold.baseReward() > 0) {
             Text amount = Text.translatable("hud.wyspiaexpress.kill_gold", gold.getReward());
-            Text recovery = WyspiaExpress.RULES_CONFIG.gold.killerKillGoldRecovery() > 0
+            Text recovery = gold.recovery() > 0
                     ? Text.translatable("hud.wyspiaexpress.gold_recovery", seconds(gold.getRecoveryTicks()))
                     : Text.empty();
             panels.add(new DurationPanel(recovery, amount, 0xFFFFDA75, 0xFFFFDA75));
