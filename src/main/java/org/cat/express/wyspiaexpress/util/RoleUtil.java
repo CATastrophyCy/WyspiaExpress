@@ -126,7 +126,7 @@ public final class RoleUtil {
     public static List<ServerPlayerEntity> selectPlayersForRole(List<ServerPlayerEntity> candidates, Role role,
             int count, boolean useWeights, Random random) {
         if (role != SERoles.AMNESIAC
-                && (WyspiaExpressRoles.TRUE_NEUTRALS.contains(role) || WyspiaExpressRoles.KILLER_SIDED_NEUTRALS.contains(role))) {
+                && isNeutral(role)) {
             return selectPreferredPlayers(candidates, count, RoleUtil::wantsNeutral,
                     (players, slots) -> selectPlayersByRoleHistory(players, List.of(role), slots, useWeights, random));
         }
@@ -191,6 +191,10 @@ public final class RoleUtil {
         if (modifier == null) return "Unknown modifier";
         return modifier.identifier().getPath().toLowerCase();
     }
+    public static boolean isNeutral(Role role) {
+        return WyspiaExpressRoles.TRUE_NEUTRALS.contains(role) || WyspiaExpressRoles.KILLER_SIDED_NEUTRALS.contains(role);
+    }
+
     public static boolean isEligibleKillerRole(Role role) {
         return roleMeetPlayerRequirement(role)
                 && !Harpymodloader.VANNILA_ROLES.contains(role)

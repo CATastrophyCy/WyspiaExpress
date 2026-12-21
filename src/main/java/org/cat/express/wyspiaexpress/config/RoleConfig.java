@@ -276,6 +276,7 @@ public class RoleConfig {
             public RoleBasicConfig basic = new RoleBasicConfig();
         }
         public static class AmnesiacConfig{
+            public boolean canTakeNonCivilianRoles = true;
             @Comment("Basic role configuration")
             public RoleBasicConfig basic = new RoleBasicConfig();
         }

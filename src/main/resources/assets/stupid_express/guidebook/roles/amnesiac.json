@@ -8,9 +8,25 @@
       "text": {
         "translate": "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.ability.1"
       }
+    },
+    {
+      "when": {
+        "value": "unrestricted",
+        "equals": false
+      },
+      "text": {
+        "translate": "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.civilians"
+      }
     }
   ],
   "lore": {
     "translate": "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.lore"
+  },
+  "values": {
+    "unrestricted": {
+      "config": "roles",
+      "path": "roleConfig.stupidExpress.amnesiacConfig.canTakeNonCivilianRoles",
+      "format": "boolean"
+    }
   }
 }
