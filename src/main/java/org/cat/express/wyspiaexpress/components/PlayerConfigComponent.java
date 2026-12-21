@@ -68,7 +68,10 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
     public boolean autoJoin() { return autoJoin; }
     public boolean spectatorInfo() { return spectatorInfo; }
     public Pronouns pronouns() { return pronouns; }
-    public void setPronouns(Pronouns pronouns) { this.pronouns = pronouns; }
+    public void setPronouns(Pronouns pronouns) {
+        this.pronouns = pronouns;
+        sync();
+    }
 
     public boolean isEnabled(Option option) {
         return switch (option) {

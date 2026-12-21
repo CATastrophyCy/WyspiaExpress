@@ -38,6 +38,8 @@ public final class PlayerProfileUtil {
     }
 
     public static Pronouns getPronouns(UUID player) {
+        var self = MinecraftClient.getInstance().player;
+        if (self != null && self.getUuid().equals(player)) return PlayerConfigComponent.KEY.get(self).pronouns();
         return pronouns.getOrDefault(player, Pronouns.NONE);
     }
 
