@@ -27,6 +27,9 @@ public class ServerConfigModel {
     @Comment("TP wheel locations. Format: \"Name\": \"x, y, z[, yaw[, pitch]][, namespace:dimension]\"")
     public Map<String, String> teleportLocations = new LinkedHashMap<>();
 
+    @Comment("Creative operator TP wheel. Same format as teleportLocations")
+    public Map<String, String> opTeleportLocations = new LinkedHashMap<>();
+
     public record TeleportLocation(double x, double y, double z, Float yaw, Float pitch, Identifier dimension) {
         public static TeleportLocation parse(String value) {
             String[] parts = value.strip().split("\\s*,\\s*", -1);

@@ -105,7 +105,7 @@ public final class ConfigSchema {
             if (key.endsWith(".shopEntries")) {
                 for (Object item : (List<?>) decoded) validateShop((String) item);
             }
-            if (key.equals("server.teleportLocations")) {
+            if (key.equals("server.teleportLocations") || key.equals("server.opTeleportLocations")) {
                 for (var entry : ((Map<?, ?>) decoded).entrySet()) {
                     if (((String) entry.getKey()).isBlank()) throw new IllegalArgumentException("location names cannot be blank");
                     try {

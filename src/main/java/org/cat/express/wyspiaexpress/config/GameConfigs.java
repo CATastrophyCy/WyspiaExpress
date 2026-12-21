@@ -70,9 +70,9 @@ public final class GameConfigs {
 
     public static ConfigSchema schema() { return schema; }
 
-    public static boolean addTeleportLocation(String name, String position) throws IOException {
+    public static boolean addTeleportLocation(String name, String position, boolean operator) throws IOException {
         return ConfigFiles.addTeleportLocation(
-                FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress/server.json5"), name, position);
+                FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress/server.json5"), name, position, operator);
     }
 
     public static void initializeClientFiles() {

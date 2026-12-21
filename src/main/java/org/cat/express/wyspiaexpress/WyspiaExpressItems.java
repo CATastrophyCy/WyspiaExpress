@@ -45,6 +45,7 @@ public class WyspiaExpressItems {
     public static final Item FAKE_REVOLVER = registerItem(new FakeRevolverItem(new Item.Settings().maxCount(1)), "fake_revolver");
     public static final Item FUN_BOX = registerItem( new Item(new Item.Settings()), "fun_box");
     public static final Item SENSE_DEAD = registerItem( new Item(new Item.Settings()), "sense_dead");
+    public static final Item TP_OP = registerItem(new TpReadyItem(new Item.Settings().maxCount(1)), "tp_op");
     public static final Item TP_READY = registerItem(new TpReadyItem(new Item.Settings().maxCount(1)), "tp_ready");
     public static final Item MEGAPHONE = registerItem(new MegaphoneItem(new Item.Settings().maxCount(4)), "megaphone");
     public static final Item OUTLAW_REVOLVER = registerItem(new OutlawRevolverItem(new Item.Settings().maxCount(1)), "outlaw_revolver");

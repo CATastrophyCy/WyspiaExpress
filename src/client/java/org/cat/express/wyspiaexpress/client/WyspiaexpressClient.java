@@ -77,7 +77,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
         registerInventoryFocus();
         ClientConfigSync.initialize();
         ClientPlayNetworking.registerGlobalReceiver(ReadyTeleportC2SPacket.Open.ID, (packet, context) ->
-                context.client().setScreen(new ReadyTeleportScreen()));
+                context.client().setScreen(new ReadyTeleportScreen(packet.operator())));
         ClientPlayNetworking.registerGlobalReceiver(StaminaS2CPacket.ID, (packet, context) ->
                 ((PlayerStaminaAccessor) context.player()).wyspiaexpress$setStamina(packet.ticks()));
         ClientPlayNetworking.registerGlobalReceiver(ResetAttackCooldownS2CPacket.ID, (packet, context) ->

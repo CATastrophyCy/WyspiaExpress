@@ -24,13 +24,19 @@ public final class ReadyTeleportScreen extends Screen {
     private static final double FULL_TURN = 2 * Math.PI;
     private static final int PAGE_SIZE = 8;
     private static final int CREAM = 0xFFF4E6D2;
+    private final boolean operator;
     private final List<String> locations;
     private int page;
     private int centerX, centerY, radius, innerRadius;
     private ButtonWidget previous, next;
 
-    public ReadyTeleportScreen() {
+    public ReadyTeleportScreen(boolean operator) {
         super(Text.translatable("gui.wyspiaexpress.ready_teleport.title"));
+        this.operator = operator;
+        if (operator) {
+            locations = List.copyOf(WyspiaExpress.SERVER_CONFIG.opTeleportLocations().keySet());
+            return;
+        }
         var names = new ArrayList<String>();
         names.add("");
         for (String name : WyspiaExpress.SERVER_CONFIG.teleportLocations().keySet()) {
@@ -57,7 +63,7 @@ public final class ReadyTeleportScreen extends Screen {
 
     @Override
     public void tick() {
-        if (client.world == null || !TpReadyItem.canUse(client.world)) close();
+        if (client.player == null || (operator ? !TpReadyItem.canUseOperator(client.player) : !TpReadyItem.canUse(client.world))) close();
     }
 
     @Override public boolean shouldPause() { return false; }
@@ -153,7 +159,7 @@ public final class ReadyTeleportScreen extends Screen {
         if (button != 0) return false;
         int slice = getSlice(mouseX, mouseY);
         if (slice >= 0) {
-            ClientPlayNetworking.send(new ReadyTeleportC2SPacket(locations.get(page * PAGE_SIZE + slice)));
+            ClientPlayNetworking.send(new ReadyTeleportC2SPacket(locations.get(page * PAGE_SIZE + slice), operator));
             close();
             return true;
         }

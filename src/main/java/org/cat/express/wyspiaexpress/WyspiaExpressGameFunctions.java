@@ -1,6 +1,5 @@
 package org.cat.express.wyspiaexpress;
 
-import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.MapVariablesWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
@@ -14,6 +13,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.EntityStatusEffectS2CPacket;
 import net.minecraft.network.packet.s2c.play.RemoveEntityStatusEffectS2CPacket;
@@ -23,15 +23,17 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.TeleportTarget;
-import org.cat.express.wyspiaexpress.components.RoleComponent;
 import org.cat.express.wyspiaexpress.components.ItemCooldownComponent;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.components.PlayerShopComponent;
-import org.cat.express.wyspiaexpress.util.GameUtil;
+import org.cat.express.wyspiaexpress.components.RoleComponent;
 import org.cat.express.wyspiaexpress.components.WorldComponent;
+import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
 import org.cat.express.wyspiaexpress.config.ServerConfigModel;
+import org.cat.express.wyspiaexpress.items.TpReadyItem;
 import org.cat.express.wyspiaexpress.mixin.generic.PlayerStaminaAccessor;
 import org.cat.express.wyspiaexpress.packets.StaminaS2CPacket;
+import org.cat.express.wyspiaexpress.util.GameUtil;
 
 import java.util.*;
 
@@ -108,12 +110,8 @@ public class WyspiaExpressGameFunctions {
                     || status == GameWorldComponent.GameStatus.STOPPING;
             for (net.minecraft.entity.player.PlayerEntity player : world.getPlayers()) {
                 if (!(player instanceof ServerPlayerEntity serverPlayer)) continue;
-                if (gameRunning) {
-                    removeTeleportItem(serverPlayer);
-                } else {
-                    giveTeleportItem(serverPlayer);
-
-                }
+                updateTeleportItem(serverPlayer, WyspiaExpressItems.TP_READY, !gameRunning);
+                updateTeleportItem(serverPlayer, WyspiaExpressItems.TP_OP, TpReadyItem.canUseOperator(serverPlayer));
             }
             if (status == GameWorldComponent.GameStatus.ACTIVE && WyspiaExpress.RULES_CONFIG.enableItemBoundChecking())
                 itemBoundsCheck(serverWorld);
@@ -162,25 +160,19 @@ public class WyspiaExpressGameFunctions {
         }
     }
 
-    private static void giveTeleportItem(ServerPlayerEntity player) {
-        boolean haveItem = false;
-        for (int item = 0; item < player.getInventory().size(); item++) {
-            if (player.getInventory().getStack(item).isOf(WyspiaExpressItems.TP_READY)) {
-                haveItem = true;
-                break;
-            }
+    private static void updateTeleportItem(ServerPlayerEntity player, Item item, boolean available) {
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.size(); slot++) {
+            if (!inventory.getStack(slot).isOf(item)) continue;
+            if (available) return;
+            inventory.setStack(slot, ItemStack.EMPTY);
         }
-        if (!haveItem) {
-            player.getInventory().insertStack(WyspiaExpressItems.TP_READY.getDefaultStack());
-        }
+        var screen = player.currentScreenHandler;
+        if (screen.getCursorStack().isOf(item)) {
+            if (!available) screen.setCursorStack(ItemStack.EMPTY);
+        } else if (available) inventory.insertStack(item.getDefaultStack());
     }
-    private static void removeTeleportItem(ServerPlayerEntity player) {
-        for (int item = 0; item < player.getInventory().size(); item++) {
-            if (player.getInventory().getStack(item).isOf(WyspiaExpressItems.TP_READY)) {
-                player.getInventory().setStack(item, ItemStack.EMPTY);
-            }
-        }
-    }
+
     private static void itemBoundsCheck(ServerWorld world) {
         Box playArea = MapVariablesWorldComponent.KEY.get(world).getPlayArea();
         if (playArea == null) return;

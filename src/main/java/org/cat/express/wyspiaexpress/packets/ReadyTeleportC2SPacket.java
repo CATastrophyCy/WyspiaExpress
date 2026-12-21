@@ -18,25 +18,26 @@ import org.cat.express.wyspiaexpress.util.GameUtil;
 
 import java.util.Set;
 
-public record ReadyTeleportC2SPacket(String location) implements CustomPayload {
+public record ReadyTeleportC2SPacket(String location, boolean operator) implements CustomPayload {
     public static final Id<ReadyTeleportC2SPacket> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "ready_teleport"));
     public static final PacketCodec<RegistryByteBuf, ReadyTeleportC2SPacket> CODEC =
-            PacketCodec.tuple(PacketCodecs.STRING, ReadyTeleportC2SPacket::location, ReadyTeleportC2SPacket::new);
+            PacketCodec.tuple(PacketCodecs.STRING, ReadyTeleportC2SPacket::location, PacketCodecs.BOOL, ReadyTeleportC2SPacket::operator, ReadyTeleportC2SPacket::new);
 
     @Override public Id<? extends CustomPayload> getId() { return ID; }
 
     public static void register() {
-        PayloadTypeRegistry.playS2C().register(Open.ID, PacketCodec.unit(Open.INSTANCE));
+        PayloadTypeRegistry.playS2C().register(Open.ID, PacketCodec.tuple(PacketCodecs.BOOL, Open::operator, Open::new));
         PayloadTypeRegistry.playC2S().register(ID, CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ID, (packet, context) -> {
             var player = context.player();
-            if (!TpReadyItem.canUse(player.getWorld()) || (!player.getMainHandStack().isOf(WyspiaExpressItems.TP_READY)
-                    && !player.getOffHandStack().isOf(WyspiaExpressItems.TP_READY))) return;
-            if (packet.location().isEmpty() || TpReadyItem.isReadyAreaName(packet.location())) {
+            if (packet.operator() ? !TpReadyItem.canUseOperator(player) : !TpReadyItem.canUse(player.getWorld())) return;
+            if (!player.isHolding(packet.operator() ? WyspiaExpressItems.TP_OP : WyspiaExpressItems.TP_READY)) return;
+            if (!packet.operator() && (packet.location().isEmpty() || TpReadyItem.isReadyAreaName(packet.location()))) {
                 GameUtil.teleportToReadyArea(player);
                 return;
             }
-            String coords = WyspiaExpress.SERVER_CONFIG.teleportLocations().get(packet.location());
+            var config = WyspiaExpress.SERVER_CONFIG;
+            String coords = (packet.operator() ? config.opTeleportLocations() : config.teleportLocations()).get(packet.location());
             if (coords == null) return;
             var target = TeleportLocation.parse(coords);
             var world = target.dimension() == null ? player.getServerWorld()
@@ -51,8 +52,7 @@ public record ReadyTeleportC2SPacket(String location) implements CustomPayload {
         });
     }
 
-    public enum Open implements CustomPayload {
-        INSTANCE;
+    public record Open(boolean operator) implements CustomPayload {
 
         public static final Id<Open> ID = new Id<>(Identifier.of(WyspiaExpress.MOD_ID, "open_ready_teleport"));
 

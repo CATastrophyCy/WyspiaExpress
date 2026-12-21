@@ -11,6 +11,8 @@ import net.minecraft.text.TextColor;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
+import org.cat.express.wyspiaexpress.WyspiaExpress;
+import org.cat.express.wyspiaexpress.WyspiaExpressItems;
 import org.cat.express.wyspiaexpress.packets.ReadyTeleportC2SPacket;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,16 +22,22 @@ public class TpReadyItem extends Item{
     }
     @Override
     public Text getName(ItemStack stack) {
-        return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x20BB20)));
+        return super.getName(stack).copy().setStyle(Style.EMPTY.withColor(TextColor.fromRgb(stack.isOf(WyspiaExpressItems.TP_OP) ? 0xDBA463 : 0x20BB20)));
     }
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (!canUse(world)) return TypedActionResult.fail(stack);
+        boolean operator = stack.isOf(WyspiaExpressItems.TP_OP);
+        if (operator ? !canUseOperator(user) : !canUse(world)) return TypedActionResult.fail(stack);
         if (user instanceof ServerPlayerEntity player) {
-            ServerPlayNetworking.send(player, ReadyTeleportC2SPacket.Open.INSTANCE);
+            ServerPlayNetworking.send(player, new ReadyTeleportC2SPacket.Open(operator));
         }
         return TypedActionResult.consume(stack);
+    }
+
+    public static boolean canUseOperator(PlayerEntity player) {
+        return player.isCreative() && player.hasPermissionLevel(1)
+                && !WyspiaExpress.SERVER_CONFIG.opTeleportLocations().isEmpty();
     }
 
     public static boolean canUse(World world) {

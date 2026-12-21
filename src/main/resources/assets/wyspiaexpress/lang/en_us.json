@@ -45,9 +45,9 @@
 
   "commands.wyspiaexpress.lobby_teleport.blank_name": "Enter a name for the destination.",
   "commands.wyspiaexpress.lobby_teleport.ready_area_reserved": "Ready Area uses readyTrainTp in server.json5. Choose a different name.",
-  "commands.wyspiaexpress.lobby_teleport.duplicate": "A lobby destination named %s already exists.",
-  "commands.wyspiaexpress.lobby_teleport.save_failed": "Could not save the lobby destination. Check server.json5.",
-  "commands.wyspiaexpress.lobby_teleport.saved": "Saved %s. It will appear on the lobby teleport wheel after the server restarts.",
+  "commands.wyspiaexpress.lobby_teleport.duplicate": "A destination named %s already exists.",
+  "commands.wyspiaexpress.lobby_teleport.save_failed": "Could not save the destination. Check server.json5.",
+  "commands.wyspiaexpress.lobby_teleport.saved": "Saved %s. It will appear on the teleport wheel after the server restarts.",
 
   "commands.settask.not_running": "The game must be running to use this command!",
   "commands.settask.invalid_task": "Unknown task. Use sleep, outside, eat, or drink.",
@@ -231,6 +231,7 @@
   "item.wyspiaexpress.tape": "Tape",
   "item.wyspiaexpress.tape.tooltip": "Use on another player to silence their pathetic cries\nSilenced players will suffocate if left outside for too long\nMuzzled players will provide passive coin income for Morphling",
 
+  "item.wyspiaexpress.tp_op": "Operator Teleport",
   "item.wyspiaexpress.tp_ready": "Lobby Teleport",
 
   "gui.wyspiaexpress.ready_teleport.title": "Choose a destination",
