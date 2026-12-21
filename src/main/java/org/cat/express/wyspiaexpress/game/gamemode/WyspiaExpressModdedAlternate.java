@@ -5,6 +5,7 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
+import org.cat.express.wyspiaexpress.RoleDraftStatisticsManager;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.config.GameConfigs;
 
@@ -13,10 +14,20 @@ import java.util.List;
 public final class WyspiaExpressModdedAlternate extends WyspiaExpressModdedGameMode {
     public WyspiaExpressModdedAlternate(Identifier identifier) { super(identifier); }
 
+    static double neutralChance(double target, int killerRounds, int neutralRounds) {
+        if (target == 0 || target == 1) return target;
+        double missingRounds = target * (killerRounds + neutralRounds) - neutralRounds;
+        return Math.clamp(target + missingRounds * 0.25, target / 2, (1 + target) / 2);
+    }
+
     public void selectRound(ServerWorld world, GameWorldComponent gameWorld, int participantCount) {
-        boolean neutral = participantCount >= Math.max(WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE.minPlayerCount,
-                WyspiaExpress.GAMEMODES_CONFIG.minimumPlayersForNeutralMode())
-                && world.getRandom().nextDouble() < WyspiaExpress.GAMEMODES_CONFIG.neutralModeChance();
+        var stats = RoleDraftStatisticsManager.getInstance();
+        double chance = neutralChance(WyspiaExpress.GAMEMODES_CONFIG.neutralModeChance(),
+                stats.roundsPlayed(WyspiaExpress.KILLER_MODDED_GAMEMODE),
+                stats.roundsPlayed(WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE));
+        int minimum = Math.max(WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE.minPlayerCount,
+                WyspiaExpress.GAMEMODES_CONFIG.minimumPlayersForNeutralMode());
+        boolean neutral = participantCount >= minimum && world.getRandom().nextDouble() < chance;
         gameWorld.setGameMode(neutral ? WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE
                 : WyspiaExpress.KILLER_MODDED_GAMEMODE);
         GameConfigs.refreshDerivedValues();

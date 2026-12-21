@@ -2,8 +2,9 @@ package org.cat.express.wyspiaexpress;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
+import com.google.gson.JsonObject;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.api.GameMode;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import net.minecraft.server.MinecraftServer;
@@ -43,7 +44,12 @@ public final class RoleDraftStatisticsManager {
     private static final History EMPTY = new History(0, 0);
     private static RoleDraftStatisticsManager instance;
     private final Path file;
-    private final Map<UUID, EnumMap<Pool, History>> histories = new HashMap<>();
+    private Stats stats = new Stats();
+
+    private static class Stats {
+        Map<String, Integer> rounds = new HashMap<>();
+        Map<UUID, EnumMap<Pool, History>> players = new HashMap<>();
+    }
 
     private RoleDraftStatisticsManager(MinecraftServer server) {
         file = server.getSavePath(WorldSavePath.ROOT).resolve("wyspia_player_stats")
@@ -63,7 +69,7 @@ public final class RoleDraftStatisticsManager {
     }
 
     public History getHistory(UUID playerId, Pool pool) {
-        var player = histories.get(playerId);
+        var player = stats.players.get(playerId);
         return player == null ? EMPTY : player.getOrDefault(pool, EMPTY);
     }
 
@@ -77,10 +83,19 @@ public final class RoleDraftStatisticsManager {
     }
 
     public void record(UUID playerId, Pool pool, double expectedShare, boolean assigned) {
-        var player = histories.computeIfAbsent(playerId, ignored -> new EnumMap<>(Pool.class));
+        var player = stats.players.computeIfAbsent(playerId, ignored -> new EnumMap<>(Pool.class));
         History previous = player.getOrDefault(pool, EMPTY);
         player.put(pool, new History(previous.expectedAssignments + expectedShare,
                 previous.assignments + (assigned ? 1 : 0)));
+    }
+
+    public int roundsPlayed(GameMode mode) {
+        return stats.rounds.getOrDefault(mode.identifier.toString(), 0);
+    }
+
+    public void recordGameMode(GameMode mode) {
+        stats.rounds.merge(mode.identifier.toString(), 1, Integer::sum);
+        save();
     }
 
     public void recordRound(List<ServerPlayerEntity> participants, GameWorldComponent gameWorld,
@@ -106,7 +121,6 @@ public final class RoleDraftStatisticsManager {
                 if (!candidates.contains(player)) record(player.getUuid(), pool, 0, true);
             }
         }
-        save();
     }
 
     private static Pool assignedPool(Role role) {
@@ -120,7 +134,7 @@ public final class RoleDraftStatisticsManager {
     }
 
     public void reset() {
-        histories.clear();
+        stats = new Stats();
         save();
     }
 
@@ -128,7 +142,7 @@ public final class RoleDraftStatisticsManager {
         try {
             Files.createDirectories(file.getParent());
             try (var writer = Files.newBufferedWriter(file)) {
-                new GsonBuilder().setPrettyPrinting().create().toJson(histories, writer);
+                new GsonBuilder().setPrettyPrinting().create().toJson(stats, writer);
             }
         } catch (IOException error) {
             WyspiaExpress.LOGGER.error("Failed to save role draft history", error);
@@ -138,9 +152,15 @@ public final class RoleDraftStatisticsManager {
     private void load() {
         if (!Files.exists(file)) return;
         try (var reader = Files.newBufferedReader(file)) {
-            Map<UUID, EnumMap<Pool, History>> loaded = new Gson().fromJson(reader,
-                    new TypeToken<Map<UUID, EnumMap<Pool, History>>>() {}.getType());
-            if (loaded != null) histories.putAll(loaded);
+            Gson gson = new Gson();
+            JsonObject data = gson.fromJson(reader, JsonObject.class);
+            if (data == null) return;
+            if (!data.has("players")) {
+                JsonObject players = data;
+                data = new JsonObject();
+                data.add("players", players);
+            }
+            stats = gson.fromJson(data, Stats.class);
         } catch (IOException | RuntimeException error) {
             WyspiaExpress.LOGGER.error("Failed to load role draft history", error);
         }

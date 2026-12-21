@@ -94,6 +94,7 @@ public class WyspiaExpress implements ModInitializer {
             for (var player : world.getPlayers()) {
                 if (gameWorld.getRole(player) != null) StaminaS2CPacket.send(player, GameUtil.refillStamina(player));
             }
+            RoleDraftStatisticsManager.getInstance().recordGameMode(gameWorld.getGameMode());
             LOGGER.info("Round started: gamemode {} and map effect {}.",
                     gameWorld.getGameMode().identifier, gameWorld.getMapEffect().identifier);
         });
