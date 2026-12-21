@@ -197,7 +197,7 @@ public class WyspiaExpressRoles {
     ));
     public static final Role HITMAN = registerRole(new Role(
             Identifier.of(WyspiaExpress.MOD_ID, "hitman"), 0xD7B85B, false, false,
-            Role.MoodType.FAKE, 300, true));
+            Role.MoodType.FAKE, -1, true));
 
     public static final Role LOVER_1 = registerRole(new Role(
             Identifier.of(WyspiaExpress.MOD_ID, "lover_1"), 0xFFB7C5, false, false,

@@ -138,7 +138,7 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
                             ? ShopConfig.fromStrings(config.stage2ShopEntries()) : java.util.List.of());
                     player.sendMessage(Text.translatable("message.wyspiaexpress.hitman.stage2"), false);
                 }
-            } else if (!stage2) {
+            } else if (!stage2 && !Noellesroles.VOODOO_MAGIC_DEATH_REASON.equals(deathReason)) {
                 player.sendMessage(Text.translatable("message.wyspiaexpress.hitman.wrong_kill"), false);
                 GameFunctions.killPlayer(player, true, null, deathReason);
                 return;
