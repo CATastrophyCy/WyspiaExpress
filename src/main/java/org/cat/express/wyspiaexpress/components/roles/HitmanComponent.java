@@ -14,10 +14,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.BsXinQin.kinswathe.roles.dreamer.DreamerComponent;
-import org.BsXinQin.kinswathe.roles.physician.PhysicianComponent;
 import org.agmas.noellesroles.Noellesroles;
-import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.shop.ShopUtil;
@@ -108,20 +105,13 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
 
     private static EnumSet<TargetStatus> getStatuses(PlayerEntity target, GameWorldComponent game) {
         var statuses = EnumSet.noneOf(TargetStatus.class);
-        if (isProtected(target)) statuses.add(TargetStatus.PROTECTED);
+        if (GameUtil.hasProtection(target) || LoversComponent.KEY.get(target.getWorld()).getLives(target.getUuid()) > 1) statuses.add(TargetStatus.PROTECTED);
         if (LoversComponent.isLover(game.getRole(target))) statuses.add(TargetStatus.IN_LOVE);
         var poison = PlayerPoisonComponent.KEY.get(target);
         if (poison.poisonTicks > 0) {
             statuses.add(GameUtil.isDeluded(poison) ? TargetStatus.DELUDED : TargetStatus.POISONED);
         }
         return statuses;
-    }
-
-    private static boolean isProtected(PlayerEntity target) {
-        return BartenderPlayerComponent.KEY.get(target).armor > 0
-                || PhysicianComponent.KEY.get(target).physicianArmor > 0
-                || DreamerComponent.KEY.get(target).dreamArmor > 0
-                || LoversComponent.KEY.get(target.getWorld()).getLives(target.getUuid()) > 1;
     }
 
     private void onDeath(PlayerEntity victim, PlayerEntity killer, Identifier deathReason) {

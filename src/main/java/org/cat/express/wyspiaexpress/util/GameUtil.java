@@ -15,6 +15,9 @@ import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheEntities;
 import dev.doctor4t.wathe.util.AnnounceWelcomePayload;
+import org.BsXinQin.kinswathe.roles.dreamer.DreamerComponent;
+import org.BsXinQin.kinswathe.roles.physician.PhysicianComponent;
+import org.agmas.noellesroles.bartender.BartenderPlayerComponent;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
@@ -59,9 +62,9 @@ import org.cat.express.wyspiaexpress.components.PlayerHearDeadComponent;
 import org.cat.express.wyspiaexpress.components.PlayerMovementComponent;
 import org.cat.express.wyspiaexpress.components.PlayerSenseDeadComponent;
 import org.cat.express.wyspiaexpress.components.WorldComponent;
+import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.cat.express.wyspiaexpress.components.roles.LichReviveComponent;
 import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
-import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.cat.express.wyspiaexpress.components.roles.PlayerCultistComponent;
 import org.cat.express.wyspiaexpress.mixin.generic.PlayerStaminaAccessor;
 import org.cat.express.wyspiaexpress.packets.StaminaS2CPacket;
@@ -85,6 +88,12 @@ public final class GameUtil {
 
     public static boolean isDeluded(PlayerPoisonComponent poison) {
         return poison.poisonTicks > 0 && DELUSION_MARKER.equals(poison.poisoner);
+    }
+
+    public static boolean hasProtection(PlayerEntity target) {
+        return BartenderPlayerComponent.KEY.get(target).armor > 0
+                || PhysicianComponent.KEY.get(target).physicianArmor > 0
+                || DreamerComponent.KEY.get(target).dreamArmor > 0;
     }
 
     public static float refillStamina(PlayerEntity player) {

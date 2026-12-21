@@ -15,6 +15,7 @@ import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent.TargetStatus;
 import org.cat.express.wyspiaexpress.client.ui.SurvivalHud;
+import org.cat.express.wyspiaexpress.util.GameUtil;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,6 +52,11 @@ public abstract class HudRendererMixin {
         DurationHud.render(context, tickCounter);
 
         SurvivalHud.render(context);
+        if (!client.options.hudHidden && GameFunctions.isPlayerAliveAndSurvival(client.player)
+                && GameUtil.hasProtection(client.player)) {
+            context.drawCenteredTextWithShadow(client.textRenderer, Text.translatable("hud.wyspiaexpress.protected"),
+                    context.getScaledWindowWidth() / 2, context.getScaledWindowHeight() - 49, 0x85F5CB);
+        }
         if (!gameWorld.isRole(client.player, WyspiaExpressRoles.HITMAN)
                 || !GameFunctions.isPlayerAliveAndSurvival(client.player)) return;
         HitmanComponent hitman = HitmanComponent.KEY.get(client.player);
