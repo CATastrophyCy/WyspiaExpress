@@ -18,6 +18,7 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import org.cat.express.wyspiaexpress.client.block.FrameModel;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
@@ -68,6 +69,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
     public static PlayerEntity TARGET_PLAYER = null;
     @Override
     public void onInitializeClient() {
+        FrameModel.init();
         PlayerSettingsScreen.register();
         PlayerProfileUtil.registerPronouns();
         InventoryTrash.register();

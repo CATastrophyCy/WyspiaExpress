@@ -48,8 +48,8 @@ public abstract class PlayerSpeedMixin extends LivingEntity {
         if (isCrawling(self)) {
             multiplier *= getCrawlingSpeedMultiplier(self);
         }
-        if (isOnGround() && (WyspiaExpressBlocks.isVent(getWorld().getBlockState(getSteppingPos()))
-                || getWorld().getBlockState(getBlockPos()).isOf(WyspiaExpressBlocks.VENT_ANTHRACITE_STEEL_PANEL))) {
+        if (isOnGround() && (WyspiaExpressBlocks.standingOnVent(getWorld(), getSteppingPos(), getY())
+                || WyspiaExpressBlocks.standingOnVent(getWorld(), getBlockPos(), getY()))) {
             multiplier *= (float) WyspiaExpress.RULES_CONFIG.ventSpeedMultiplier();
         }
         multiplier *= PsychoModeState.get(self).movementMultiplier();
