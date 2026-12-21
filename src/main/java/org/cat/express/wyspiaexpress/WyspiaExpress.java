@@ -4,6 +4,7 @@ import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.api.WatheGameModes;
 import dev.doctor4t.wathe.api.WatheMapEffects;
 import dev.doctor4t.wathe.api.event.GameEvents;
+import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -31,6 +32,7 @@ import org.cat.express.wyspiaexpress.game.mapeffect.WyspiaExpressMapEffect;
 import org.cat.express.wyspiaexpress.packets.*;
 import org.cat.express.wyspiaexpress.particles.ParticleManager;
 import org.cat.express.wyspiaexpress.util.GameUtil;
+import org.cat.express.wyspiaexpress.util.ItemUtil;
 import org.cat.express.wyspiaexpress.util.VersionUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,7 +94,9 @@ public class WyspiaExpress implements ModInitializer {
         GameEvents.ON_GAME_START.register(gameMode -> ROUND_TICKS = 0);
         GameEvents.ON_FINISH_INITIALIZE.register((world, gameWorld) -> {
             for (var player : world.getPlayers()) {
-                if (gameWorld.getRole(player) != null) StaminaS2CPacket.send(player, GameUtil.refillStamina(player));
+                if (gameWorld.getRole(player) == null) continue;
+                StaminaS2CPacket.send(player, GameUtil.refillStamina(player));
+                if (GameFunctions.isPlayerAliveAndSurvival(player)) ItemUtil.setWeaponCooldown(player, 30 * 20);
             }
             RoleDraftStatisticsManager.getInstance().recordGameMode(gameWorld.getGameMode());
             LOGGER.info("Round started: gamemode {} and map effect {}.",

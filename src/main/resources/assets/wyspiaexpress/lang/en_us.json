@@ -566,10 +566,10 @@
   "guidebook.wyspiaexpress.roles.starexpress.starstruck.ability.6": "You leave a visible sparkle trail while the ability is active.",
   "guidebook.wyspiaexpress.roles.starexpress.starstruck.lore": "A peaceful passenger blessed with otherworldly power. Timing that power well may be what gets them home.",
 
-  "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.summary": "Take a dead passenger’s role and continue their legacy.",
-  "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.ability.1": "Right-click a body to take that passenger’s role. This replaces Amnesiac and can only be done once.",
   "message.wyspiaexpress.amnesiac.cannot_take_role": "You can’t take this role.",
   "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.civilians": "You can only take civilian roles.",
+  "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.summary": "Take a dead passenger’s role and continue their legacy.",
+  "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.ability.1": "Right-click a body to take that passenger’s role. This replaces Amnesiac and can only be done once.",
   "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.lore": "The Amnesiac arrived with the power to carry on someone else’s legacy, even after death.",
 
   "guidebook.wyspiaexpress.roles.stupid_express.arsonist.summary": "Douse passengers and burn your way to victory.",
