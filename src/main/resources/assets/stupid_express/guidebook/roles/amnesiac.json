@@ -10,6 +10,11 @@
       }
     },
     {
+      "text": {
+        "translate": "guidebook.wyspiaexpress.roles.stupid_express.amnesiac.vigilante"
+      }
+    },
+    {
       "when": {
         "value": "unrestricted",
         "equals": false
