@@ -17,9 +17,10 @@ import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.Noellesroles;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
-import org.cat.express.wyspiaexpress.shop.ShopUtil;
+import org.cat.express.wyspiaexpress.components.AbilityCooldownComponent;
 import org.cat.express.wyspiaexpress.components.PlayerShopComponent;
 import org.cat.express.wyspiaexpress.config.ShopConfig;
+import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.cat.express.wyspiaexpress.util.GameUtil;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
@@ -40,11 +41,13 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
     private String targetName = "";
     private boolean firstTarget;
     private boolean stage2;
+    private boolean hasRerollTarget;
     private PlayerMoodComponent.Task targetTask;
     private EnumSet<TargetStatus> targetStatuses = EnumSet.noneOf(TargetStatus.class);
 
     public HitmanComponent(PlayerEntity player) { this.player = player; }
     public boolean isStage2() { return stage2; }
+    public boolean hasRerollTarget() { return hasRerollTarget; }
     public PlayerMoodComponent.Task getTargetTask() { return targetTask; }
     public boolean hasTargetStatus(TargetStatus status) { return targetStatuses.contains(status); }
     public boolean isTarget(PlayerEntity other) { return other.getUuid().equals(target); }
@@ -54,13 +57,14 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
     public void onAssign() {
         stage2 = false;
         firstTarget = true;
-        selectTarget();
+        selectTarget(false);
         KEY.sync(player);
     }
 
     public void reset() {
         if (target == null && !stage2 && !firstTarget) return;
         clearTarget();
+        hasRerollTarget = false;
         firstTarget = false;
         stage2 = false;
         KEY.sync(player);
@@ -73,11 +77,27 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
         targetStatuses.clear();
     }
 
-    private void selectTarget() {
+    public void rerollTarget(AbilityCooldownComponent ability) {
+        var config = WyspiaExpress.ROLES_CONFIG.roleConfig.hitmanConfig;
+        if (!config.enableTargetReroll()) return;
+        int cost = config.targetRerollCost();
+        if (dev.doctor4t.wathe.cca.PlayerShopComponent.KEY.get(player).balance < cost) {
+            player.sendMessage(Text.translatable("tip.wyspiaexpress.ability.not_enough_money", cost), true);
+            return;
+        }
+        if (!selectTarget(true)) {
+            player.sendMessage(Text.translatable("message.wyspiaexpress.hitman.no_reroll_target"), true);
+            return;
+        }
+        ShopUtil.addCoin(player, -cost);
+        ability.setAbilityCooldown(config.targetRerollCooldown());
+        KEY.sync(player);
+    }
+
+    private boolean selectTarget(boolean reroll) {
         var game = GameWorldComponent.KEY.get(player.getWorld());
         var candidates = player.getWorld().getPlayers().stream()
-                .filter(other -> other != player && GameFunctions.isPlayerAliveAndSurvival(other)
-                        && game.getRole(other) != null).toList();
+                .filter(other -> canTarget(game, other) && (!reroll || !isTarget(other))).toList();
         if (firstTarget) {
             var preferred = candidates.stream().filter(other -> {
                 var role = game.getRole(other);
@@ -88,8 +108,11 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
         var civilians = candidates.stream().filter(game::isInnocent).toList();
         var pool = civilians.isEmpty() ? candidates : civilians;
         if (pool.isEmpty()) {
-            clearTarget();
-            return;
+            boolean hadRerollTarget = hasRerollTarget;
+            if (!reroll) clearTarget();
+            hasRerollTarget = false;
+            if (reroll && hadRerollTarget) KEY.sync(player, this, recipient -> recipient == player);
+            return false;
         }
         PlayerEntity chosen = pool.get(player.getRandom().nextInt(pool.size()));
         firstTarget = false;
@@ -97,6 +120,20 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
         targetName = chosen.getGameProfile().getName();
         targetTask = getTask(chosen);
         targetStatuses = getStatuses(chosen, game);
+        updateRerollTarget(game);
+        return true;
+    }
+
+    private boolean canTarget(GameWorldComponent game, PlayerEntity other) {
+        return other != player && GameFunctions.isPlayerAliveAndSurvival(other) && game.getRole(other) != null;
+    }
+
+    private boolean updateRerollTarget(GameWorldComponent game) {
+        boolean available = WyspiaExpress.ROLES_CONFIG.roleConfig.hitmanConfig.enableTargetReroll()
+                && player.getWorld().getPlayers().stream().anyMatch(other -> canTarget(game, other) && !isTarget(other));
+        if (hasRerollTarget == available) return false;
+        hasRerollTarget = available;
+        return true;
     }
 
     private static PlayerMoodComponent.Task getTask(PlayerEntity player) {
@@ -135,7 +172,7 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
             }
         }
         if (targetDied) {
-            selectTarget();
+            selectTarget(false);
             KEY.sync(player);
         }
     }
@@ -157,15 +194,18 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
         PlayerEntity current = target == null ? null : player.getWorld().getPlayerByUuid(target);
         if (GameFunctions.isPlayerEliminated(current)) {
             UUID previous = target;
-            selectTarget();
+            boolean previousAvailability = hasRerollTarget;
+            selectTarget(false);
             if (!Objects.equals(previous, target)) KEY.sync(player);
+            else if (previousAvailability != hasRerollTarget) KEY.sync(player, this, recipient -> recipient == player);
             return;
         }
 
         var task = getTask(current);
         var statuses = getStatuses(current, game);
         boolean taskChanged = task != targetTask;
-        if (!taskChanged && statuses.equals(targetStatuses)) return;
+        boolean availabilityChanged = updateRerollTarget(game);
+        if (!taskChanged && !availabilityChanged && statuses.equals(targetStatuses)) return;
         targetTask = task;
         targetStatuses = statuses;
         if (taskChanged) KEY.sync(player);
@@ -175,7 +215,8 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
     @Override public void writeSyncPacket(RegistryByteBuf buf, ServerPlayerEntity recipient) {
         NbtCompound tag = new NbtCompound();
         writeToNbt(tag, buf.getRegistryManager());
-        if (recipient != player) tag.remove("targetStatuses");
+        if (recipient == player) tag.putBoolean("hasRerollTarget", hasRerollTarget);
+        else tag.remove("targetStatuses");
         buf.writeNbt(tag);
     }
 
@@ -197,6 +238,7 @@ public final class HitmanComponent implements AutoSyncedComponent, ServerTicking
         targetName = tag.getString("targetName");
         firstTarget = tag.getBoolean("awaitingFirstTarget");
         stage2 = tag.getBoolean("stage2");
+        hasRerollTarget = tag.getBoolean("hasRerollTarget");
         targetTask = tag.contains("targetTask") ? PlayerMoodComponent.Task.valueOf(tag.getString("targetTask")) : null;
         targetStatuses.clear();
         var statuses = tag.getCompound("targetStatuses");

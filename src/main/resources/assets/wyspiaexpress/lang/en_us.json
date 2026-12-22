@@ -149,6 +149,8 @@
   "tip.wyspiaexpress.ability.lich.revive": "%s available revives",
 
   "tip.wyspiaexpress.ability.lovers": "Press %s to teleport to your partner",
+  "tip.wyspiaexpress.ability.hitman.reroll": "[%1$s] Reroll target (%2$s coins)",
+  "tip.wyspiaexpress.ability.hitman.cooldown": "Target reroll in %ss",
 
   "tip.wyspiaexpress.ability.morphling": "Press %s to cancel disguise",
 
@@ -240,6 +242,7 @@
   "message.wyspiaexpress.ready_teleport.unavailable": "That destination is unavailable.",
 
   "message.wyspiaexpress.hitman.stage2": "You completed your contract!",
+  "message.wyspiaexpress.hitman.no_reroll_target": "There’s no other target to reroll to.",
   "message.wyspiaexpress.hitman.wrong_kill": "You killed someone other than your target.",
 
   "message.wyspiaexpress.lovers.life_saved": "Your bond saved you. Lives remaining: %s",
@@ -662,6 +665,7 @@
   "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.4": "After eliminating your target once, you enter stage 2",
   "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.5": "Stage 2: your shop changes and you can use instinct to see all players. Killing non-target will no longer kill you.",
   "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.6": "You can pick up revolvers just like a civilian.",
+  "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.reroll": "Use your ability key to reroll your target for %1$s coins. Cooldown %2$s.",
 
 
   "guidebook.role.wyspiaexpress:lich": "Lich",

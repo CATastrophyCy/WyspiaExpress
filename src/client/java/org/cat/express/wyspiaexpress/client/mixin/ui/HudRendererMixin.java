@@ -11,7 +11,10 @@ import net.minecraft.util.Identifier;
 import org.cat.express.wyspiaexpress.client.ui.DurationHud;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.text.Text;
+import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
+import org.cat.express.wyspiaexpress.client.WyspiaexpressClient;
+import org.cat.express.wyspiaexpress.components.AbilityCooldownComponent;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.cat.express.wyspiaexpress.components.roles.HitmanComponent.TargetStatus;
 import org.cat.express.wyspiaexpress.client.ui.SurvivalHud;
@@ -57,18 +60,18 @@ public abstract class HudRendererMixin {
             context.drawCenteredTextWithShadow(client.textRenderer, Text.translatable("hud.wyspiaexpress.protected"),
                     context.getScaledWindowWidth() / 2, context.getScaledWindowHeight() - 49, 0x85F5CB);
         }
-        if (!gameWorld.isRole(client.player, WyspiaExpressRoles.HITMAN)
+        if (client.options.hudHidden || !gameWorld.isRole(client.player, WyspiaExpressRoles.HITMAN)
                 || !GameFunctions.isPlayerAliveAndSurvival(client.player)) return;
         HitmanComponent hitman = HitmanComponent.KEY.get(client.player);
-        if (hitman.target() == null) return;
-
         var renderer = client.textRenderer;
         int right = context.getScaledWindowWidth() - 6;
         int taskY = context.getScaledWindowHeight() - renderer.fontHeight - 6;
         String task = hitman.getTargetTask() == null ? "none" : hitman.getTargetTask().name().toLowerCase(Locale.ROOT);
         Text taskText = Text.translatable("hud.wyspiaexpress.hitman.task." + task,
                 hitman.targetName().copy().withColor(WyspiaExpressRoles.HITMAN.color()));
-        context.drawTextWithShadow(renderer, taskText, right - renderer.getWidth(taskText), taskY, 0xFFFFFF);
+        if (hitman.target() != null) {
+            context.drawTextWithShadow(renderer, taskText, right - renderer.getWidth(taskText), taskY, 0xFFFFFF);
+        }
 
         var statuses = Text.empty();
         for (TargetStatus status : TargetStatus.values()) {
@@ -83,13 +86,26 @@ public abstract class HudRendererMixin {
             statuses.append(Text.translatable("hud.wyspiaexpress.hitman.status." + status.name().toLowerCase(Locale.ROOT))
                     .withColor(color));
         }
-        if (statuses.getSiblings().isEmpty()) return;
         int lineHeight = renderer.fontHeight + 2;
-        var lines = renderer.wrapLines(Text.translatable("hud.wyspiaexpress.hitman.status.line", statuses), right - 6);
-        int y = taskY - lineHeight * lines.size();
-        for (var line : lines) {
-            context.drawTextWithShadow(renderer, line, right - renderer.getWidth(line), y, 0xFFFFFF);
-            y += lineHeight;
+        int nextY = hitman.target() == null ? taskY : taskY - lineHeight;
+        if (!statuses.getSiblings().isEmpty()) {
+            var lines = renderer.wrapLines(Text.translatable("hud.wyspiaexpress.hitman.status.line", statuses), right - 6);
+            int y = taskY - lineHeight * lines.size();
+            nextY = y - lineHeight;
+            for (var line : lines) {
+                context.drawTextWithShadow(renderer, line, right - renderer.getWidth(line), y, 0xFFFFFF);
+                y += lineHeight;
+            }
+        }
+
+        var config = WyspiaExpress.ROLES_CONFIG.roleConfig.hitmanConfig;
+        if (config.enableTargetReroll() && hitman.hasRerollTarget() && WyspiaexpressClient.abilityBind != null) {
+            var ability = AbilityCooldownComponent.KEY.get(client.player);
+            Text reroll = ability.isCooldown()
+                    ? Text.translatable("tip.wyspiaexpress.ability.hitman.cooldown", (ability.cooldown + 19L) / 20)
+                    : Text.translatable("tip.wyspiaexpress.ability.hitman.reroll",
+                            WyspiaexpressClient.abilityBind.getBoundKeyLocalizedText(), config.targetRerollCost());
+            context.drawTextWithShadow(renderer, reroll, right - renderer.getWidth(reroll), nextY, WyspiaExpressRoles.HITMAN.color());
         }
     }
 }

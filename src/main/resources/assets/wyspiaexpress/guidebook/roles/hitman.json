@@ -14,6 +14,22 @@
       "path": "roleConfig.hitmanConfig.canPickUpGuns",
       "format": "boolean"
     },
+    "rerollEnabled": {
+      "config": "roles",
+      "path": "roleConfig.hitmanConfig.enableTargetReroll",
+      "format": "boolean"
+    },
+    "rerollCost": {
+      "config": "roles",
+      "path": "roleConfig.hitmanConfig.targetRerollCost",
+      "format": "number"
+    },
+    "rerollCooldown": {
+      "config": "roles",
+      "path": "roleConfig.hitmanConfig.targetRerollCooldown",
+      "format": "duration",
+      "unit": "seconds"
+    },
     "reward": {
       "config": "roles",
       "path": "roleConfig.hitmanConfig.targetReward",
@@ -58,6 +74,19 @@
     {
       "text": {
         "translate": "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.5"
+      }
+    },
+    {
+      "when": {
+        "value": "rerollEnabled",
+        "equals": true
+      },
+      "text": {
+        "translate": "guidebook.wyspiaexpress.roles.wyspiaexpress.hitman.ability.reroll",
+        "with": [
+          { "value": "rerollCost" },
+          { "value": "rerollCooldown" }
+        ]
       }
     },
     {

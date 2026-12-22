@@ -60,6 +60,15 @@ public class RoleConfig {
         @Comment("Can use active instinct before finishing the first contract")
         public boolean stage1Instinct;
 
+        public boolean enableTargetReroll = true;
+
+        @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+        public int targetRerollCost = 50;
+
+        @Comment("Target reroll cooldown in seconds")
+        @ConfigRange(min = 0, max = 107374182)
+        public int targetRerollCooldown = 120;
+
         @Comment("Shop used in stage 2. Uses basic.enableShop")
         public List<String> stage2ShopEntries = new ArrayList<>();
     }

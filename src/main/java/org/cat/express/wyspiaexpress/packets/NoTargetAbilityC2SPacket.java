@@ -1,6 +1,7 @@
 package org.cat.express.wyspiaexpress.packets;
 
 import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
+import org.cat.express.wyspiaexpress.components.roles.HitmanComponent;
 import org.agmas.noellesroles.Noellesroles;
 import org.agmas.noellesroles.morphling.MorphlingPlayerComponent;
 import de.maxhenkel.voicechat.api.Group;
@@ -64,6 +65,9 @@ public record NoTargetAbilityC2SPacket() implements CustomPayload {
             }
             AbilityCooldownComponent abilityPlayerComponent = AbilityCooldownComponent.KEY.get(player);
             if (GameFunctions.isPlayerAliveAndSurvival(player) && !abilityPlayerComponent.isCooldown()){
+                if (gameWorldComponent.isRole(player, WyspiaExpressRoles.HITMAN))
+                    HitmanComponent.KEY.get(player).rerollTarget(abilityPlayerComponent);
+
                 if (LoversComponent.isLover(gameWorldComponent.getRole(player)))
                     LoversComponent.KEY.get(player.getWorld()).teleport(player);
 
