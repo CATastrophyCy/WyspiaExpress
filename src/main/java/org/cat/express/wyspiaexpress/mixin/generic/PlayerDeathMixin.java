@@ -51,7 +51,7 @@ public abstract class PlayerDeathMixin {
             method = "killPlayer(Lnet/minecraft/entity/player/PlayerEntity;ZLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Identifier;)V",
             at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameTimeComponent;addTime(I)V"))
     private static void wyspiaexpress$limitCivilianDeathTimeBonus(GameTimeComponent timer, int amount, Operation<Void> original) {
-        if (amount > 0 && !GameUtil.canAddCivilianDeathTime(timer)) return;
+        if (amount > 0 && !GameUtil.canAddCivilianDeathTime(timer, amount)) return;
         original.call(timer, amount);
     }
 

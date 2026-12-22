@@ -86,6 +86,7 @@
   "hud.wyspiaexpress.hitman.status.deluded": "Deluded",
 
   "hud.wyspiaexpress.protected": "You are protected",
+  "hud.wyspiaexpress.until_round_cap": "Until cap",
   "hud.wyspiaexpress.kill_gold": "%s gold/kill",
   "hud.wyspiaexpress.gold_recovery": "%ss",
   "hud.wyspiaexpress.duration.blackout": "Blackout",

@@ -71,6 +71,10 @@ public class RulesConfigModel {
     @ConfigRange(min = -1, max = 1789569)
     public int maxTimeForDeathBonus = -1;
 
+    @Comment("Civilian deaths and conversions only add time if the round would still end before this minute. -1 disables the cap")
+    @ConfigRange(min = -1, max = 1789569)
+    public int maxRoundMinute = -1;
+
     @Comment("Player stun tick after blocking damage")
     @ConfigRange(min = 0, max = 2147483647)
     public int blockStunTicks = 60;

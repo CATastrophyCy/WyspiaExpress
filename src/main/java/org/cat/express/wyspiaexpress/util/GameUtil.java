@@ -103,9 +103,12 @@ public final class GameUtil {
         return stamina;
     }
 
-    public static boolean canAddCivilianDeathTime(GameTimeComponent timer) {
+    public static boolean canAddCivilianDeathTime(GameTimeComponent timer, int bonusTicks) {
         int limitMinutes = WyspiaExpress.RULES_CONFIG.maxTimeForDeathBonus();
-        return limitMinutes < 0 || timer.getTime() <= GameConstants.getInTicks(limitMinutes, 0);
+        if (limitMinutes >= 0 && timer.getTime() > GameConstants.getInTicks(limitMinutes, 0)) return false;
+        int maxRoundMinute = WyspiaExpress.RULES_CONFIG.maxRoundMinute();
+        return maxRoundMinute < 0 || WyspiaExpress.ROUND_TICKS + timer.getTime() + bonusTicks
+                < GameConstants.getInTicks(maxRoundMinute, 0);
     }
 
     // kills a player with no killers, and bypasses protection
@@ -147,7 +150,7 @@ public final class GameUtil {
             }
         }
         GameTimeComponent timer = GameTimeComponent.KEY.get(world);
-        if (game.isInnocent(victim) && canAddCivilianDeathTime(timer)) {
+        if (game.isInnocent(victim) && canAddCivilianDeathTime(timer, GameConstants.TIME_ON_CIVILIAN_KILL)) {
             timer.addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
         }
         TrainVoicePlugin.addPlayer(victim.getUuid());
@@ -281,8 +284,9 @@ public final class GameUtil {
         LoversComponent lovers = LoversComponent.KEY.get(world);
         UUID partnerId = lovers.endBond(target.getUuid());
 
-        if (game.isInnocent(target) && canAddCivilianDeathTime(GameTimeComponent.KEY.get(world))) {
-            GameTimeComponent.KEY.get(world).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
+        GameTimeComponent timer = GameTimeComponent.KEY.get(world);
+        if (game.isInnocent(target) && canAddCivilianDeathTime(timer, GameConstants.TIME_ON_CIVILIAN_KILL)) {
+            timer.addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
         }
         if (game.canUseKillerFeatures(target)) {
             var revives = LichReviveComponent.KEY.get(world);

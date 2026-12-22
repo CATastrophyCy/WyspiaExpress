@@ -46,6 +46,7 @@ import org.cat.express.wyspiaexpress.client.roles.TargetAbilityUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryAbilityPanel;
 import org.cat.express.wyspiaexpress.client.ui.PlayerSettingsScreen;
 import org.cat.express.wyspiaexpress.client.ui.ReadyTeleportScreen;
+import org.cat.express.wyspiaexpress.client.ui.RoundCapHud;
 import org.cat.express.wyspiaexpress.client.util.PlayerProfileUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryTrash;
 import org.cat.express.wyspiaexpress.client.ui.SleepingHitbox;
@@ -76,6 +77,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
         registerGuidebook();
         registerInventoryFocus();
         ClientConfigSync.initialize();
+        RoundCapHud.register();
         ClientPlayNetworking.registerGlobalReceiver(ReadyTeleportC2SPacket.Open.ID, (packet, context) ->
                 context.client().setScreen(new ReadyTeleportScreen(packet.operator())));
         ClientPlayNetworking.registerGlobalReceiver(StaminaS2CPacket.ID, (packet, context) ->

@@ -11,6 +11,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking;
 import net.minecraft.entity.ItemEntity;
@@ -93,7 +96,9 @@ public class WyspiaExpress implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> ROUND_TICKS = -1);
         GameEvents.ON_GAME_START.register(gameMode -> ROUND_TICKS = 0);
         GameEvents.ON_FINISH_INITIALIZE.register((world, gameWorld) -> {
+            var cap = RoundCapS2CPacket.current();
             for (var player : world.getPlayers()) {
+                if (player instanceof ServerPlayerEntity serverPlayer) ServerPlayNetworking.send(serverPlayer, cap);
                 if (gameWorld.getRole(player) == null) continue;
                 StaminaS2CPacket.send(player, GameUtil.refillStamina(player));
                 if (GameFunctions.isPlayerAliveAndSurvival(player)) ItemUtil.setWeaponCooldown(player, 30 * 20);
@@ -101,6 +106,11 @@ public class WyspiaExpress implements ModInitializer {
             RoleDraftStatisticsManager.getInstance().recordGameMode(gameWorld.getGameMode());
             LOGGER.info("Round started: gamemode {} and map effect {}.",
                     gameWorld.getGameMode().identifier, gameWorld.getMapEffect().identifier);
+        });
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            if (GameWorldComponent.KEY.get(server.getOverworld()).isRunning()) {
+                sender.sendPacket(RoundCapS2CPacket.current());
+            }
         });
         GameEvents.ON_GAME_STOP.register(gameMode -> {
             if (ROUND_TICKS >= 0) {
@@ -116,6 +126,10 @@ public class WyspiaExpress implements ModInitializer {
         ServerTickEvents.START_SERVER_TICK.register(server -> {
             if (GameWorldComponent.KEY.get(server.getOverworld()).getGameStatus() == GameWorldComponent.GameStatus.ACTIVE) {
                 ++ROUND_TICKS;
+                if (ROUND_TICKS % 20 == 0 && RULES_CONFIG.maxRoundMinute() >= 0) {
+                    var cap = RoundCapS2CPacket.current();
+                    for (var player : server.getOverworld().getPlayers()) ServerPlayNetworking.send(player, cap);
+                }
             }
             if(TICK >= 1200)
                 TICK = 0;
@@ -200,6 +214,7 @@ public class WyspiaExpress implements ModInitializer {
     private void registerPackets(){
         TrashC2SPacket.register();
         StaminaS2CPacket.register();
+        RoundCapS2CPacket.register();
         ResetAttackCooldownS2CPacket.register();
         PlayerConfigC2SPacket.register();
         PronounsS2CPacket.register();

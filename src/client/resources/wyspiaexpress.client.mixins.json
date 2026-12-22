@@ -42,6 +42,7 @@
     "ui.PlayerListHudMixin",
     "ui.RolePickerWidgetMixin",
     "ui.RoundResultHudMixin",
+    "ui.TimeRendererMixin",
     "ui.ScreenAccessor",
     "ui.ShopMixin"
   ],
