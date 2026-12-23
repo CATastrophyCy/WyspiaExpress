@@ -5,9 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "priority": 500,
   "mixins": [
-    "HMLGameInitializeMixin",
     "ListRolesCommandMixin",
-    "TrainMapEffectMixin",
     "WatheMixin",
     "WeightsCommandMixin",
     "WeightsResetMixin",
@@ -18,8 +16,6 @@
     "generic.CorpseRaycastMixin",
     "generic.GunShootPayloadMixin",
     "generic.HornStartMixin",
-    "generic.KeepGameGoingMixin",
-    "generic.PassiveIncomeMixin",
     "generic.PlayerBodyHitboxMixin",
     "generic.PlayerDeathMixin",
     "generic.PlayerInventoryDeathDropsMixin",

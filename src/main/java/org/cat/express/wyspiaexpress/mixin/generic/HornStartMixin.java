@@ -8,6 +8,7 @@ import dev.doctor4t.wathe.block.HornBlock;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.server.world.ServerWorld;
+import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedGameMode;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedAlternate;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +25,8 @@ public abstract class HornStartMixin {
             GameMode nextMode = WyspiaExpressModdedAlternate.automaticStartMode(selected);
             original.call(world, nextMode, game.getMapEffect(), GameConstants.getInTicks(nextMode.defaultStartTime, 0));
         } else {
-            original.call(world, mode, effect, time);
+            GameMode alternate = WyspiaExpress.ALTERNATE_GAMEMODE;
+            original.call(world, alternate, WyspiaExpress.MAP_EFFECT, GameConstants.getInTicks(alternate.defaultStartTime, 0));
         }
     }
 }

@@ -19,7 +19,7 @@ import org.cat.express.wyspiaexpress.items.InvisibleArmor;
 import java.util.Collections;
 import java.util.List;
 
-/** The current night-train setup, with Wyspia's armor and letter patches applied directly. */
+
 public final class WyspiaExpressMapEffect extends HarpyExpressNightTrainMapEffect {
     public WyspiaExpressMapEffect(Identifier identifier) {
         super(identifier);

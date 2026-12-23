@@ -39,7 +39,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.ArrayList;
 
-/** HML-style modded Murder with the pack's assignment, economy and victory patches owned here. */
 public class WyspiaExpressModdedGameMode extends GameMode {
     public WyspiaExpressModdedGameMode(Identifier identifier) {
         this(identifier, 6);
