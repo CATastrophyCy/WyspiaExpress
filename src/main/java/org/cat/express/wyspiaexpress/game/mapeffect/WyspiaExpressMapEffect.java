@@ -7,7 +7,6 @@ import dev.doctor4t.wathe.game.mapeffect.HarpyExpressNightTrainMapEffect;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LoreComponent;
-import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -43,10 +42,7 @@ public final class WyspiaExpressMapEffect extends HarpyExpressNightTrainMapEffec
             key.set(DataComponentTypes.LORE, new LoreComponent(Text.literal("Room " + room)
                     .getWithStyle(Style.EMPTY.withItalic(false).withColor(0xFF8C00))));
             player.giveItemStack(key);
-            player.equipStack(EquipmentSlot.HEAD, new ItemStack(InvisibleArmor.INVISIBLE_HELMET));
-            player.equipStack(EquipmentSlot.CHEST, new ItemStack(InvisibleArmor.INVISIBLE_CHESTPLATE));
-            player.equipStack(EquipmentSlot.LEGS, new ItemStack(InvisibleArmor.INVISIBLE_LEGGINGS));
-            player.equipStack(EquipmentSlot.FEET, new ItemStack(InvisibleArmor.INVISIBLE_BOOTS));
+            InvisibleArmor.equip(player);
         }
     }
 

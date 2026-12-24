@@ -27,6 +27,7 @@
     "generic.ReadyPlayersMixin",
     "generic.RoundResultMixin",
     "generic.SleepingPlayerHitboxMixin",
+    "generic.TrainStartItemsMixin",
     "generic.VentLadderMixin",
     "generic.FrameParticleMixin",
     "generic.FrameFallSoundMixin",

@@ -1,8 +1,11 @@
 package org.cat.express.wyspiaexpress.items;
 
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ArmorMaterial;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -41,6 +44,13 @@ public class InvisibleArmor {
 
     public static final Item INVISIBLE_BOOTS = Registry.register(Registries.ITEM, Identifier.of(WyspiaExpress.MOD_ID, "invisible_boots"),
             new ArmorItem(INVISIBLE_MATERIAL,ArmorItem.Type.BOOTS,new Item.Settings()));
+
+    public static void equip(PlayerEntity player) {
+        player.equipStack(EquipmentSlot.HEAD, new ItemStack(INVISIBLE_HELMET));
+        player.equipStack(EquipmentSlot.CHEST, new ItemStack(INVISIBLE_CHESTPLATE));
+        player.equipStack(EquipmentSlot.LEGS, new ItemStack(INVISIBLE_LEGGINGS));
+        player.equipStack(EquipmentSlot.FEET, new ItemStack(INVISIBLE_BOOTS));
+    }
 
     public static void initialize(){}
 }
