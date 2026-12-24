@@ -879,6 +879,26 @@
 					"seePoison": false
 				}
 			},
+			// Config options for BARTENDER
+			"bartenderConfig": {
+				// Basic role configuration
+				"basic": {
+					"enableShop": true,
+					"shopEntries": [
+						"DEFENSE_VIAL;150;-1;POISON"
+					],
+					"passiveIncome": false,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 30,
+					"items": [],
+					"itemAmount": [],
+					"minimumPlayerSpawn": 1,
+					"maximumPlayerSpawn": 99,
+					"playersPerAdditionalSpawn": 0,
+					"maximumSpawn": 1,
+					"seePoison": false
+				}
+			},
 			// Config options for TRAPPER
 			"trapperConfig": {
 				// Basic role configuration

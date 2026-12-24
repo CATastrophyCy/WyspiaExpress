@@ -19,9 +19,9 @@
 	// How many players must be online for the Master Key to look like a master key and not a lockpick. (0 = key always looks like a lockpick, 1-6 = key always looks normal)
 	playerCountToMakeConducterKeyVisible: 6,
 	// How many defense vials can be bought by one bartender in a round. (0 = no limit)
-	maximumDefenseVials: 4,
+	maximumDefenseVials: 0,
 	// Price of the Bartender's Defense Vial.
-	defenseVialPrice: 250,
+	defenseVialPrice: 150,
 	// Price of the Trapper's Role Mine.
 	roleMinePrice: 300
 }
