@@ -50,6 +50,7 @@ import org.cat.express.wyspiaexpress.client.ui.RoundCapHud;
 import org.cat.express.wyspiaexpress.client.util.PlayerProfileUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryTrash;
 import org.cat.express.wyspiaexpress.client.ui.SleepingHitbox;
+import org.cat.express.wyspiaexpress.client.ui.FreshAirHighlights;
 import org.cat.express.wyspiaexpress.client.ui.VentHighlights;
 import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
 import org.cat.express.wyspiaexpress.mixin.generic.PlayerStaminaAccessor;
@@ -100,6 +101,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
         ThrowablePreview.register();
         SleepingHitbox.register();
         VentHighlights.register();
+        FreshAirHighlights.register();
         ClientLoginNetworking.registerGlobalReceiver(
                 VersionCheckNetwork.VERSION_QUERY_ID,
                 (client, handler, buf, listenerAdder) -> {

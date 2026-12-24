@@ -28,7 +28,6 @@ import java.util.Locale;
 
 public final class PlayerSettingsScreen extends Screen {
     private static final String KEY = "gui.wyspiaexpress.player_config.";
-    private static final int PANEL_HEIGHT = 186;
     private static final int ROW_HEIGHT = 20;
     private static final int GOLD = 0xFFF1CC8A;
     private static final int CREAM = 0xFFF4E6D2;
@@ -39,7 +38,7 @@ public final class PlayerSettingsScreen extends Screen {
     private final List<OptionButton> options = new ArrayList<>();
     private final List<PronounButton> presets = new ArrayList<>();
     private ButtonWidget done;
-    private int panelX, panelY, panelWidth, displayX;
+    private int panelX, panelY, panelWidth, panelHeight, displayX;
 
     private PlayerSettingsScreen(Screen inventory) {
         super(Text.translatable(KEY + "title"));
@@ -61,18 +60,21 @@ public final class PlayerSettingsScreen extends Screen {
         options.clear();
         presets.clear();
         panelWidth = Math.min(334, width - 20);
+        panelHeight = PlayerConfigComponent.canEdit(client.player, Option.HIGHLIGHT_VENTS) ? 206 : 186;
         panelX = (width - panelWidth) / 2;
-        panelY = (height - PANEL_HEIGHT) / 2;
+        panelY = (height - panelHeight) / 2;
         displayX = panelX + panelWidth / 2 + 10;
         int columnWidth = panelWidth / 2 - 23;
         int rowY = panelY + 48;
+        int adminY = panelY + 128;
         for (Option option : Option.values()) {
             if (option == Option.SPECTATOR_INFO) {
                 options.add(addDrawableChild(new OptionButton(displayX, panelY + 48, columnWidth, option)));
             } else if (option == Option.PRONOUN_LABELS) {
                 options.add(addDrawableChild(new OptionButton(displayX, panelY + 132, columnWidth, option)));
-            } else if (option == Option.HIGHLIGHT_VENTS) {
-                options.add(addDrawableChild(new OptionButton(panelX + 13, panelY + 128, columnWidth, option)));
+            } else if (option.isAdmin()) {
+                options.add(addDrawableChild(new OptionButton(panelX + 13, adminY, columnWidth, option)));
+                adminY += ROW_HEIGHT;
             } else {
                 options.add(addDrawableChild(new OptionButton(panelX + 13, rowY, columnWidth, option)));
                 rowY += ROW_HEIGHT;
@@ -84,7 +86,7 @@ public final class PlayerSettingsScreen extends Screen {
             presets.add(addDrawableChild(new PronounButton(displayX + (index % 2) * (presetWidth + 4),
                     panelY + 81 + (index / 2) * 17, presetWidth, preset)));
         }
-        done = addDrawableChild(new ButtonWidget(panelX + panelWidth - 65, panelY + PANEL_HEIGHT - 24, 52, 15,
+        done = addDrawableChild(new ButtonWidget(panelX + panelWidth - 65, panelY + panelHeight - 24, 52, 15,
                 Text.translatable("gui.done"), button -> close(), java.util.function.Supplier::get) {
             @Override
             protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
@@ -102,10 +104,10 @@ public final class PlayerSettingsScreen extends Screen {
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fill(0, 0, width, height, 0x9C100C09);
         int right = panelX + panelWidth;
-        int bottom = panelY + PANEL_HEIGHT;
+        int bottom = panelY + panelHeight;
         context.fill(panelX + 3, panelY + 4, right + 3, bottom + 4, 0x88000000);
         context.fillGradient(panelX, panelY, right, bottom, 0xFF302519, 0xFF1C1613);
-        context.drawBorder(panelX, panelY, panelWidth, PANEL_HEIGHT, BRASS);
+        context.drawBorder(panelX, panelY, panelWidth, panelHeight, BRASS);
         context.fill(panelX + 1, panelY + 1, right - 1, panelY + 3, 0xFFB48952);
         context.fill(panelX + 13, panelY + 29, right - 13, panelY + 30, BRASS);
         context.fill(displayX - 10, panelY + 38, displayX - 9, bottom - 36, SEPARATOR);
@@ -209,7 +211,7 @@ public final class PlayerSettingsScreen extends Screen {
         private void update() {
             var player = MinecraftClient.getInstance().player;
             active = player != null && PlayerConfigComponent.canEdit(player, option);
-            visible = option != Option.HIGHLIGHT_VENTS || active;
+            visible = !option.isAdmin() || active;
             enabled = player != null && PlayerConfigComponent.KEY.get(player).isEnabled(option);
             setMessage(Text.translatable("options.generic_value", label, state()));
             setTooltip(active ? description : lockedDescription);

@@ -31,6 +31,9 @@
   "gui.wyspiaexpress.player_config.highlight_vents": "Highlight vents",
   "gui.wyspiaexpress.player_config.highlight_vents.tooltip": "Outline nearby vent blocks and panels for yourself.",
 
+  "gui.wyspiaexpress.player_config.highlight_fresh_air": "Highlight fresh air",
+  "gui.wyspiaexpress.player_config.highlight_fresh_air.tooltip": "Mark nearby floor where standing counts as being outside for the Fresh air task. Only you can see it.",
+
   "commands.setrole.fail": "The game must be running to use this command!",
   "commands.setrole.success": "Set player %s to role %s",
 

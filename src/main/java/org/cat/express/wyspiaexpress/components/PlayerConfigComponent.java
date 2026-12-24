@@ -17,7 +17,11 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
     public static final ComponentKey<PlayerConfigComponent> KEY = ComponentRegistry.getOrCreate(
             Identifier.of(WyspiaExpress.MOD_ID, "player_config"), PlayerConfigComponent.class);
 
-    public enum Option { AVOID_KILLER, AVOID_NEUTRAL, AUTO_JOIN, SPECTATOR_INFO, PRONOUN_LABELS, HIGHLIGHT_VENTS }
+    public enum Option {
+        AVOID_KILLER, AVOID_NEUTRAL, AUTO_JOIN, SPECTATOR_INFO, PRONOUN_LABELS, HIGHLIGHT_VENTS, HIGHLIGHT_FRESH_AIR;
+
+        public boolean isAdmin() { return this == HIGHLIGHT_VENTS || this == HIGHLIGHT_FRESH_AIR; }
+    }
 
     public enum Pronouns implements StringIdentifiable {
         SHE_HER("she-her", "♀", 0xF4A9CA),
@@ -59,6 +63,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
     private boolean spectatorInfo = true;
     private boolean pronounLabels;
     private boolean highlightVents;
+    private boolean highlightFreshAir;
     private Pronouns pronouns = Pronouns.NONE;
 
     public PlayerConfigComponent(PlayerEntity player) { this.player = player; }
@@ -81,11 +86,12 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
             case SPECTATOR_INFO -> spectatorInfo;
             case PRONOUN_LABELS -> pronounLabels;
             case HIGHLIGHT_VENTS -> highlightVents;
+            case HIGHLIGHT_FRESH_AIR -> highlightFreshAir;
         };
     }
 
     public static boolean canEdit(PlayerEntity player, Option option) {
-        if (option == Option.HIGHLIGHT_VENTS) return player.hasPermissionLevel(1);
+        if (option.isAdmin()) return player.hasPermissionLevel(1);
         return option == Option.SPECTATOR_INFO || option == Option.PRONOUN_LABELS || player.isSpectator()
                 || !GameWorldComponent.KEY.get(player.getWorld()).isRunning();
     }
@@ -98,6 +104,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
             case SPECTATOR_INFO -> spectatorInfo = enabled;
             case PRONOUN_LABELS -> pronounLabels = enabled;
             case HIGHLIGHT_VENTS -> highlightVents = enabled;
+            case HIGHLIGHT_FRESH_AIR -> highlightFreshAir = enabled;
         }
         sync();
     }
@@ -117,6 +124,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
         tag.putBoolean("spectatorInfo", spectatorInfo);
         tag.putBoolean("pronounLabels", pronounLabels);
         tag.putBoolean("highlightVents", highlightVents);
+        tag.putBoolean("highlightFreshAir", highlightFreshAir);
         tag.putString("pronouns", pronouns.asString());
     }
 
@@ -128,6 +136,7 @@ public final class PlayerConfigComponent implements AutoSyncedComponent {
         spectatorInfo = !tag.contains("spectatorInfo") || tag.getBoolean("spectatorInfo");
         pronounLabels = tag.getBoolean("pronounLabels");
         highlightVents = tag.getBoolean("highlightVents");
+        highlightFreshAir = tag.getBoolean("highlightFreshAir");
         pronouns = Pronouns.fromId(tag.getString("pronouns"));
     }
 }
