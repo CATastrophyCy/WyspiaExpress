@@ -33,7 +33,7 @@
 	// 
 	// [Kin's Wathe] Modify:
 	// Bellringer: modify price and cooldown of ability.
-	BellringerAbilityPrice: 120,
+	BellringerAbilityPrice: 200,
 	BellringerAbilityCooldown: 180,
 	// Bodymaker: modify cooldown of ability and whether to fake role of body.
 	BodymakerAbilityCooldown: 30,
@@ -44,7 +44,7 @@
 	// Cook: modify price of Pan.
 	CookPanPrice: 250,
 	// Detective: modify price and cooldown of ability.
-	DetectiveAbilityPrice: 150,
+	DetectiveAbilityPrice: 250,
 	DetectiveAbilityCooldown: 30,
 	// Dreamer: modify initial quantity of Dream Imprint.
 	DreamerInitialItemQuantity: 0,
@@ -65,7 +65,7 @@
 	HunterAbilityPrice: 50,
 	HunterAbilityCooldown: 15,
 	// Judge: modify price and cooldown of ability.
-	JudgeAbilityPrice: 90,
+	JudgeAbilityPrice: 150,
 	JudgeAbilityGlowing: 45,
 	JudgeAbilityCooldown: 30,
 	// Kidnapper: modify price of Knockout Drug and get additional coins when kill dazed player.

@@ -21,7 +21,7 @@
 	// How many defense vials can be bought by one bartender in a round. (0 = no limit)
 	maximumDefenseVials: 0,
 	// Price of the Bartender's Defense Vial.
-	defenseVialPrice: 150,
+	defenseVialPrice: 250,
 	// Price of the Trapper's Role Mine.
 	roleMinePrice: 300
 }
