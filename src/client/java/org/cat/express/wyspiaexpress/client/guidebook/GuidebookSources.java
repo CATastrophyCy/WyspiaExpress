@@ -28,10 +28,6 @@ public final class GuidebookSources {
         kins("JudgeAbilityPrice", config -> config.JudgeAbilityPrice);
         kins("DrugmakerGetCoins", config -> config.DrugmakerGetCoins);
         kins("HackerHackingTime", config -> config.HackerHackingTime);
-        GuidebookValues.registerDerived("noelles.maximumDefenseVials", () -> {
-            var world = MinecraftClient.getInstance().world;
-            return world == null ? null : org.agmas.noellesroles.ConfigWorldComponent.KEY.get(world).maximumDefenseVials;
-        });
         for (String key : KinsGuideConfig.KEYS) {
             GuidebookValues.registerDerived("kins." + key, () -> kinsExtra(key));
         }

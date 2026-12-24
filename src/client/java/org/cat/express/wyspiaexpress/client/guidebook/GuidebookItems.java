@@ -85,7 +85,7 @@ public final class GuidebookItems {
         var role = entry.role();
         return role == null || WyspiaExpressRoles.ROLES_BASIC_CONFIG.containsKey(role)
                 || role == WatheRoles.CIVILIAN || role == WatheRoles.KILLER || role == WatheRoles.VIGILANTE
-                || role == Noellesroles.JESTER || role == Noellesroles.AWESOME_BINGLUS || role == Noellesroles.BARTENDER
+                || role == Noellesroles.JESTER || role == Noellesroles.AWESOME_BINGLUS
                 || role == Noellesroles.VOODOO || role == Noellesroles.RECALLER || role == Noellesroles.BETTER_VIGILANTE
                 || role == Noellesroles.THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES
                 || role == SERoles.INITIATE;
@@ -93,7 +93,7 @@ public final class GuidebookItems {
 
     public static boolean shopKnown(GuidebookEntry entry) {
         return entry.role() != null && (WyspiaExpressRoles.ROLES_BASIC_CONFIG.containsKey(entry.role())
-                || entry.role() == Noellesroles.BARTENDER || entry.role() == SERoles.INITIATE
+                || entry.role() == SERoles.INITIATE
                 || entry.role() == WatheRoles.CIVILIAN || entry.role().canUseKiller());
     }
 
@@ -103,11 +103,6 @@ public final class GuidebookItems {
 
     public static List<Offer> shop(GuidebookEntry entry, boolean stage2) {
         if (entry.role() == null) return List.of();
-        if (entry.role() == Noellesroles.BARTENDER) {
-            var world = net.minecraft.client.MinecraftClient.getInstance().world;
-            return world == null ? List.of() : List.of(new Offer(ModItems.DEFENSE_VIAL.getDefaultStack(), 1,
-                    org.agmas.noellesroles.ConfigWorldComponent.KEY.get(world).defenseVialPrice, false));
-        }
         if (WyspiaExpressRoles.ROLES_BASIC_CONFIG.containsKey(entry.role())) {
             return RoleShopResolver.getShopConfig(entry.role(), stage2).stream().map(config -> {
                 var offer = org.cat.express.wyspiaexpress.shop.ShopUtil.fromShopEntryConfig(config);

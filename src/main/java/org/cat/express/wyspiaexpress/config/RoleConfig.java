@@ -333,6 +333,9 @@ public class RoleConfig {
         @Comment("Config options for RECALLER")
         public RecallerConfig recallerConfig = new RecallerConfig();
 
+        @Comment("Config options for BARTENDER")
+        public BartenderConfig bartenderConfig = new BartenderConfig();
+
         @Comment("Config options for TRAPPER")
         public TrapperConfig trapperConfig = new TrapperConfig();
 
@@ -394,6 +397,11 @@ public class RoleConfig {
         }
 
         public static class RecallerConfig {
+            @Comment("Basic role configuration")
+            public RoleBasicConfig basic = new RoleBasicConfig();
+        }
+
+        public static class BartenderConfig{
             @Comment("Basic role configuration")
             public RoleBasicConfig basic = new RoleBasicConfig();
         }

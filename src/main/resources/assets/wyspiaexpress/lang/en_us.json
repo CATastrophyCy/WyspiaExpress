@@ -525,7 +525,7 @@
 
   "guidebook.wyspiaexpress.roles.noellesroles.bartender.summary": "Identify poisoned trays and prepare protective drinks.",
   "guidebook.wyspiaexpress.roles.noellesroles.bartender.ability.1": "You can see passengers that have recently drunk, or are poisoned. You can detect poisoned food, drink and beds.",
-  "guidebook.wyspiaexpress.roles.noellesroles.bartender.ability.2": "Use Defense Vials on food or drink trays to protect the next consumer from one attack. Maximum vials: %1$s. Killers can receive this protection too, so choose carefully.",
+  "guidebook.wyspiaexpress.roles.noellesroles.bartender.ability.2": "Use Defense Vials on food or drink trays to protect the next consumer from one attack. Killers can receive this protection too, so choose carefully.",
   "guidebook.wyspiaexpress.roles.noellesroles.bartender.lore": "The Bartender has studied the art of drinks for a long time and has developed a keen eye for a suspicious tray.",
 
   "guidebook.wyspiaexpress.roles.noellesroles.conductor.summary": "Use your Master Key to reach locked rooms.",

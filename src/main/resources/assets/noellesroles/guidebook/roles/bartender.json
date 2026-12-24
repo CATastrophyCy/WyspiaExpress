@@ -4,22 +4,10 @@
     "translate": "guidebook.wyspiaexpress.roles.noellesroles.bartender.summary"
   },
   "image": "wyspiaexpress:textures/guidebook/roles/bartender.png",
-  "values": {
-    "maximum": {
-      "config": "derived",
-      "path": "noelles.maximumDefenseVials",
-      "format": "number"
-    }
-  },
   "abilities": [
     {
       "text": {
-        "translate": "guidebook.wyspiaexpress.roles.noellesroles.bartender.ability.1",
-        "with": [
-          {
-            "value": "maximum"
-          }
-        ]
+        "translate": "guidebook.wyspiaexpress.roles.noellesroles.bartender.ability.1"
       }
     },
     {
