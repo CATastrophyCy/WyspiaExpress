@@ -1,0 +1,27 @@
+{
+	// Don't change this! Version used to track needed updates.
+	"version": 0,
+	"rolesSection": {
+		"necromancerSection": {
+			"necromancerHasShop": true
+		},
+		"arsonistSection": {
+			"arsonistKeepsGameGoing": false
+		},
+		"initiateSection": {
+			"initiateFallbackRole": "AMNESIAC"
+		},
+		"amnesiacSection": {
+			"bodiesGlowToAmnesiac": false,
+			"amnesiacGlowsDifferently": false
+		}
+	},
+	"modifiersSection": {
+		"loversSection": {
+			"loversKnowImmediately": true,
+			"loversWinWithKillers": false,
+			"loversWinWithCivilians": true,
+			"loversGlowToEachother": true
+		}
+	}
+}
