@@ -96,7 +96,7 @@ public class WyspiaExpress implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> ROUND_TICKS = -1);
         GameEvents.ON_GAME_START.register(gameMode -> ROUND_TICKS = 0);
         GameEvents.ON_FINISH_INITIALIZE.register((world, gameWorld) -> {
-            var cap = RoundCapS2CPacket.current();
+            var cap = RoundCapS2CPacket.current(world);
             for (var player : world.getPlayers()) {
                 if (player instanceof ServerPlayerEntity serverPlayer) ServerPlayNetworking.send(serverPlayer, cap);
                 if (gameWorld.getRole(player) == null) continue;
@@ -109,7 +109,7 @@ public class WyspiaExpress implements ModInitializer {
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             if (GameWorldComponent.KEY.get(server.getOverworld()).isRunning()) {
-                sender.sendPacket(RoundCapS2CPacket.current());
+                sender.sendPacket(RoundCapS2CPacket.current(server.getOverworld()));
             }
         });
         GameEvents.ON_GAME_STOP.register(gameMode -> {
@@ -127,7 +127,7 @@ public class WyspiaExpress implements ModInitializer {
             if (GameWorldComponent.KEY.get(server.getOverworld()).getGameStatus() == GameWorldComponent.GameStatus.ACTIVE) {
                 ++ROUND_TICKS;
                 if (ROUND_TICKS % 20 == 0 && RULES_CONFIG.maxRoundMinute() >= 0) {
-                    var cap = RoundCapS2CPacket.current();
+                    var cap = RoundCapS2CPacket.current(server.getOverworld());
                     for (var player : server.getOverworld().getPlayers()) ServerPlayNetworking.send(player, cap);
                 }
             }

@@ -115,12 +115,19 @@ processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
+    // Mods whose internals the mixins target. fabric.mod.json requires exactly these versions.
+    def pinnedMods = ["wathe_version", "harpy_mod_loader_version", "noelles_roles_version",
+                      "kins_wathe_version", "starexpress_version", "stupid_express_version"]
+            .collectEntries { [it, project.property(it)] }
+    inputs.properties pinnedMods
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version,
+        expand([
+                "version": project.version,
                 "minecraft_version": project.minecraft_version,
                 "loader_version": project.loader_version
+        ] + pinnedMods)
     }
 }
 

@@ -90,6 +90,7 @@
 
   "hud.wyspiaexpress.protected": "You are protected",
   "hud.wyspiaexpress.until_round_cap": "Until cap",
+  "hud.wyspiaexpress.no_more_time": "Kills can't add more time!",
   "hud.wyspiaexpress.kill_gold": "%s gold/kill",
   "hud.wyspiaexpress.gold_recovery": "%ss",
   "hud.wyspiaexpress.duration.blackout": "Blackout",

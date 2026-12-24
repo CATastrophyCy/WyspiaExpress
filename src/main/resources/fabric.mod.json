@@ -64,12 +64,12 @@
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
-    "wathe": "*",
-    "harpymodloader": "*",
-    "noellesroles": "*",
-    "kinswathe": "*",
-    "starexpress": "*",
-    "stupid_express": "*"
+    "wathe": "=${wathe_version}",
+    "harpymodloader": "=${harpy_mod_loader_version}",
+    "noellesroles": "=${noelles_roles_version}",
+    "kinswathe": "=${kins_wathe_version}",
+    "starexpress": "=${starexpress_version}",
+    "stupid_express": "=${stupid_express_version}"
   },
   "suggests": {
     "controlify": "*"

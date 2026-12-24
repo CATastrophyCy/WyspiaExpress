@@ -106,9 +106,13 @@ public final class GameUtil {
     public static boolean canAddCivilianDeathTime(GameTimeComponent timer, int bonusTicks) {
         int limitMinutes = WyspiaExpress.RULES_CONFIG.maxTimeForDeathBonus();
         if (limitMinutes >= 0 && timer.getTime() > GameConstants.getInTicks(limitMinutes, 0)) return false;
+        return !roundCapBlocksBonus(timer, bonusTicks);
+    }
+
+    public static boolean roundCapBlocksBonus(GameTimeComponent timer, int bonusTicks) {
         int maxRoundMinute = WyspiaExpress.RULES_CONFIG.maxRoundMinute();
-        return maxRoundMinute < 0 || WyspiaExpress.ROUND_TICKS + timer.getTime() + bonusTicks
-                < GameConstants.getInTicks(maxRoundMinute, 0);
+        return maxRoundMinute >= 0 && WyspiaExpress.ROUND_TICKS + timer.getTime() + bonusTicks
+                >= GameConstants.getInTicks(maxRoundMinute, 0);
     }
 
     // kills a player with no killers, and bypasses protection
