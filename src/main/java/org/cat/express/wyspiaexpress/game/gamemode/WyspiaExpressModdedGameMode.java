@@ -176,15 +176,17 @@ public class WyspiaExpressModdedGameMode extends GameMode {
     }
 
     private void payAdditionalIncome(ServerWorld world, GameWorldComponent gameWorld, int passiveIncome) {
+        /* Magnate checks
         WorldModifierComponent modifiers = WorldModifierComponent.KEY.get(world);
+
         for (ServerPlayerEntity player : world.getPlayers()) {
-            // The original Magnate patch also pays eliminated holders.
             if (passiveIncome > 0 && modifiers.isModifier(player, KinsWatheRoles.MAGNATE)) {
                 PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
                 shop.balance += passiveIncome;
                 shop.sync();
             }
         }
+        */
         long time = GameTimeComponent.KEY.get(world).time;
         if (AvariciousGoldHandler.gameStartTime == -1) {
             AvariciousGoldHandler.gameStartTime = time;
