@@ -7,6 +7,7 @@
   "client": [
     "CorpseHitboxRenderMixin",
     "ForceCrawlClientMixin",
+    "FrameBreakingMixin",
     "InstinctKeyToggleMixin",
     "PlayerBodyRendererMixin",
     "items.CaptureDeviceEntityMixin",
@@ -32,6 +33,7 @@
     "roles.villain_licensed.VillainLicensedInstinctMixin",
     "roles.vulture.VultureInstinctMixin",
     "ui.CoinMixin",
+    "ui.CreativeFrameSectionsMixin",
     "ui.GuidebookKeyMixin",
     "ui.GuideBookScreenMixin",
     "ui.HandledScreenAccessor",

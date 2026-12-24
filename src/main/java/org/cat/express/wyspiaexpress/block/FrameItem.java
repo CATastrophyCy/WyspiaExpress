@@ -24,7 +24,12 @@ public class FrameItem extends BlockItem {
         return stack;
     }
 
-    static boolean isVent(ItemStack stack) {
+    /** The item for a frame part or an applied block. */
+    static ItemStack of(BlockState state) {
+        return FrameBlocks.isVent(state) ? ventStack(state.getBlock()) : new ItemStack(state.getBlock());
+    }
+
+    public static boolean isVent(ItemStack stack) {
         return Boolean.TRUE.equals(stack.getOrDefault(DataComponentTypes.BLOCK_STATE, BlockStateComponent.DEFAULT).getValue(VENT));
     }
 
@@ -38,7 +43,9 @@ public class FrameItem extends BlockItem {
     protected BlockState getPlacementState(ItemPlacementContext context) {
         var existing = context.getWorld().getBlockState(context.getBlockPos());
         boolean vent = isVent(context.getStack());
-        if (existing.isOf(getBlock()) && existing.get(VENT) != vent) return null;
+        boolean merges = existing.isOf(getBlock())
+                || existing.getBlock() instanceof FrameBlocks.Corner && getBlock() instanceof FrameBlocks.Corner;
+        if (merges && existing.get(VENT) != vent) return null;
         var state = super.getPlacementState(context);
         return state == null ? null : state.with(VENT, vent);
     }

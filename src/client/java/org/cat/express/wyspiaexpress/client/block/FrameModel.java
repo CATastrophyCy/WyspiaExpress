@@ -3,10 +3,11 @@ package org.cat.express.wyspiaexpress.client.block;
 import dev.doctor4t.wathe.block.OrnamentBlock;
 import dev.doctor4t.wathe.index.WatheBlocks;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
+import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.event.client.player.ClientPickBlockApplyCallback;
-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
+import net.fabricmc.fabric.api.renderer.v1.model.ModelHelper;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -16,14 +17,24 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.model.BakedModel;
 import net.minecraft.client.render.model.BakedQuad;
+import net.minecraft.client.render.model.json.ModelVariant;
+import net.minecraft.client.render.model.json.WeightedUnbakedModel;
 import net.minecraft.client.texture.Sprite;
+import net.minecraft.client.texture.SpriteAtlasTexture;
+import net.minecraft.client.util.SpriteIdentifier;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.BlockStateComponent;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.AffineTransformation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
@@ -31,156 +42,222 @@ import net.minecraft.world.BlockRenderView;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.block.FrameBlocks;
 import org.cat.express.wyspiaexpress.block.FrameEntity;
+import org.cat.express.wyspiaexpress.block.FrameEntrance;
 import org.cat.express.wyspiaexpress.block.FrameItem;
 import org.cat.express.wyspiaexpress.block.FrameParts;
-import org.joml.Vector3f;
+import org.cat.express.wyspiaexpress.block.FrameStyle;
+import org.cat.express.wyspiaexpress.block.OrnamentDesign;
 
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
+/** Draws every frame block: which parts it has, and with which material. The boxes come from {@link FrameShapes} and are drawn by {@link FramePainter}. */
 public final class FrameModel extends ForwardingBakedModel {
+    private static final int VENT_TINT = 0xffffa070;
     private static final Identifier MODEL = Identifier.of(WyspiaExpress.MOD_ID, "block/frame");
 
-    private FrameModel(BakedModel wrapped) {
+    private static FrameModel blockModel;
+
+    private final Sprite plain, vent;
+    private final BakedModel cover = new Variant((painter, frame, state) -> FrameShapes.cover(state, painter.shape(frame, state, blank(state))),
+            (state, world, pos) -> state.get(FrameEntrance.ENTRANCE).getAxis());
+
+    private FrameModel(BakedModel wrapped, Function<SpriteIdentifier, Sprite> sprites) {
         super(wrapped);
+        plain = sprites.apply(new SpriteIdentifier(SpriteAtlasTexture.BLOCK_ATLAS_TEXTURE, MODEL));
+        vent = sprites.apply(new SpriteIdentifier(SpriteAtlasTexture.BLOCK_ATLAS_TEXTURE, MODEL.withSuffixedPath("_vent")));
     }
 
-    private static final ConcurrentHashMap<BlockState, VoxelShape> ornaments = new ConcurrentHashMap<>();
+    private static boolean isFrameModel(ModelModifier.AfterBake.Context context) {
+        var item = context.topLevelId();
+        return MODEL.equals(context.resourceId()) || item != null && item.variant().equals("inventory")
+                && Registries.ITEM.get(item.id()) instanceof FrameItem;
+    }
 
     public static void init() {
         BlockEntityRendererFactories.register(FrameBlocks.doorType, FrameDoorRenderer::new);
         ClientPickBlockApplyCallback.EVENT.register((player, hit, stack) -> {
             if (hit instanceof BlockHitResult blockHit && stack.getItem() instanceof FrameItem) {
                 var state = player.getWorld().getBlockState(blockHit.getBlockPos());
-                if (FrameBlocks.isVent(state)) stack.set(DataComponentTypes.BLOCK_STATE, FrameItem.VENT_STATE);
+                var picked = stack.getOrDefault(DataComponentTypes.BLOCK_STATE, BlockStateComponent.DEFAULT);
+                if (FrameBlocks.isVent(state)) picked = picked.with(FrameBlocks.VENT, true);
+                for (var look : List.of(FrameStyle.STYLE, OrnamentDesign.DESIGN)) {
+                    if (state.contains(look) && state.get(look) != state.getBlock().getDefaultState().get(look)) picked = picked.with(look, state);
+                }
+                if (!picked.isEmpty()) stack.set(DataComponentTypes.BLOCK_STATE, picked);
             }
             return stack;
         });
-        FrameParts.ornamentOutline = FrameModel::mountedOrnament;
+        FrameParts.ornamentOutline = OrnamentShapes::mounted;
         for (var block : Registries.BLOCK) {
             if (FrameBlocks.isFrame(block)) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderLayer.getCutout());
             }
         }
-        ModelLoadingPlugin.register(plugin -> {
-            ornaments.clear();
-            plugin.modifyModelAfterBake().register((model, context) ->
-                    MODEL.equals(context.resourceId()) ? new FrameModel(model) : model);
+        PreparableModelLoadingPlugin.register(FrameShapes::read, (pictures, plugin) -> {
+            FrameShapes.use(pictures);
+            OrnamentShapes.clear();
+            FrameParts.clearOutlines();
+            // Every state of every frame block is drawn by the one frame model, so none of them needs a block state file.
+            var model = new WeightedUnbakedModel(List.of(new ModelVariant(MODEL, AffineTransformation.identity(), false, 1)));
+            for (var block : Registries.BLOCK) {
+                if (FrameBlocks.isFrame(block)) plugin.registerBlockStateResolver(block, context ->
+                        block.getStateManager().getStates().forEach(state -> context.setModel(state, model)));
+            }
+            plugin.modifyModelAfterBake().register((baked, context) -> {
+                if (baked == null || !isFrameModel(context)) return baked;
+                var frame = new FrameModel(baked, context.textureGetter());
+                if (MODEL.equals(context.resourceId())) blockModel = frame;
+                return frame;
+            });
         });
     }
 
     @Override public boolean isVanillaAdapter() { return false; }
 
+    /** The moving part of entrances and hatches. */
+    static BakedModel cover() { return blockModel.cover; }
+
+    /** A door that has moved to the given side, into the space of the next block. */
+    static BakedModel sliding(Direction side, double distance) {
+        return blockModel.new Variant((painter, frame, state) -> {
+            var paint = painter.shape(frame, state, blockModel.blank(state));
+            boolean blank = frame.material().isAir();
+            FrameShapes.draw(state, painter.world(), painter.pos(), paint.map(out -> cut(out, side, distance, blank)));
+        }, FrameShapes::thinAxis);
+    }
+
+    /**
+     * A door on the edge of its block has the same surface as the wall it slides into, which would flicker.
+     * So the part inside the wall is drawn slightly thinner. An empty frame has a border that can't be cut, so all of it is.
+     */
+    private static VoxelShapes.BoxConsumer cut(VoxelShapes.BoxConsumer out, Direction side, double distance, boolean blank) {
+        boolean alongX = side.getAxis() == Direction.Axis.X, up = side.getDirection() == Direction.AxisDirection.POSITIVE;
+        double edge = up ? 1 - distance : distance;
+        return (x, y, z, X, Y, Z) -> {
+            double start = alongX ? x : z, end = alongX ? X : Z;
+            double middle = blank ? (up ? start : end) : MathHelper.clamp(edge, start, end);
+            double open = up ? start : middle, openEnd = up ? middle : end;
+            double hidden = up ? middle : start, hiddenEnd = up ? end : middle;
+            double gap = blank ? 0.0005 : 0.003;
+            if (openEnd > open) {
+                if (alongX) out.consume(open, y, z, openEnd, Y, Z);
+                else out.consume(x, y, open, X, Y, openEnd);
+            }
+            if (hiddenEnd > hidden) {
+                if (alongX) out.consume(hidden, y, z + gap, hiddenEnd, Y, Z - gap);
+                else out.consume(x + gap, y, hidden, X - gap, Y, hiddenEnd);
+            }
+        };
+    }
+
+    private interface Drawing {
+        void draw(FramePainter painter, FrameParts frame, BlockState state);
+    }
+
+    private interface WallAxis {
+        Direction.Axis get(BlockState state, BlockRenderView world, BlockPos pos);
+    }
+
+    /** A part of a block that {@link FrameDoorRenderer} moves. */
+    private class Variant extends ForwardingBakedModel {
+        private final Drawing drawing;
+        private final WallAxis wallAxis;
+
+        Variant(Drawing drawing, WallAxis wallAxis) {
+            wrapped = FrameModel.this;
+            this.drawing = drawing;
+            this.wallAxis = wallAxis;
+        }
+
+        @Override
+        public void emitBlockQuads(BlockRenderView world, BlockState state, BlockPos pos, Supplier<Random> random, RenderContext context) {
+            drawing.draw(new FramePainter(world, pos, random, context, wallAxis.get(state, world, pos)), data(world, state, pos), state);
+        }
+    }
+
+    private static FrameParts data(BlockRenderView world, BlockState state, BlockPos pos) {
+        return world.getBlockEntityRenderData(FrameEntity.base(state, pos)) instanceof FrameParts parts ? parts : FrameParts.BLANK;
+    }
+
+    private Sprite blank(BlockState state) { return FrameBlocks.isVent(state) ? vent : plain; }
+
     @Override
     public void emitBlockQuads(BlockRenderView world, BlockState state, BlockPos pos, Supplier<Random> random, RenderContext context) {
-        Object data = world.getBlockEntityRenderData(FrameEntity.base(state, pos));
-        FrameParts frame = data instanceof FrameParts parts ? parts : FrameParts.BLANK;
-        draw(world, state, pos, random, context.getEmitter(), frame.material(), false);
-        for (var part : frame.parts().values()) {
-            draw(world, part.block(), pos, random, context.getEmitter(), part.material(), true);
+        var frame = data(world, state, pos);
+        boolean isDoor = state.contains(FrameStyle.STYLE) && !(state.getBlock() instanceof FrameEntrance);
+        var painter = new FramePainter(world, pos, random, context, isDoor ? FrameShapes.thinAxis(state, world, pos) : null);
+        if (state.getBlock() instanceof FrameBlocks.Corner corner) {
+            // Neighbouring pieces with the same material are drawn as one, so empty ones look like a single frame.
+            int left = corner.eighths(state);
+            while (left != 0) {
+                var material = frame.piece(Integer.numberOfTrailingZeros(left));
+                int same = 0;
+                for (int i = 0; i < 8; i++) if ((left & 1 << i) != 0 && frame.piece(i) == material) same |= 1 << i;
+                FrameBlocks.Corner.shape(same).forEachBox(painter.with(material, blank(state)));
+                left &= ~same;
+            }
+        } else if (state.getBlock() instanceof OrnamentBlock) {
+            drawPart(painter, new FrameParts.Part(state, frame.material()), OrnamentShapes.of(state));
+        } else if (state.getBlock() instanceof LadderBlock) {
+            var facing = state.get(Properties.HORIZONTAL_FACING);
+            drawPart(painter, new FrameParts.Part(state, frame.material()),
+                    FrameParts.ladderShape(facing.getOpposite()).offset(-facing.getOffsetX() / 16d, 0, -facing.getOffsetZ() / 16d));
+        } else {
+            FrameShapes.draw(state, world, pos, painter.shape(frame, state, blank(state)));
+        }
+        frame.forEachPart(state, world, pos, (part, shape) -> drawPart(painter, part, shape));
+    }
+
+    private static void drawPart(FramePainter painter, FrameParts.Part part, VoxelShape shape) {
+        var material = part.material();
+        if (part.block().getBlock() instanceof OrnamentBlock) {
+            if (material.isAir()) material = Blocks.IRON_BLOCK.getDefaultState();
+            shape.forEachBox(painter.with(material, null, part.block().get(Properties.FACING)));
+        } else if (material.isAir()) {
+            var steel = MinecraftClient.getInstance().getBlockRenderManager()
+                    .getModel(WatheBlocks.STAINLESS_STEEL_LADDER.getDefaultState()).getParticleSprite();
+            var emitter = painter.emitter();
+            shape.forEachBox((x, y, z, X, Y, Z) -> {
+                for (Direction face : Direction.values()) new FramePainter.Face(emitter, face, steel, -1, FramePainter.Fill.TEXTURE, false, null).box(x, y, z, X, Y, Z);
+            });
+        } else {
+            shape.forEachBox(painter.with(material, null));
         }
     }
 
-    private void draw(BlockRenderView world, BlockState state, BlockPos pos, Supplier<Random> random,
-                      QuadEmitter emitter, BlockState material, boolean mounted) {
-        var models = MinecraftClient.getInstance().getBlockRenderManager();
-        boolean ornament = state.getBlock() instanceof OrnamentBlock;
-        boolean ladder = state.getBlock() instanceof LadderBlock;
-        if (ornament && material.isAir()) material = Blocks.IRON_BLOCK.getDefaultState();
-        var model = material.isAir() ? wrapped : models.getModel(material);
-        VoxelShape shape;
-        if (ornament) {
-            shape = mounted ? mountedOrnament(state) : ornamentShape(state);
-        } else if (ladder) {
-            var facing = state.get(Properties.HORIZONTAL_FACING);
-            shape = FrameParts.ladderShape(facing.getOpposite());
-            if (!mounted) shape = shape.offset(-facing.getOffsetX() / 16d, 0, -facing.getOffsetZ() / 16d);
-        } else {
-            shape = state.getOutlineShape(world, pos);
-        }
-        for (Direction face : Direction.values()) {
-            if (ornament && face != state.get(Properties.FACING)) continue;
-            Sprite sprite = model.getParticleSprite();
-            if (ladder && material.isAir()) sprite = models.getModel(WatheBlocks.STAINLESS_STEEL_LADDER.getDefaultState()).getParticleSprite();
-            int color = -1;
-            if (!material.isAir()) {
-                var quads = model.getQuads(material, face, random.get());
-                if (!quads.isEmpty()) {
-                    var quad = quads.getFirst();
-                    sprite = quad.getSprite();
-                    if (quad.hasColor()) {
-                        color = MinecraftClient.getInstance().getBlockColors().getColor(material, world, pos, quad.getColorIndex()) | 0xff000000;
-                    }
+    /** Whether the frame has glass that needs a render layer of its own. */
+    static boolean hasTranslucentGlass(BlockRenderView world, BlockState state, BlockPos pos) {
+        return state.contains(FrameStyle.STYLE) && state.get(FrameStyle.STYLE).holdsGlass() && FramePainter.isTranslucent(data(world, state, pos).glass());
+    }
+
+    @Override
+    public void emitItemQuads(ItemStack stack, Supplier<Random> random, RenderContext context) {
+        boolean isVent = FrameItem.isVent(stack);
+        var emitter = context.getEmitter();
+        for (int i = 0; i <= ModelHelper.NULL_FACE_ID; i++) {
+            for (var quad : wrapped.getQuads(null, ModelHelper.faceFromIndex(i), random.get())) {
+                if (quad.getSprite() == plain) {
+                    var bounds = bounds(quad);
+                    new FramePainter.Face(emitter, quad.getFace(), isVent ? vent : plain, -1, FramePainter.Fill.FRAME, false, null)
+                            .box(bounds.minX, bounds.minY, bounds.minZ, bounds.maxX, bounds.maxY, bounds.maxZ);
+                } else {
+                    emitter.fromVanilla(quad, emitter.material(), null);
+                    if (isVent) emitter.color(VENT_TINT, VENT_TINT, VENT_TINT, VENT_TINT);
+                    emitter.emit();
                 }
             }
-            shape.forEachBox(new Face(emitter, face, sprite, color, material.isAir() && !ladder)::box);
         }
     }
 
-    private record Face(QuadEmitter emitter, Direction face, Sprite sprite, int color, boolean empty) {
-        void box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
-            float x = (float) minX, y = (float) minY, z = (float) minZ;
-            float X = (float) maxX, Y = (float) maxY, Z = (float) maxZ;
-            switch (face) {
-                case NORTH -> emitter.square(face, 1-X, y, 1-x, Y, z);
-                case SOUTH -> emitter.square(face, x, y, X, Y, 1-Z);
-                case EAST -> emitter.square(face, 1-Z, y, 1-z, Y, 1-X);
-                case WEST -> emitter.square(face, z, y, Z, Y, x);
-                case UP -> emitter.square(face, x, 1-Z, X, 1-z, 1-Y);
-                case DOWN -> emitter.square(face, x, z, X, Z, y);
-            }
-            if (empty) emitter.uvUnitSquare();
-            emitter.spriteBake(sprite, empty ? QuadEmitter.BAKE_NORMALIZED : QuadEmitter.BAKE_LOCK_UV);
-            emitter.color(color, color, color, color).emit();
+    private static Box bounds(BakedQuad quad) {
+        int[] data = quad.getVertexData();
+        Box bounds = null;
+        for (int i = 0; i < data.length; i += data.length / 4) {
+            var corner = new Vec3d(Float.intBitsToFloat(data[i]), Float.intBitsToFloat(data[i + 1]), Float.intBitsToFloat(data[i + 2]));
+            bounds = bounds == null ? new Box(corner, corner) : bounds.union(new Box(corner, corner));
         }
-    }
-
-    private static VoxelShape mountedOrnament(BlockState state) {
-        Direction face = state.get(Properties.FACING);
-        return ornamentShape(state).offset(face.getOffsetX() / 16d, face.getOffsetY() / 16d, face.getOffsetZ() / 16d);
-    }
-
-    private static VoxelShape ornamentShape(BlockState state) {
-        return ornaments.computeIfAbsent(state, key -> {
-            var gold = WatheBlocks.GOLD_ORNAMENT.getStateWithProperties(key);
-            var model = MinecraftClient.getInstance().getBlockRenderManager().getModel(gold);
-            for (var quad : model.getQuads(gold, null, Random.create(0))) {
-                if (quad.getFace() == key.get(Properties.FACING)) return ornamentMask(quad);
-            }
-            return VoxelShapes.empty();
-        });
-    }
-
-    private static VoxelShape ornamentMask(BakedQuad quad) {
-        Sprite mask = quad.getSprite();
-        var image = mask.getContents();
-        int[] vertices = quad.getVertexData();
-        int stride = vertices.length / 4;
-        Vector3f[] corners = new Vector3f[4];
-        for (int i = 0; i < vertices.length; i += stride) {
-            boolean right = Float.intBitsToFloat(vertices[i + 4]) > (mask.getMinU() + mask.getMaxU()) / 2;
-            boolean bottom = Float.intBitsToFloat(vertices[i + 5]) > (mask.getMinV() + mask.getMaxV()) / 2;
-            int corner = (right ? 2 : 0) + (bottom ? 1 : 0);
-            corners[corner] = new Vector3f(Float.intBitsToFloat(vertices[i]), Float.intBitsToFloat(vertices[i+1]), Float.intBitsToFloat(vertices[i+2]));
-        }
-        if (corners[0] == null || corners[1] == null || corners[2] == null) return VoxelShapes.empty();
-        Vector3f origin = corners[0];
-        Vector3f across = corners[2].sub(origin);
-        Vector3f down = corners[1].sub(origin);
-        VoxelShape shape = VoxelShapes.empty();
-        var normal = quad.getFace().getUnitVector().mul(1 / 64f);
-        // Draw the opaque runs of Wathe’s ornament with the chosen material.
-        for (int y = 0; y < image.getHeight(); y++) {
-            for (int x = 0; x < image.getWidth();) {
-                if (image.isPixelTransparent(0, x, y)) { x++; continue; }
-                int start = x++;
-                while (x < image.getWidth() && !image.isPixelTransparent(0, x, y)) x++;
-                var a = new Vector3f(origin).fma((float) start / image.getWidth(), across).fma((float) y / image.getHeight(), down);
-                var b = new Vector3f(origin).fma((float) x / image.getWidth(), across).fma((float) (y + 1) / image.getHeight(), down).add(normal);
-                shape = VoxelShapes.union(shape, VoxelShapes.cuboid(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z),
-                        Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z)));
-            }
-        }
-        return shape;
+        return bounds;
     }
 }

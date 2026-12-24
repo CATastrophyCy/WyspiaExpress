@@ -1,13 +1,14 @@
 {
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "#frame",
-    "frame": "wyspiaexpress:block/frame",
-    "accent": "minecraft:block/gold_block"
-  },
+  "parent": "wyspiaexpress:item/frame_base",
   "elements": [
-    {"from": [0, 0, 0], "to": [16, 16, 1], "faces": {"up": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "down": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "east": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "west": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "south": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "north": {"texture": "#frame", "uv": [0, 0, 16, 16]}}},
-    {"from": [0, 0, 1], "to": [1, 16, 16], "faces": {"up": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "down": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "east": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "west": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "south": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "north": {"texture": "#frame", "uv": [0, 0, 16, 16]}}},
-    {"from": [1, 0, 1], "to": [16, 1, 16], "faces": {"up": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "down": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "east": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "west": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "south": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "north": {"texture": "#frame", "uv": [0, 0, 16, 16]}}}
+    {"from": [0, 0, 0], "to": [16, 16, 1], "faces": {
+      "up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"},
+      "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}},
+    {"from": [0, 0, 1], "to": [1, 16, 16], "faces": {
+      "up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"},
+      "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}},
+    {"from": [1, 0, 1], "to": [16, 1, 16], "faces": {
+      "up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"},
+      "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}}
   ]
 }

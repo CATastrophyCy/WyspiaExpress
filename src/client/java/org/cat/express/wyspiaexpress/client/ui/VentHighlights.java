@@ -9,8 +9,10 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.chunk.ChunkStatus;
 import org.cat.express.wyspiaexpress.WyspiaExpressBlocks;
+import org.cat.express.wyspiaexpress.block.FrameParts;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent.Option;
 
@@ -49,6 +51,10 @@ public final class VentHighlights {
             for (int z = (center.getZ() - RANGE) >> 4; z <= (center.getZ() + RANGE) >> 4; z++) {
                 var chunk = world.getChunk(x, z, ChunkStatus.FULL, false);
                 if (chunk == null) continue;
+                for (BlockPos pos : chunk.getBlockEntityPositions()) {
+                    if (!ventLadders(world, pos).isEmpty() && !WyspiaExpressBlocks.isVent(world.getBlockState(pos))
+                            && pos.isWithinDistance(center, RANGE)) vents.add(pos.toImmutable());
+                }
                 for (int y = bottom; y <= top; y++) {
                     var section = chunk.getSection(world.sectionCoordToIndex(y));
                     if (!section.hasAny(WyspiaExpressBlocks::isVent)) continue;
@@ -71,14 +77,19 @@ public final class VentHighlights {
                 || context.matrixStack() == null || context.consumers() == null) return;
         var cameraOffset = context.camera().getPos().negate();
         var lines = context.consumers().getBuffer(RenderLayer.getLines());
-        var world = context.world();
+        ClientWorld world = context.world();
         for (BlockPos pos : vents) {
             var state = world.getBlockState(pos);
-            if (!WyspiaExpressBlocks.isVent(state)) continue;
-            for (var box : state.getOutlineShape(world, pos).getBoundingBoxes()) {
+            var shapes = new ArrayList<>(ventLadders(world, pos));
+            if (WyspiaExpressBlocks.isVent(state)) shapes.add(state.getOutlineShape(world, pos));
+            for (var shape : shapes) for (var box : shape.getBoundingBoxes()) {
                 WorldRenderer.drawBox(context.matrixStack(), lines, box.expand(0.002).offset(pos).offset(cameraOffset),
                         1.0F, 0.72F, 0.2F, 1.0F);
             }
         }
+    }
+
+    private static List<VoxelShape> ventLadders(ClientWorld world, BlockPos pos) {
+        return world.getBlockEntityRenderData(pos) instanceof FrameParts frame ? frame.ventLadders(world, pos) : List.of();
     }
 }

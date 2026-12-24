@@ -1,11 +1,8 @@
 {
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "#frame",
-    "frame": "wyspiaexpress:block/frame",
-    "accent": "minecraft:block/gold_block"
-  },
+  "parent": "wyspiaexpress:item/frame_base",
   "elements": [
-    {"from": [3, 0, 3], "to": [13, 16, 13], "faces": {"up": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "down": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "east": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "west": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "south": {"texture": "#frame", "uv": [0, 0, 16, 16]}, "north": {"texture": "#frame", "uv": [0, 0, 16, 16]}}}
+    {"from": [3, 0, 3], "to": [13, 16, 13], "faces": {
+      "up": {"texture": "#frame"}, "down": {"texture": "#frame"}, "north": {"texture": "#frame"},
+      "south": {"texture": "#frame"}, "east": {"texture": "#frame"}, "west": {"texture": "#frame"}}}
   ]
 }
