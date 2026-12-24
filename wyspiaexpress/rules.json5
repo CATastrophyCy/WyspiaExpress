@@ -9,10 +9,10 @@
 		"killerKillGoldDecrease": 15,
 		"killerKillGoldRecovery": 5,
 		"killerKillGoldMinimum": 15,
-		"neutralKillGold": 60,
-		"neutralKillGoldDecrease": 15,
-		"neutralKillGoldRecovery": 5,
-		"neutralKillGoldMinimum": 15
+		"neutralKillGold": 36,
+		"neutralKillGoldDecrease": 9,
+		"neutralKillGoldRecovery": 3,
+		"neutralKillGoldMinimum": 9
 	},
 	"inventoryTrash": {
 		// Allow players to delete selected items from their inventory during a game
