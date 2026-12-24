@@ -5,14 +5,14 @@
 		"neutralStartingGold": 0,
 		// Gold every 10 seconds for Magnate and eligible roles without a role config
 		"passiveIncome": 5,
-		"killerKillGold": 75,
+		"killerKillGold": 60,
 		"killerKillGoldDecrease": 15,
 		"killerKillGoldRecovery": 5,
-		"killerKillGoldMinimum": 30,
-		"neutralKillGold": 75,
+		"killerKillGoldMinimum": 15,
+		"neutralKillGold": 60,
 		"neutralKillGoldDecrease": 15,
 		"neutralKillGoldRecovery": 5,
-		"neutralKillGoldMinimum": 30
+		"neutralKillGoldMinimum": 15
 	},
 	"inventoryTrash": {
 		// Allow players to delete selected items from their inventory during a game
