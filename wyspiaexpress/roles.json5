@@ -65,7 +65,7 @@
 				"seePoison": true
 			},
 			// Coins received for killing your target
-			"targetReward": 100,
+			"targetReward": 50,
 			// Can pick up guns from the floor in both stages
 			"canPickUpGuns": false,
 			// Can use active instinct before finishing the first contract
@@ -516,7 +516,7 @@
 						"TAPE"
 					],
 					"itemAmount": [
-						6
+						4
 					],
 					"minimumPlayerSpawn": 1,
 					"maximumPlayerSpawn": 99,
@@ -526,7 +526,7 @@
 				},
 				// Enable payout per muzzled players. Morphling share this config value
 				"enablePayout": true,
-				// Amount of coin Muzzled player add to Muzler every 10 seconds. Morphlinh share this config value
+				// Amount of coin Muzzled player add to Muzler every 10 seconds. Morphling share this config value
 				"muzzledPayout": 10
 			},
 			// Config options for STARSTRUCK
@@ -596,7 +596,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -620,9 +620,8 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"SENSE_DEAD;50;-1;TOOL",
-						"CROWBAR;100;-1;TOOL",
-						"NOTE;25;-1;TOOL"
+						"SENSE_DEAD;25;-1;TOOL",
+						"NOTE;50;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
@@ -701,7 +700,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -740,7 +739,7 @@
 						"SCORPION;40;-1;POISON",
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -777,7 +776,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1004,7 +1003,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"ACID_BARREL;225;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1035,7 +1034,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;50;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1066,7 +1065,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;150;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1099,7 +1098,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;150;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1133,7 +1132,7 @@
 						"SMOKE_BOMB;100;-1;TOOL",
 						"LOCKPICK;50;-1;TOOL",
 						"ACID_BARREL;175;-1;TOOL",
-						"BLACKOUT;150;-1;TOOL",
+						"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1189,7 +1188,7 @@
 					"seePoison": false
 				},
 				// Cooldown in seconds before any Judge can mark the same player again. 0 disables it
-				"targetCooldown": 60
+				"targetCooldown": 90
 			},
 			// Config options for BELLRINGER
 			"bellringerConfig": {

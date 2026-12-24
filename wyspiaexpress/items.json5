@@ -8,7 +8,7 @@
 		// Cooldown for PSYCHO_MODE, in seconds
 		"psychoModeCooldown": 300,
 		// Cooldown for BLACKOUT, in seconds
-		"blackOutCooldown": 150,
+		"blackOutCooldown": 210,
 		// Cooldown for POWER_RESTORE, in seconds
 		"powerRestoreCooldown": 240,
 		// Configuration for LOVERS_PHONE
@@ -109,9 +109,9 @@
 		// Configuration for SENSE_DEAD
 		"senseDeadConfig": {
 			// Cooldown, in seconds, minimum 0
-			"cooldown": 75,
+			"cooldown": 60,
 			// Duration, in seconds, of seeing dead bodies
-			"duration": 15
+			"duration": 20
 		},
 		// Configuration for SMOKE_BOMB
 		"smokeBombConfig": {
