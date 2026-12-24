@@ -2,6 +2,7 @@
     hideGamemode: true,
     // Amount of players needed for each killer
     killerDividend: 6,
+    killerPerDividend: 1.5,
     // Amount of players needed for each killer sided neutral
     killerAlignedNeutralDividend: 99
 }

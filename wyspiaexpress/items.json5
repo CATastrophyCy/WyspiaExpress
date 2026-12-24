@@ -238,7 +238,9 @@
 				"dropOnDeath": false
 			},
 			// Cooldown, in seconds
-			"cooldown": 60
+			"cooldown": 60,
+			// Sprint speed while using the hunting knife
+			"sprintSpeed": 0.15
 		},
 		// Configuration for POISON_INJECTOR
 		"poisonInjectorConfig": {

@@ -8,8 +8,9 @@
 	/*  === ROLE CONFIGURATION GUIDE ===
 	    Inside each role's 'basic' config, you can configure:
 	    - enableShop: Whether this role has access to the shop, as well as rendering the money hud
-	    - passiveIncome: Whether they generate passive income. Has no effect on other mod's role that has passive income
-	    - taskIncome: Amount of income from tasks. Know that civilian and some roles have default 50 income, and this adds on top of that
+	    - passiveIncome: Whether this role gets passive income in HML
+	    - passiveIncomeAmount: Gold every 10 seconds in WyspiaExpress gamemodes. Set to 0 to disable
+	    - taskIncome: Gold received for completing a task, before modifier bonuses
 	    - items & itemAmount: Starting items and their quantities
 	    - minimumPlayerSpawn : Min players required to spawn this role
 	    - maximumPlayerSpawn : Max players that allows this role to spawn
@@ -40,8 +41,8 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"KNIFE;250;-1;WEAPON",
-					"REVOLVER;350;-1;WEAPON",
+					"HUNTING_KNIFE;200;-1;WEAPON",
+					"REVOLVER;300;-1;WEAPON",
 					"CAPTURE_DEVICE;35;-1;TOOL",
 					"SMOKE_BOMB;35;-1;TOOL",
 					"PAN;75;-1;TOOL",
@@ -53,6 +54,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": ["PILL", "CROWBAR", "KNOCKOUT_DRUG"],
 				"itemAmount": [1, 1, 1],
@@ -70,7 +72,7 @@
 			"stage1Instinct": true,
 			// Shop used in stage 2. Uses basic.enableShop
 			"stage2ShopEntries": [
-				"KNIFE;100;-1;WEAPON",
+				"HUNTING_KNIFE;100;-1;WEAPON",
 				"POISON_INJECTOR;125;-1;WEAPON",
 				"BLOWGUN;200;-1;WEAPON",
 				"REVOLVER;300;-1;WEAPON",
@@ -89,6 +91,7 @@
 				"enableShop": false,
 				"shopEntries": [],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 0,
 				"items": [],
 				"itemAmount": [],
@@ -109,7 +112,8 @@
 					"MEGAPHONE;50;-1;TOOL"
 				],
 				"passiveIncome": false,
-				"taskIncome": 0,
+				"passiveIncomeAmount": 0,
+				"taskIncome": 50,
 				"items": [
 					"NOTE"
 				],
@@ -140,6 +144,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 15,
 				"items": [],
 				"itemAmount": [],
@@ -182,6 +187,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 15,
 				"items": [],
 				"itemAmount": [],
@@ -201,7 +207,8 @@
 					"FUN_BOX;75;-1;TOOL"
 				],
 				"passiveIncome": false,
-				"taskIncome": 0,
+				"passiveIncomeAmount": 0,
+				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 9,
@@ -253,6 +260,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
@@ -288,6 +296,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 0,
 					"items": [],
 					"itemAmount": [],
@@ -311,12 +320,12 @@
 					"FAKE_REVOLVER;50;-1;TOOL",
 					"LOCKPICK;125;-1;TOOL",
 					"WRENCH;75;-1;TOOL",
-					"ICON_POWER_RESTORATION;200;-1;TOOL",
 					"FIRECRACKER;5;-1;TOOL",
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
@@ -355,6 +364,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 0,
 					"items": [],
 					"itemAmount": [],
@@ -384,6 +394,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
@@ -414,6 +425,7 @@
 					"MEGAPHONE;10;-1;TOOL"
 				],
 				"passiveIncome": true,
+				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
@@ -445,6 +457,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
@@ -466,7 +479,8 @@
 					"MEGAPHONE;75;-1;TOOL"
 				],
 				"passiveIncome": false,
-				"taskIncome": 0,
+				"passiveIncomeAmount": 0,
+				"taskIncome": 50,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 1,
@@ -496,6 +510,7 @@
 						"NOTE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [
 						"TAPE"
@@ -521,7 +536,8 @@
 					"enableShop": false,
 					"shopEntries": [],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -555,6 +571,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -584,7 +601,8 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
+					"passiveIncome": false,
+					"passiveIncomeAmount": 0,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -597,6 +615,7 @@
 			},
 			// Config options for AMNESIAC
 			"amnesiacConfig": {
+				"canTakeNonCivilianRoles": false,
 				// Basic role configuration
 				"basic": {
 					"enableShop": true,
@@ -606,7 +625,8 @@
 						"NOTE;25;-1;TOOL"
 					],
 					"passiveIncome": true,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -623,6 +643,7 @@
 					"enableShop": true,
 					"shopEntries": ["SMOKE_BOMB;50;-1;TOOL"],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -651,6 +672,7 @@
 						"SMOKE_BOMB;125;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -685,6 +707,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [
 						"TAPE"
@@ -723,6 +746,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -759,6 +783,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -782,7 +807,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": true,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -804,7 +830,8 @@
 						"BODY_BAG;75;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 9,
@@ -824,7 +851,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -841,7 +869,8 @@
 					"enableShop": true,
 					"shopEntries": [],
 					"passiveIncome": true,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -863,7 +892,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 18,
@@ -887,6 +917,7 @@
 						"MEGAPHONE;15;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -910,6 +941,7 @@
 						"BODY_BAG;100;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
@@ -941,6 +973,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -977,6 +1010,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -1007,6 +1041,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -1037,6 +1072,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -1069,6 +1105,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -1102,6 +1139,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
 					"itemAmount": [],
@@ -1122,7 +1160,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -1138,8 +1177,9 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [],
-					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -1147,7 +1187,9 @@
 					"playersPerAdditionalSpawn": 0,
 					"maximumSpawn": 1,
 					"seePoison": false
-				}
+				},
+				// Cooldown in seconds before any Judge can mark the same player again. 0 disables it
+				"targetCooldown": 60
 			},
 			// Config options for BELLRINGER
 			"bellringerConfig": {
@@ -1156,7 +1198,8 @@
 					"enableShop": true,
 					"shopEntries": [],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -1173,6 +1216,7 @@
 					"enableShop": false,
 					"shopEntries": [],
 					"passiveIncome": false,
+					"passiveIncomeAmount": 0,
 					"taskIncome": 0,
 					"items": [],
 					"itemAmount": [],
@@ -1194,7 +1238,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -1220,7 +1265,8 @@
 						"MEGAPHONE;50;-1;TOOL"
 					],
 					"passiveIncome": false,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 0,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 9,
@@ -1243,7 +1289,8 @@
 						"NOTE;50;-1;TOOL"
 					],
 					"passiveIncome": true,
-					"taskIncome": 0,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -1271,7 +1318,8 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
-					"taskIncome": 30,
+					"passiveIncomeAmount": 5,
+					"taskIncome": 80,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -1298,6 +1346,7 @@
 						"MEGAPHONE;10;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 30,
 					"items": [
 						"DELUSION_VIAL",
@@ -1319,6 +1368,8 @@
 				"minimumRequirement": 2,
 				// Maximum delusion requirement
 				"maximumRequirement": 2,
+				// Coins gained when the Dreamer becomes a killer
+				"promotionReward": 100,
 				// Enable instinct
 				"enableInstinct": true
 			},
@@ -1334,6 +1385,7 @@
 						"LOCKPICK;125;-1;TOOL"
 					],
 					"passiveIncome": true,
+					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [
 						"LOCKPICK"

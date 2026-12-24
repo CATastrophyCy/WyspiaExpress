@@ -1,4 +1,19 @@
 {
+	"gold": {
+		"killerStartingGold": 60,
+		"civilianStartingGold": 0,
+		"neutralStartingGold": 0,
+		// Gold every 10 seconds for Magnate and eligible roles without a role config
+		"passiveIncome": 5,
+		"killerKillGold": 75,
+		"killerKillGoldDecrease": 15,
+		"killerKillGoldRecovery": 5,
+		"killerKillGoldMinimum": 30,
+		"neutralKillGold": 75,
+		"neutralKillGoldDecrease": 15,
+		"neutralKillGoldRecovery": 5,
+		"neutralKillGoldMinimum": 30
+	},
 	"inventoryTrash": {
 		// Allow players to delete selected items from their inventory during a game
 		"enabled": true,
@@ -24,7 +39,9 @@
 	// By setting this to true shooting a protected player won't drop your revolver regardless if they are innocent or not
 	"disableProtectionGunDrop": true,
 	// Maximum time left, in minutes, for a civilian death or conversion to add time. -1 disables the limit
-	"maxTimeForDeathBonus": 7,
+	"maxTimeForDeathBonus": -1,
+	// Civilian deaths and conversions only add time if the round would still end before this minute. -1 disables the cap
+	"maxRoundMinute": 21,
 	// Player stun tick after blocking damage
 	"blockStunTicks": 50,
 	// Player stun tick after blocking damage with psycho mode
