@@ -41,21 +41,21 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"HUNTING_KNIFE;200;-1;WEAPON",
-					"REVOLVER;300;-1;WEAPON",
-					"CAPTURE_DEVICE;35;-1;TOOL",
-					"SMOKE_BOMB;35;-1;TOOL",
-					"PAN;75;-1;TOOL",
-					"LOCKPICK;100;-1;TOOL",
-					"WRENCH;50;-1;TOOL",
-					"FAKE_REVOLVER;25;-1;TOOL",
-					"FIRECRACKER;5;-1;TOOL",
-					"NOTE;10;-1;TOOL",
-					"MEGAPHONE;10;-1;TOOL"
+					"HUNTING_KNIFE;120;-1;WEAPON",
+					"REVOLVER;180;-1;WEAPON",
+					"CAPTURE_DEVICE;21;-1;TOOL",
+					"SMOKE_BOMB;21;-1;TOOL",
+					"PAN;45;-1;TOOL",
+					"LOCKPICK;60;-1;TOOL",
+					"WRENCH;30;-1;TOOL",
+					"FAKE_REVOLVER;15;-1;TOOL",
+					"FIRECRACKER;3;-1;TOOL",
+					"NOTE;6;-1;TOOL",
+					"MEGAPHONE;6;-1;TOOL"
 				],
 				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": ["PILL", "CROWBAR", "KNOCKOUT_DRUG"],
 				"itemAmount": [1, 1, 1],
 				"minimumPlayerSpawn": 12,
@@ -65,23 +65,29 @@
 				"seePoison": true
 			},
 			// Coins received for killing your target
-			"targetReward": 50,
+			"targetReward": 30,
 			// Can pick up guns from the floor in both stages
 			"canPickUpGuns": false,
 			// Can use active instinct before finishing the first contract
 			"stage1Instinct": true,
+			// Allow rerolling the target with the ability key
+			"enableTargetReroll": true,
+			// Target reroll cost, in coins
+			"targetRerollCost": 30,
+			// Target reroll cooldown in seconds
+			"targetRerollCooldown": 120,
 			// Shop used in stage 2. Uses basic.enableShop
 			"stage2ShopEntries": [
-				"HUNTING_KNIFE;100;-1;WEAPON",
-				"POISON_INJECTOR;125;-1;WEAPON",
-				"BLOWGUN;200;-1;WEAPON",
-				"REVOLVER;300;-1;WEAPON",
-				"PSYCHO_MODE;450;-1;WEAPON",
-				"GRENADE;400;-1;WEAPON",
-				"LOCKPICK;150;-1;TOOL",
-				"FIRECRACKER;5;-1;TOOL",
-				"NOTE;10;-1;TOOL",
-				"MEGAPHONE;10;-1;TOOL"
+				"HUNTING_KNIFE;60;-1;WEAPON",
+				"POISON_INJECTOR;75;-1;WEAPON",
+				"BLOWGUN;120;-1;WEAPON",
+				"REVOLVER;180;-1;WEAPON",
+				"PSYCHO_MODE;270;-1;WEAPON",
+				"GRENADE;240;-1;WEAPON",
+				"LOCKPICK;90;-1;TOOL",
+				"FIRECRACKER;3;-1;TOOL",
+				"NOTE;6;-1;TOOL",
+				"MEGAPHONE;6;-1;TOOL"
 			]
 		},
 		// Config options for COPYCAT
@@ -108,12 +114,12 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"NOTE;50;-1;TOOL",
-					"MEGAPHONE;50;-1;TOOL"
+					"NOTE;30;-1;TOOL",
+					"MEGAPHONE;30;-1;TOOL"
 				],
 				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [
 					"NOTE"
 				],
@@ -204,11 +210,11 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"FUN_BOX;75;-1;TOOL"
+					"FUN_BOX;45;-1;TOOL"
 				],
 				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 9,
@@ -238,7 +244,7 @@
 				"MEGAPHONE"
 			],
 			// Miss compensation coin
-			"missCompensationCoin": 25
+			"missCompensationCoin": 15
 		},
 		// Config options for LICH
 		"lichConfig": {
@@ -314,19 +320,19 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"RITUAL_DAGGER;225;-1;WEAPON",
-					"SMOKE_BOMB;75;-1;TOOL",
-					"PAN;100;-1;TOOL",
-					"FAKE_REVOLVER;50;-1;TOOL",
-					"LOCKPICK;125;-1;TOOL",
-					"WRENCH;75;-1;TOOL",
-					"FIRECRACKER;5;-1;TOOL",
-					"NOTE;10;-1;TOOL",
-					"MEGAPHONE;10;-1;TOOL"
+					"RITUAL_DAGGER;135;-1;WEAPON",
+					"SMOKE_BOMB;45;-1;TOOL",
+					"PAN;60;-1;TOOL",
+					"FAKE_REVOLVER;30;-1;TOOL",
+					"LOCKPICK;75;-1;TOOL",
+					"WRENCH;45;-1;TOOL",
+					"FIRECRACKER;3;-1;TOOL",
+					"NOTE;6;-1;TOOL",
+					"MEGAPHONE;6;-1;TOOL"
 				],
 				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
@@ -348,7 +354,7 @@
 			// Revive stun duration, in ticks
 			"stun": 80,
 			// The amount of coin rewarded when you convert a player
-			"conversionReward": 20,
+			"conversionReward": 12,
 			// The amount of coin converted player starts with
 			"startingCoin": 0,
 			// Configuration for their CULTIST
@@ -358,10 +364,10 @@
 					"enableShop": true,
 					"shopEntries": [
 						"KNIFE;0;1;WEAPON",
-						"PAN;150;1;TOOL",
-						"FIRECRACKER;5;-1;TOOL",
-						"NOTE;10;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL"
+						"PAN;90;1;TOOL",
+						"FIRECRACKER;3;-1;TOOL",
+						"NOTE;6;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
@@ -382,20 +388,20 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"KNIFE;175;-1;WEAPON",
-					"PSYCHO_MODE;450;-1;POISON",
-					"PAN;100;-1;TOOL",
-					"LOCKPICK;100;-1;TOOL",
-					"CROWBAR;25;-1;TOOL",
-					"BODY_BAG;50;-1;TOOL",
-					"FAKE_REVOLVER;50;-1;TOOL",
-					"FIRECRACKER;5;-1;TOOL",
-					"NOTE;10;-1;TOOL",
-					"MEGAPHONE;10;-1;TOOL"
+					"KNIFE;105;-1;WEAPON",
+					"PSYCHO_MODE;270;-1;POISON",
+					"PAN;60;-1;TOOL",
+					"LOCKPICK;60;-1;TOOL",
+					"CROWBAR;15;-1;TOOL",
+					"BODY_BAG;30;-1;TOOL",
+					"FAKE_REVOLVER;30;-1;TOOL",
+					"FIRECRACKER;3;-1;TOOL",
+					"NOTE;6;-1;TOOL",
+					"MEGAPHONE;6;-1;TOOL"
 				],
 				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
@@ -415,18 +421,18 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"KNIFE;250;-1;WEAPON",
-					"PSYCHO_MODE;450;-1;WEAPON",
-					"GRENADE;400;-1;WEAPON",
-					"FAKE_REVOLVER;50;-1;TOOL",
-					"POISON_VIAL;50;-1;POISON",
-					"FIRECRACKER;5;-1;TOOL",
-					"NOTE;10;-1;TOOL",
-					"MEGAPHONE;10;-1;TOOL"
+					"KNIFE;150;-1;WEAPON",
+					"PSYCHO_MODE;270;-1;WEAPON",
+					"GRENADE;240;-1;WEAPON",
+					"FAKE_REVOLVER;30;-1;TOOL",
+					"POISON_VIAL;30;-1;POISON",
+					"FIRECRACKER;3;-1;TOOL",
+					"NOTE;6;-1;TOOL",
+					"MEGAPHONE;6;-1;TOOL"
 				],
 				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
@@ -443,22 +449,22 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"CAPTURE_DEVICE;75;-1;TOOL",
-						"SMOKE_BOMB;75;-1;TOOL",
-						"PAN;150;-1;TOOL",
-						"LOCKPICK;175;-1;TOOL",
-						"WRENCH;75;-1;TOOL",
-						"CROWBAR;75;-1;TOOL",
-						"BODY_BAG;75;-1;TOOL",
-						"FAKE_REVOLVER;50;-1;TOOL",
-						"SCORPION;50;-1;POISON",
-						"FIRECRACKER;5;-1;TOOL",
-						"NOTE;10;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL"
+						"CAPTURE_DEVICE;45;-1;TOOL",
+						"SMOKE_BOMB;45;-1;TOOL",
+						"PAN;90;-1;TOOL",
+						"LOCKPICK;105;-1;TOOL",
+						"WRENCH;45;-1;TOOL",
+						"CROWBAR;45;-1;TOOL",
+						"BODY_BAG;45;-1;TOOL",
+						"FAKE_REVOLVER;30;-1;TOOL",
+						"SCORPION;30;-1;POISON",
+						"FIRECRACKER;3;-1;TOOL",
+						"NOTE;6;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -475,12 +481,12 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [
-					"NOTE;75;-1;TOOL",
-					"MEGAPHONE;75;-1;TOOL"
+					"NOTE;45;-1;TOOL",
+					"MEGAPHONE;45;-1;TOOL"
 				],
 				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
-				"taskIncome": 50,
+				"taskIncome": 30,
 				"items": [],
 				"itemAmount": [],
 				"minimumPlayerSpawn": 1,
@@ -537,7 +543,7 @@
 					"shopEntries": [],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -620,12 +626,12 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"SENSE_DEAD;25;-1;TOOL",
-						"NOTE;50;-1;TOOL"
+						"SENSE_DEAD;15;-1;TOOL",
+						"NOTE;30;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -640,10 +646,10 @@
 				// Basic role configuration
 				"basic": {
 					"enableShop": true,
-					"shopEntries": ["SMOKE_BOMB;50;-1;TOOL"],
+					"shopEntries": ["SMOKE_BOMB;30;-1;TOOL"],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 15,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -667,12 +673,12 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"CROWBAR;100;-1;TOOL",
-						"SMOKE_BOMB;125;-1;TOOL"
+						"CROWBAR;60;-1;TOOL",
+						"SMOKE_BOMB;75;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 15,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 1,
@@ -799,15 +805,15 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"FAKE_REVOLVER;150;-1;TOOL",
-						"SMOKE_BOMB;150;-1;TOOL",
-						"FIRECRACKER;25;-1;TOOL",
-						"NOTE;75;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"FAKE_REVOLVER;90;-1;TOOL",
+						"SMOKE_BOMB;90;-1;TOOL",
+						"FIRECRACKER;15;-1;TOOL",
+						"NOTE;45;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -823,14 +829,14 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"SENSE_DEAD;25;-1;TOOL",
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL",
-						"BODY_BAG;75;-1;TOOL"
+						"SENSE_DEAD;15;-1;TOOL",
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL",
+						"BODY_BAG;45;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 9,
@@ -846,12 +852,12 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -869,7 +875,7 @@
 					"shopEntries": [],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -905,14 +911,14 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"ROLE_MINE;300;-1;TOOL",
-						"CAPTURE_DEVICE;100;-1;TOOL",
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"ROLE_MINE;180;-1;TOOL",
+						"CAPTURE_DEVICE;60;-1;TOOL",
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 18,
@@ -953,15 +959,15 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"CROWBAR;50;-1;TOOL",
-						"SMOKE_BOMB;125;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL",
-						"SENSE_DEAD;25;-1;TOOL",
-						"BODY_BAG;100;-1;TOOL"
+						"CROWBAR;30;-1;TOOL",
+						"SMOKE_BOMB;75;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL",
+						"SENSE_DEAD;15;-1;TOOL",
+						"BODY_BAG;60;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 30,
+					"taskIncome": 50,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -983,13 +989,13 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"CAPTURE_DEVICE;75;-1;TOOL",
-						"SMOKE_BOMB;125;-1;TOOL",
-						"FAKE_REVOLVER;50;-1;TOOL",
-						"DELUSION_VIAL;15;-1;TOOL",
-						"FIRECRACKER;5;-1;TOOL",
-						"NOTE;10;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL"
+						"CAPTURE_DEVICE;45;-1;TOOL",
+						"SMOKE_BOMB;75;-1;TOOL",
+						"FAKE_REVOLVER;30;-1;TOOL",
+						"DELUSION_VIAL;9;-1;TOOL",
+						"FIRECRACKER;3;-1;TOOL",
+						"NOTE;6;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
@@ -1175,12 +1181,12 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -1198,7 +1204,7 @@
 					"shopEntries": [],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -1218,7 +1224,7 @@
 					"shopEntries": [],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 15,
@@ -1252,13 +1258,13 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"PILL;350;-1;TOOL",
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"PILL;210;-1;TOOL",
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -1276,16 +1282,16 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"WRENCH;75;-1;TOOL",
-						"LOCKPICK;175;-1;TOOL",
-						"CAPTURE_DEVICE;50;-1;TOOL",
-						"ICON_POWER_RESTORATION;200;-1;TOOL",
-						"NOTE;50;-1;TOOL",
-						"MEGAPHONE;50;-1;TOOL"
+						"WRENCH;45;-1;TOOL",
+						"LOCKPICK;105;-1;TOOL",
+						"CAPTURE_DEVICE;30;-1;TOOL",
+						"ICON_POWER_RESTORATION;120;-1;TOOL",
+						"NOTE;30;-1;TOOL",
+						"MEGAPHONE;30;-1;TOOL"
 					],
 					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 9,
@@ -1301,15 +1307,15 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"PAN;250;-1;TOOL",
-						"COOKED_PORKCHOP;75;-1;TOOL",
-						"COOKED_CHIKEN;75;-1;TOOL",
-						"COOKED_BEEF;75;-1;TOOL",
-						"NOTE;50;-1;TOOL"
+						"PAN;150;-1;TOOL",
+						"COOKED_PORKCHOP;45;-1;TOOL",
+						"COOKED_CHIKEN;45;-1;TOOL",
+						"COOKED_BEEF;45;-1;TOOL",
+						"NOTE;30;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 6,
@@ -1325,20 +1331,19 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"FAKE_REVOLVER;75;-1;TOOL",
-						"CAPTURE_DEVICE;100;-1;TOOL",
-						"SMOKE_BOMB;125;-1;TOOL",
-						"PAN;125;-1;TOOL",
-						"ICON_WEAPON_COOLDOWN_REFRESH;300;-1;TOOL",
-						"ICON_ABILITY_COOLDOWN_REFRESH;250;-1;TOOL",
-						"ICON_POTION_EFFECT_REFRESH;200;-1;TOOL",
-						"FIRECRACKER;5;-1;TOOL",
-						"NOTE;10;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL"
+						"FAKE_REVOLVER;45;-1;TOOL",
+						"CAPTURE_DEVICE;60;-1;TOOL",
+						"SMOKE_BOMB;75;-1;TOOL",
+						"PAN;75;-1;TOOL",
+						"ICON_WEAPON_COOLDOWN_REFRESH;180;-1;TOOL",
+						"ICON_ABILITY_COOLDOWN_REFRESH;150;-1;TOOL",
+						"FIRECRACKER;3;-1;TOOL",
+						"NOTE;6;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 80,
+					"taskIncome": 30,
 					"items": [],
 					"itemAmount": [],
 					"minimumPlayerSpawn": 12,
@@ -1356,13 +1361,13 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"DREAM_IMPRINT;225;-1;TOOL",
-						"SMOKE_BOMB;125;-1;TOOL",
-						"LOCKPICK;125;-1;TOOL",
-						"DELUSION_VIAL;30;-1;TOOL",
-						"FIRECRACKER;5;-1;TOOL",
-						"NOTE;10;-1;TOOL",
-						"MEGAPHONE;10;-1;TOOL"
+						"DREAM_IMPRINT;135;-1;TOOL",
+						"SMOKE_BOMB;75;-1;TOOL",
+						"LOCKPICK;75;-1;TOOL",
+						"DELUSION_VIAL;18;-1;TOOL",
+						"FIRECRACKER;3;-1;TOOL",
+						"NOTE;6;-1;TOOL",
+						"MEGAPHONE;6;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
@@ -1398,14 +1403,14 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [
-						"VILLAIN_REVOLVER;400;-1;WEAPON",
-						"SMOKE_BOMB;75;-1;TOOL",
-						"CROWBAR;100;-1;TOOL",
-						"LOCKPICK;125;-1;TOOL"
+						"VILLAIN_REVOLVER;240;-1;WEAPON",
+						"SMOKE_BOMB;45;-1;TOOL",
+						"CROWBAR;60;-1;TOOL",
+						"LOCKPICK;75;-1;TOOL"
 					],
 					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
-					"taskIncome": 50,
+					"taskIncome": 30,
 					"items": [
 						"LOCKPICK"
 					],
