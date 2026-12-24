@@ -19,7 +19,7 @@
 		"enabled": true,
 		// Items that can be deleted. Gamemode overrides replace this list
 		"items": [
-			"wathe:key", "wyspiaexpress:fake_revolver", "noellesroles:fake_knife","wathe:knife", "wathe:lockpick",
+			"wathe:key", "wathe:letter", "wyspiaexpress:fake_revolver", "noellesroles:fake_knife","wathe:knife", "wathe:lockpick",
 			"wathe:scorpion", "wathe:poison_vial", "noellesroles:delusion_vial", "wathe:body_bag",
 			"wyspiaexpress:megaphone", "wathe:note", "wathe:firecracker", "wyspiaexpress:tape", "starexpress:tape",
 			"kinswathe:knockout_drug", "kinswathe:hunting_knife", "kinswathe:blowgun", "kinswathe:poison_injector",
