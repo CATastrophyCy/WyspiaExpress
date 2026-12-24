@@ -617,7 +617,7 @@
   "guidebook.wyspiaexpress.roles.stupid_express.arsonist.lore": "The Arsonist smuggled a Jerry Can and a Lighter aboard the train. Their mission is to have fun at everyone else’s expense.",
 
   "guidebook.wyspiaexpress.roles.stupid_express.avaricious.summary": "Stay close to passengers to earn your income.",
-  "guidebook.wyspiaexpress.roles.stupid_express.avaricious.ability.1": "Receive payout every minute for 10 coin per player within 5.5 blocks",
+  "guidebook.wyspiaexpress.roles.stupid_express.avaricious.ability.1": "Receive payout every minute for %s coin per player within 5.5 blocks",
   "guidebook.wyspiaexpress.roles.stupid_express.avaricious.lore": "The Avaricious is the killers’ extroverted cousin.",
 
   "guidebook.wyspiaexpress.roles.stupid_express.initiate.summary": "Win your rivalry and earn a new role.",

@@ -196,8 +196,9 @@ public class WyspiaExpressModdedGameMode extends GameMode {
                     if (other != player && !GameFunctions.isPlayerEliminated(other)
                             && other.distanceTo(player) <= AvariciousGoldHandler.MAX_DISTANCE) nearby++;
                 }
-                if (nearby > 0) {
-                    ShopUtil.addCoin(player, nearby * AvariciousGoldHandler.PAYOUT_PER_PLAYER);
+                int payout = nearby * WyspiaExpress.ROLES_CONFIG.roleConfig.stupidExpress.avariciousConfig.payoutPerPlayer();
+                if (payout > 0) {
+                    ShopUtil.addCoin(player, payout);
                     player.playSoundToPlayer(WatheSounds.UI_SHOP_BUY, SoundCategory.PLAYERS, 10, 0.5f);
                 }
             }

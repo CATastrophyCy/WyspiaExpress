@@ -283,6 +283,10 @@ public class RoleConfig {
         public static class AvariciousConfig{
             @Comment("Basic role configuration")
             public RoleBasicConfig basic = new RoleBasicConfig();
+
+            @Comment("Amount of coin received every minute for each living player nearby")
+            @ConfigRange(min = 0, max = Integer.MAX_VALUE)
+            public int payoutPerPlayer = 30;
         }
         public static class AmnesiacConfig{
             public boolean canTakeNonCivilianRoles = true;
