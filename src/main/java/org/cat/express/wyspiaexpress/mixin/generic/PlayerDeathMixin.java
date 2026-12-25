@@ -49,6 +49,13 @@ public abstract class PlayerDeathMixin {
 
     @WrapOperation(
             method = "killPlayer(Lnet/minecraft/entity/player/PlayerEntity;ZLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Identifier;)V",
+            at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameWorldComponent;isInnocent(Lnet/minecraft/entity/player/PlayerEntity;)Z"))
+    private static boolean wyspiaexpress$addTimeForNeutralDeath(GameWorldComponent game, PlayerEntity victim, Operation<Boolean> original) {
+        return original.call(game, victim) || GameUtil.deathAddsTime(game, victim);
+    }
+
+    @WrapOperation(
+            method = "killPlayer(Lnet/minecraft/entity/player/PlayerEntity;ZLnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/util/Identifier;)V",
             at = @At(value = "INVOKE", target = "Ldev/doctor4t/wathe/cca/GameTimeComponent;addTime(I)V"))
     private static void wyspiaexpress$limitCivilianDeathTimeBonus(GameTimeComponent timer, int amount, Operation<Void> original) {
         if (amount > 0 && !GameUtil.canAddCivilianDeathTime(timer, amount)) return;

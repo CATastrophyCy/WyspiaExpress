@@ -73,6 +73,9 @@ Press **L** to open the role/modifier guide in the **Roles** tab
 | Command | Behavior |
 | --- | --- |
 | `/sv drag <player> <index>` | Move a player into spectator voice group `0` through the configured maximum. Group `0` is the default Wathe spectator group. |
+| `/sv drag <player> hacker` | Move a player into the phone chat shared by the Hacker and the killers. |
+| `/sv drag <player> lovers [lover]` | Move a player into a Lovers couple's private chat. Name either Lover when there are several couples. |
+| `/sv join hacker`, `/sv join lovers [lover]` | Join those chats yourself, while spectating or in Creative. The chat members can hear you. |
 | `/sv drag <player>` | Force the player out of their voice group. |
 | `/revive <player> [x y z]` | Switch the player to Adventure and remove them from spectator voice chat. With coordinates, teleport into the command source's dimension; without coordinates, retain their position and dimension. Relative (`~`) and local (`^`) coordinates are supported. Clears the death record and resets freezing, depression and mood. |
 | `/setMood <player> <amount>` | Set mood to a value from `0.0` through `1.0`, without granting task coins. The player's role must use real mood. |

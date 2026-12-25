@@ -1,6 +1,7 @@
 package org.cat.express.wyspiaexpress.components.roles;
 
 import de.maxhenkel.voicechat.api.Group;
+import de.maxhenkel.voicechat.api.VoicechatServerApi;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.compat.TrainVoicePlugin;
@@ -91,6 +92,11 @@ public final class LoversComponent implements AutoSyncedComponent {
     public boolean isPhoneGroup(UUID player, UUID group) {
         Pair pair = getPair(player);
         return pair != null && pair.lives > 0 && pair.voiceGroup.equals(group);
+    }
+
+    /** One entry per couple whose private chat can be used right now, each holding both members. */
+    public List<List<UUID>> getPhoneCouples() {
+        return pairs.stream().filter(pair -> pair.lives > 0).map(pair -> List.of(pair.first, pair.second)).toList();
     }
 
     public void pair(UUID first, UUID second) {
@@ -245,12 +251,23 @@ public final class LoversComponent implements AutoSyncedComponent {
         var api = TrainVoicePlugin.SERVER_API;
         var connection = api == null ? null : api.getConnectionOf(player.getUuid());
         if (connection == null) return;
+        connection.setGroup(getOrCreatePhoneGroup(api, pair));
+    }
+
+    /** Private group of the living couple this player belongs to, or null when there is none. */
+    @Nullable
+    public Group getOrCreatePhoneGroup(VoicechatServerApi api, UUID lover) {
+        Pair pair = getPair(lover);
+        return pair == null || pair.lives <= 0 ? null : getOrCreatePhoneGroup(api, pair);
+    }
+
+    private static Group getOrCreatePhoneGroup(VoicechatServerApi api, Pair pair) {
         Group group = api.getGroups().stream().filter(existing -> pair.voiceGroup.equals(existing.getId())).findFirst().orElse(null);
         if (group == null || group.getType() != Group.Type.OPEN) {
             group = api.groupBuilder().setId(pair.voiceGroup).setName("Lovers")
                     .setHidden(true).setPersistent(true).setType(Group.Type.OPEN).build();
         }
-        connection.setGroup(group);
+        return group;
     }
 
     private void leavePhone(UUID player, Pair pair) {
@@ -264,6 +281,12 @@ public final class LoversComponent implements AutoSyncedComponent {
     private void closePhone(Pair pair) {
         leavePhone(pair.first, pair);
         leavePhone(pair.second, pair);
+        // Operators can be listening too, and Simple Voice Chat refuses to remove a group that has members.
+        if (world instanceof ServerWorld serverWorld) {
+            for (ServerPlayerEntity player : serverWorld.getServer().getPlayerManager().getPlayerList()) {
+                leavePhone(player.getUuid(), pair);
+            }
+        }
         if (TrainVoicePlugin.SERVER_API != null) TrainVoicePlugin.SERVER_API.removeGroup(pair.voiceGroup);
     }
 

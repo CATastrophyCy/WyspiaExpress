@@ -103,6 +103,11 @@ public final class GameUtil {
         return stamina;
     }
 
+    public static boolean deathAddsTime(GameWorldComponent game, PlayerEntity victim) {
+        return game.isInnocent(victim)
+                || game.getGameMode() == WyspiaExpress.SAME_ROLE_GAMEMODE && RoleUtil.isNeutral(game.getRole(victim));
+    }
+
     public static boolean canAddCivilianDeathTime(GameTimeComponent timer, int bonusTicks) {
         int limitMinutes = WyspiaExpress.RULES_CONFIG.maxTimeForDeathBonus();
         if (limitMinutes >= 0 && timer.getTime() > GameConstants.getInTicks(limitMinutes, 0)) return false;
@@ -154,7 +159,7 @@ public final class GameUtil {
             }
         }
         GameTimeComponent timer = GameTimeComponent.KEY.get(world);
-        if (game.isInnocent(victim) && canAddCivilianDeathTime(timer, GameConstants.TIME_ON_CIVILIAN_KILL)) {
+        if (deathAddsTime(game, victim) && canAddCivilianDeathTime(timer, GameConstants.TIME_ON_CIVILIAN_KILL)) {
             timer.addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
         }
         TrainVoicePlugin.addPlayer(victim.getUuid());
