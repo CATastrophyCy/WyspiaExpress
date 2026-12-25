@@ -541,6 +541,8 @@ public class RoleConfig {
         public static class RobotConfig{
             @Comment("Basic role configuration")
             public RoleBasicConfig basic = new RoleBasicConfig();
+            @Comment("Tell the Robot when their immunity cancels poison in food or a drink")
+            public boolean poisonImmunityMessage = true;
         }
 
         public static class PhysicianConfig{

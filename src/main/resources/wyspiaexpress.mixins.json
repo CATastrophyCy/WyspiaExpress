@@ -49,6 +49,7 @@
     "kinswathe.JudgeAbilityMixin",
     "kinswathe.KillGoldMixin",
     "kinswathe.KinsGuideConfigMixin",
+    "kinswathe.RobotFoodPoisonMixin",
     "kinswathe.StartingGoldMixin",
     "noellesroles.DefenseVialEffectMixin",
     "noellesroles.ExecutionerRoleMixin",

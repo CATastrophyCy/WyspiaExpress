@@ -289,6 +289,8 @@
   "message.wyspiaexpress.hitman.no_reroll_target": "There’s no other target to reroll to.",
   "message.wyspiaexpress.hitman.wrong_kill": "You killed someone other than your target.",
 
+  "message.wyspiaexpress.robot.poison_immune": "You detect poison, but you’re immune to it",
+
   "message.wyspiaexpress.lovers.life_saved": "Your bond saved you. Lives remaining: %s",
   "message.wyspiaexpress.lovers.partner_unavailable": "Your partner is unavailable.",
   "message.wyspiaexpress.lovers.voice_unavailable": "Connect to voice chat to use your phone.",
