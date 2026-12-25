@@ -1,4 +1,14 @@
 {
+  "gui.wyspiaexpress.live_settings.title": "Server settings",
+  "gui.wyspiaexpress.live_settings.tooltip": "Change server settings directly without a restart.",
+  "gui.wyspiaexpress.live_settings.search": "Search all",
+  "gui.wyspiaexpress.live_settings.no_results": "No matching",
+  "gui.wyspiaexpress.live_settings.undo": "Undo",
+  "gui.wyspiaexpress.live_settings.save": "Save",
+  "gui.wyspiaexpress.live_settings.saved": "Saved. Applies from the next round.",
+  "gui.wyspiaexpress.live_settings.pending": "Saved. Applies when this round ends.",
+  "gui.wyspiaexpress.live_settings.unsaved": "Unsaved changes: %s",
+  "gui.wyspiaexpress.live_settings.invalid": "Some values are not allowed",
   "gui.wyspiaexpress.player_config.title": "Settings",
   "gui.wyspiaexpress.player_config.locked": "Available in the lobby or while spectating.",
   "gui.wyspiaexpress.player_config.round_preferences": "Round preferences",
@@ -812,6 +822,9 @@
 
   "announcement.win.kinswathe.lovers": "The Lovers win",
   "game.win.kinswathe.lovers": "Only their bond remains.",
+
+  "announcement.win.wyspiaexpress.nobody": "Nobody Wins",
+  "game.win.wyspiaexpress.nobody": "The round ended without a winner.",
 
   "announcement.win.wyspiaexpress.neutral": "A Neutral Victory!",
   "game.win.wyspiaexpress.neutral": "The winning passengers are shown below.",

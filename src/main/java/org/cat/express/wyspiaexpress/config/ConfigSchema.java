@@ -1,5 +1,6 @@
 package org.cat.express.wyspiaexpress.config;
 
+import blue.endless.jankson.Comment;
 import com.google.gson.*;
 import java.lang.reflect.*;
 import java.nio.charset.StandardCharsets;
@@ -13,16 +14,17 @@ public final class ConfigSchema {
     private final Map<String, Object> roots;
     private final Map<String, String> modeSettings = new HashMap<>();
     private final Map<String, Set<String>> branches = new HashMap<>();
+    private final List<LiveField> liveFields = new ArrayList<>();
 
     ConfigSchema(Map<String, Object> roots) {
         this.roots = Collections.unmodifiableMap(new LinkedHashMap<>(roots));
-        roots.forEach((name, root) -> collect(name, root));
+        roots.forEach((name, root) -> collect(name, root, title(name)));
     }
 
     void registerModeSettings(String id, Object model) {
         if (!ConfigBundle.validModeId(id) || modeSettings.containsKey(id)) throw new IllegalArgumentException("Invalid or duplicate mode settings: " + id);
         String prefix = "modeSettings." + id;
-        collect(prefix, model);
+        collect(prefix, model, id);
         if (!Collections.disjoint(branches.get("mode"), branches.get(prefix))) throw new IllegalArgumentException("Mode settings shadow common mode fields: " + id);
         modeSettings.put(id, prefix);
     }
@@ -40,12 +42,14 @@ public final class ConfigSchema {
         if (prefix != null) walk(prefix, specific, target, source);
     }
 
-    private void collect(String path, Object node) {
+    private void collect(String path, Object node, String group) {
         branches.put(path, new HashSet<>());
         for (Field field : node.getClass().getFields()) {
             if (Modifier.isStatic(field.getModifiers()) || field.isSynthetic()) continue;
             String key = path + "." + field.getName();
             branches.get(path).add(field.getName());
+            LiveSetting live = field.getAnnotation(LiveSetting.class);
+            String name = live == null || live.name().isEmpty() ? title(field.getName()) : live.name();
             try {
                 Object value = field.get(node);
                 if (value == null) throw new IllegalStateException("Null default: " + key);
@@ -53,9 +57,45 @@ public final class ConfigSchema {
                         || value instanceof List<?> || value instanceof Map<?, ?>) {
                     leaves.put(key, new Leaf(field.getGenericType(), field.getAnnotation(ConfigRange.class), JSON.toJsonTree(value)));
                     ConfigValues.bind(node, field.getName(), key);
-                } else collect(key, value);
+                    if (live != null) addLiveField(key, field, live, name, group);
+                } else collect(key, value, name);
             } catch (IllegalAccessException e) { throw new IllegalStateException(key, e); }
         }
+    }
+
+    private void addLiveField(String key, Field field, LiveSetting live, String name, String group) {
+        String domain = key.substring(0, key.indexOf('.'));
+        // Mode settings have no shared file to save to.
+        if (!field.getType().isPrimitive() || domain.equals("mode") || domain.equals("modeSettings")
+                || live.groupSwitch() && field.getType() != boolean.class) {
+            throw new IllegalStateException("Unsupported live setting: " + key);
+        }
+        var comment = field.getAnnotation(Comment.class);
+        liveFields.add(new LiveField(key, live.category().isEmpty() ? title(domain) : live.category(),
+                live.group().isEmpty() ? group : live.group(), name, comment == null ? "" : comment.value(),
+                field.getType() == boolean.class, live.percent(), live.groupSwitch()));
+    }
+
+    /** "sameRoleMode" becomes "Same role mode". */
+    private static String title(String name) {
+        String words = name.replaceAll("(?<=[a-z0-9])(?=[A-Z])", " ").toLowerCase(Locale.ROOT);
+        return words.substring(0, 1).toUpperCase(Locale.ROOT) + words.substring(1);
+    }
+
+    /** Settings of the Live settings menu, in declaration order. */
+    public List<LiveField> liveFields() { return Collections.unmodifiableList(liveFields); }
+
+    /** Returns the typed value or throws an IllegalArgumentException explaining why it is not allowed. */
+    public Object decodeLive(String key, JsonElement value) {
+        if (liveFields.stream().noneMatch(field -> field.key.equals(key))) throw invalid("live settings", key, "not a live setting");
+        return decode(key, value, "live settings");
+    }
+
+    Map<String, Object> withChanges(Map<String, Object> profile, Map<String, Object> changes, String source) {
+        var result = new TreeMap<>(profile);
+        result.putAll(changes);
+        validateRelationships(result, source);
+        return Collections.unmodifiableMap(result);
     }
 
     Map<String, JsonElement> defaults() {
@@ -186,6 +226,12 @@ public final class ConfigSchema {
             if (key.endsWith(".minimumPlayerSpawn")) ordered(values, source, key, key.replace(".minimumPlayerSpawn", ".maximumPlayerSpawn"));
             if (key.endsWith(".minimumDistance")) ordered(values, source, key, key.replace(".minimumDistance", ".maximumDistance"));
         }
+        double chances = 0;
+        for (String key : leaves.keySet()) {
+            if (key.startsWith("gamemodes.") && key.endsWith(".enableGamemode") && (Boolean) values.get(key))
+                chances += (Double) values.get(key.replace(".enableGamemode", ".chance"));
+        }
+        if (chances > 1.000001) throw invalid(source, "gamemodes", "enabled gamemode chances add up to more than 100%");
         for (String key : List.of("mode.killerDividend", "mode.vigilanteDividend")) {
             int value = ((Number)values.get(key)).intValue();
             if (value != -1 && value < 1) throw invalid(source, key, "expected -1 or a positive dividend");
@@ -219,6 +265,10 @@ public final class ConfigSchema {
     static IllegalArgumentException invalid(String source, String key, String reason) {
         return new IllegalArgumentException(source + " [" + key + "]: " + reason);
     }
+
+    /** Everything the menu needs to show one setting. */
+    public record LiveField(String key, String category, String group, String name, String description,
+                            boolean toggle, boolean percent, boolean groupSwitch) {}
 
     private record Leaf(Type type, ConfigRange range, JsonElement defaultValue) {}
 }

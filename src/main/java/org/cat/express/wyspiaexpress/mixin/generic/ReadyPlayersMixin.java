@@ -13,6 +13,7 @@ import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressGameFunctions;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.components.RoundResultComponent;
+import org.cat.express.wyspiaexpress.game.gamemode.RandomGamemodes;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedGameMode;
 import org.cat.express.wyspiaexpress.components.WorldComponent;
 import org.cat.express.wyspiaexpress.util.GameUtil;
@@ -49,6 +50,7 @@ public abstract class ReadyPlayersMixin {
                                                                        Operation<List<ServerPlayerEntity>> original) {
         List<ServerPlayerEntity> participants = original.call(world);
         GameWorldComponent game = GameWorldComponent.KEY.get(world);
+        RandomGamemodes.selectRound(world, game, participants.size());
         if (game.getGameMode() == WyspiaExpress.ALTERNATE_GAMEMODE) {
             WyspiaExpress.ALTERNATE_GAMEMODE.selectRound(world, game, participants.size());
         }

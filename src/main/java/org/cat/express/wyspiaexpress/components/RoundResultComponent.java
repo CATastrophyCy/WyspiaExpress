@@ -44,7 +44,8 @@ public final class RoundResultComponent implements AutoSyncedComponent {
         CIVILIANS("civilian", "passengers"), KILLERS("killer", "killers"), TIMEOUT("civilian", "time"),
         HITMAN("wyspiaexpress.hitman"), CULT("kinswathe.cult"), LICENSED_VILLAIN("kinswathe.villain_licensed"),
         EDDIE_WAFFLES("kinswathe.eddie_waffles"), THIEF("kinswathe.thief"),
-        ARSONIST("stupid_express.arsonist"), LOVERS("stupid_express.lovers"), NEUTRAL("wyspiaexpress.neutral");
+        ARSONIST("stupid_express.arsonist"), LOVERS("stupid_express.lovers"), NEUTRAL("wyspiaexpress.neutral"),
+        NOBODY("wyspiaexpress.nobody");
 
         private final String announcement;
         private final String explanation;
@@ -159,6 +160,11 @@ public final class RoundResultComponent implements AutoSyncedComponent {
             boolean killerVictory = status == GameFunctions.WinStatus.KILLERS;
             if (!killerVictory && status != GameFunctions.WinStatus.PASSENGERS && status != GameFunctions.WinStatus.TIME) return;
             GameWorldComponent game = GameWorldComponent.KEY.get(world);
+            // This mode has no civilian or killer team to win on a timeout or when the last players die together.
+            if (game.getGameMode() == WyspiaExpress.SAME_ROLE_GAMEMODE) {
+                setVictory(Outcome.NOBODY, 0xAAAAAA, List.of());
+                return;
+            }
             Outcome outcome = killerVictory ? Outcome.KILLERS
                     : status == GameFunctions.WinStatus.TIME ? Outcome.TIMEOUT : Outcome.CIVILIANS;
             setVictory(outcome, killerVictory ? 0xD23C3C : 0x4EDD35,

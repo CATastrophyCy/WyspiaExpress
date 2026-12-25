@@ -1,5 +1,6 @@
 package org.cat.express.wyspiaexpress.config;
 
+import com.google.gson.JsonObject;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -9,6 +10,7 @@ import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
 import org.cat.express.wyspiaexpress.WyspiaExpressRoles;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Supplier;
 import java.util.function.BooleanSupplier;
@@ -19,6 +21,7 @@ public final class GameConfigs {
     private static ConfigSchema schema;
     private static ConfigBundle defaults;
     private static volatile ServerState serverState;
+    private static ConfigBundle pendingBundle;
     private static volatile ConfigBundle clientState;
     private static volatile String lastServerMode;
     private static BooleanSupplier clientThread = () -> false;
@@ -49,7 +52,8 @@ public final class GameConfigs {
         MODE_SETTINGS.forEach(schema::registerModeSettings);
         defaults = ConfigBundle.fromProfiles(Map.of("shared", schema.decodeComplete(schema.defaults(), "Java defaults")), schema);
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            var profiles = ConfigFiles.load(FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress"), schema);
+            var profiles = ConfigFiles.load(directory(), schema);
+            pendingBundle = null;
             serverState = new ServerState(server, ConfigBundle.fromProfiles(profiles, schema));
             refreshDerivedValues();
             WyspiaExpress.LOGGER.info("Loaded Wyspia configuration: {} profiles, schema {}", profiles.size(), schema.fingerprint());
@@ -63,20 +67,61 @@ public final class GameConfigs {
             if (state == null || state.server != server) return;
             var world = server.getOverworld();
             if (world == null) return;
-            String mode = GameWorldComponent.KEY.get(world).getGameMode().identifier.toString();
+            var game = GameWorldComponent.KEY.get(world);
+            if (pendingBundle != null && !game.isRunning()) applyPendingSettings(server);
+            String mode = game.getGameMode().identifier.toString();
             if (!mode.equals(lastServerMode)) { lastServerMode = mode; refreshDerivedValues(); }
         });
     }
 
     public static ConfigSchema schema() { return schema; }
 
+    private static Path directory() { return FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress"); }
+
+    private static ConfigBundle savedBundle() { return pendingBundle != null ? pendingBundle : serverBundle(); }
+
+    public static boolean hasPendingSettings() { return pendingBundle != null; }
+
+    /** Saved values of the Live settings menu by config key. */
+    public static JsonObject liveSettings() {
+        var values = savedBundle().profile("shared");
+        var result = new JsonObject();
+        for (var field : schema.liveFields()) result.add(field.key(), ConfigSchema.JSON.toJsonTree(values.get(field.key())));
+        return result;
+    }
+
+    /** Validates and saves menu changes, then applies them as soon as no round is running. */
+    public static void saveLiveSettings(JsonObject input) throws IOException {
+        var changes = new TreeMap<String, Object>();
+        input.entrySet().forEach(entry -> changes.put(entry.getKey(), schema.decodeLive(entry.getKey(), entry.getValue())));
+        var current = savedBundle();
+        var profiles = new TreeMap<String, Map<String, Object>>();
+        for (String mode : current.modes()) {
+            var inherited = new TreeMap<>(changes);
+            if (!mode.equals("shared")) inherited.keySet().removeIf(key -> ConfigFiles.isOverridden(directory(), mode, key));
+            profiles.put(mode, schema.withChanges(current.profile(mode), inherited, "live settings"));
+        }
+        var updated = ConfigBundle.fromProfiles(profiles, schema);
+        ConfigFiles.saveSettings(directory(), changes);
+        pendingBundle = updated;
+        var server = serverState.server;
+        if (!GameWorldComponent.KEY.get(server.getOverworld()).isRunning()) applyPendingSettings(server);
+    }
+
+    private static void applyPendingSettings(MinecraftServer server) {
+        serverState = new ServerState(server, pendingBundle);
+        pendingBundle = null;
+        refreshDerivedValues();
+        ConfigSync.sendUpdate(server);
+    }
+
     public static boolean addTeleportLocation(String name, String position, boolean operator) throws IOException {
         return ConfigFiles.addTeleportLocation(
-                FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress/server.json5"), name, position, operator);
+                directory().resolve("server.json5"), name, position, operator);
     }
 
     public static void initializeClientFiles() {
-        ConfigFiles.prepareClient(FabricLoader.getInstance().getConfigDir().resolve("wyspiaexpress"),
+        ConfigFiles.prepareClient(directory(),
                 schema, org.cat.express.wyspiaexpress.util.VersionUtil.getVersion());
     }
 

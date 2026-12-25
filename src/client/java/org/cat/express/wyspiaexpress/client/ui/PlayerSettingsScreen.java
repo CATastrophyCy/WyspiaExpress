@@ -19,6 +19,7 @@ import org.cat.express.wyspiaexpress.client.util.PlayerProfileUtil;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent.Option;
 import org.cat.express.wyspiaexpress.components.PlayerConfigComponent.Pronouns;
+import org.cat.express.wyspiaexpress.packets.LiveSettingsC2SPacket;
 import org.cat.express.wyspiaexpress.packets.PlayerConfigC2SPacket;
 import org.cat.express.wyspiaexpress.packets.PronounsS2CPacket;
 
@@ -60,7 +61,8 @@ public final class PlayerSettingsScreen extends Screen {
         options.clear();
         presets.clear();
         panelWidth = Math.min(334, width - 20);
-        panelHeight = PlayerConfigComponent.canEdit(client.player, Option.HIGHLIGHT_VENTS) ? 206 : 186;
+        boolean liveSettings = client.player.hasPermissionLevel(LiveSettingsC2SPacket.PERMISSION_LEVEL);
+        panelHeight = PlayerConfigComponent.canEdit(client.player, Option.HIGHLIGHT_VENTS) ? liveSettings ? 226 : 206 : 186;
         panelX = (width - panelWidth) / 2;
         panelY = (height - panelHeight) / 2;
         displayX = panelX + panelWidth / 2 + 10;
@@ -80,6 +82,7 @@ public final class PlayerSettingsScreen extends Screen {
                 rowY += ROW_HEIGHT;
             }
         }
+        if (liveSettings) addDrawableChild(new LiveSettingsButton(panelX + 13, adminY, columnWidth));
         int presetWidth = (columnWidth - 4) / 2;
         for (Pronouns preset : Pronouns.values()) {
             int index = presets.size();
@@ -239,6 +242,23 @@ public final class PlayerSettingsScreen extends Screen {
             var font = MinecraftClient.getInstance().textRenderer;
             int textY = getY() + (height - font.fontHeight) / 2;
             context.drawTextWithShadow(font, label, getX() + 4, textY, active ? CREAM : 0xFF938471);
+        }
+    }
+
+    private static final class LiveSettingsButton extends ButtonWidget {
+        private LiveSettingsButton(int x, int y, int width) {
+            super(x, y, width, 19, Text.translatable("gui.wyspiaexpress.live_settings.title"),
+                    button -> LiveSettingsScreen.requestOpen(), DEFAULT_NARRATION_SUPPLIER);
+            setTooltip(Tooltip.of(Text.translatable("gui.wyspiaexpress.live_settings.tooltip")));
+        }
+
+        @Override
+        protected void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
+            var font = MinecraftClient.getInstance().textRenderer;
+            if (isSelected()) context.fill(getX(), getY(), getRight(), getBottom(), 0xFF473628);
+            context.fill(getX(), getBottom() - 1, getRight(), getBottom(), SEPARATOR);
+            context.drawTextWithShadow(font, getMessage(), getX() + 4, getY() + 5, CREAM);
+            context.drawTextWithShadow(font, "›", getRight() - 9, getY() + 5, GOLD);
         }
     }
 

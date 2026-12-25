@@ -29,6 +29,7 @@ import org.cat.express.wyspiaexpress.config.*;
 import org.cat.express.wyspiaexpress.items.InvisibleArmor;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedGameMode;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressKillerModdedGameMode;
+import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressSameRoleGameMode;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressTrueNeutralModdedGameMode;
 import org.cat.express.wyspiaexpress.game.gamemode.WyspiaExpressModdedAlternate;
 import org.cat.express.wyspiaexpress.game.mapeffect.WyspiaExpressMapEffect;
@@ -62,6 +63,8 @@ public class WyspiaExpress implements ModInitializer {
             new WyspiaExpressKillerModdedGameMode(Identifier.of(MOD_ID, "killer_modded"));
     public static final WyspiaExpressTrueNeutralModdedGameMode TRUE_NEUTRAL_MODDED_GAMEMODE =
             new WyspiaExpressTrueNeutralModdedGameMode(Identifier.of(MOD_ID, "true_neutral_modded"));
+    public static final WyspiaExpressSameRoleGameMode SAME_ROLE_GAMEMODE =
+            new WyspiaExpressSameRoleGameMode(Identifier.of(MOD_ID, "same_role"));
     public static final WyspiaExpressModdedAlternate ALTERNATE_GAMEMODE =
             new WyspiaExpressModdedAlternate(Identifier.of(MOD_ID, "modded_alternate"));
     public static final WyspiaExpressMapEffect MAP_EFFECT =
@@ -80,6 +83,7 @@ public class WyspiaExpress implements ModInitializer {
         WatheGameModes.registerGameMode(MODDED_GAMEMODE.identifier, MODDED_GAMEMODE);
         WatheGameModes.registerGameMode(KILLER_MODDED_GAMEMODE.identifier, KILLER_MODDED_GAMEMODE);
         WatheGameModes.registerGameMode(TRUE_NEUTRAL_MODDED_GAMEMODE.identifier, TRUE_NEUTRAL_MODDED_GAMEMODE);
+        WatheGameModes.registerGameMode(SAME_ROLE_GAMEMODE.identifier, SAME_ROLE_GAMEMODE);
         WatheGameModes.registerGameMode(ALTERNATE_GAMEMODE.identifier, ALTERNATE_GAMEMODE);
         WatheMapEffects.registerMapEffect(MAP_EFFECT.identifier, MAP_EFFECT);
         WyspiaExpressRoles.init();
@@ -217,6 +221,8 @@ public class WyspiaExpress implements ModInitializer {
         RoundCapS2CPacket.register();
         ResetAttackCooldownS2CPacket.register();
         PlayerConfigC2SPacket.register();
+        ConfigUpdateS2CPacket.register();
+        LiveSettingsC2SPacket.register();
         PronounsS2CPacket.register();
         LichReviveC2SPacket.register();
         CultLeaderReviveC2SPacket.register();

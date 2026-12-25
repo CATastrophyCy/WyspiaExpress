@@ -34,7 +34,8 @@ final class ConfigFiles {
             var profiles = new TreeMap<String, Map<String, Object>>();
             profiles.put("shared", schema.decodeComplete(shared, directory.toString()));
             Path modes = directory.resolve("gamemodes");
-            Set<String> modeIds = new TreeSet<>(List.of("wyspiaexpress:killer_modded", "wyspiaexpress:true_neutral_modded"));
+            Set<String> modeIds = new TreeSet<>(List.of("wyspiaexpress:killer_modded", "wyspiaexpress:true_neutral_modded",
+                    "wyspiaexpress:same_role"));
             if (Files.isDirectory(modes)) try (var namespaces = Files.list(modes)) {
                 for (Path namespace : namespaces.filter(Files::isDirectory).toList()) try (var entries = Files.walk(namespace)) {
                     for (Path entry : entries.filter(Files::isDirectory).filter(path -> !path.equals(namespace)).toList()) {
@@ -96,6 +97,38 @@ final class ConfigFiles {
         locations.put(name, new blue.endless.jankson.JsonPrimitive(position));
         saveShared(file, config);
         return true;
+    }
+
+    /** Changes only the given settings in the shared files; every file is read before any is written. */
+    static void saveSettings(Path directory, Map<String, Object> changes) throws IOException {
+        var files = new TreeMap<Path, blue.endless.jankson.JsonObject>();
+        for (var change : changes.entrySet()) {
+            String[] path = change.getKey().split("\\.");
+            Path file = directory.resolve(path[0] + ".json5");
+            if (!files.containsKey(file)) files.put(file, readJson5(file));
+            var parent = files.get(file);
+            for (int i = 1; i < path.length - 1; i++) {
+                var child = parent.computeIfAbsent(path[i], k -> new blue.endless.jankson.JsonObject());
+                if (!(child instanceof blue.endless.jankson.JsonObject object)) {
+                    throw new IllegalArgumentException("Expected " + path[i] + " to be an object in " + file);
+                }
+                parent = object;
+            }
+            parent.put(path[path.length - 1], new blue.endless.jankson.JsonPrimitive(change.getValue()));
+        }
+        for (var entry : files.entrySet()) saveShared(entry.getKey(), entry.getValue());
+    }
+
+    /** Whether a mode's own file sets this value, so the shared one does not apply to it. */
+    static boolean isOverridden(Path directory, String mode, String key) {
+        String[] path = key.split("\\.");
+        Path file = directory.resolve("gamemodes").resolve(mode.replace(':', '/')).resolve(path[0] + ".json5");
+        if (!OVERRIDABLE.contains(path[0]) || !Files.exists(file)) return false;
+        blue.endless.jankson.JsonElement node = readJson5(file);
+        for (int i = 1; i < path.length; i++) {
+            node = node instanceof blue.endless.jankson.JsonObject object ? object.get(path[i]) : null;
+        }
+        return node != null;
     }
 
     private static blue.endless.jankson.JsonObject readJson5(Path file) {

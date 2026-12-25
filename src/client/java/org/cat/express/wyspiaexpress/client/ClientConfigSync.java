@@ -9,6 +9,7 @@ import net.minecraft.text.Text;
 import org.cat.express.wyspiaexpress.WyspiaExpress;
 import org.cat.express.wyspiaexpress.WyspiaExpressItems;
 import org.cat.express.wyspiaexpress.config.*;
+import org.cat.express.wyspiaexpress.packets.ConfigUpdateS2CPacket;
 import java.util.concurrent.CompletableFuture;
 
 public final class ClientConfigSync {
@@ -46,6 +47,15 @@ public final class ClientConfigSync {
                 reply.writeString(reason.substring(0, Math.min(reason.length(), 256)), 256);
             }
             return CompletableFuture.completedFuture(reply);
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ConfigUpdateS2CPacket.ID, (packet, context) -> {
+            try {
+                GameConfigs.installClient(ConfigBundle.decode(packet.compressed(), packet.digest(), GameConfigs.schema()));
+                refresh();
+            } catch (RuntimeException e) {
+                WyspiaExpress.LOGGER.error("Could not apply updated server configuration", e);
+                context.responseSender().disconnect(Text.literal("Could not apply updated WyspiaExpress settings: " + e.getMessage()));
+            }
         });
         ClientLoginConnectionEvents.DISCONNECT.register((handler, client) -> clear());
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {

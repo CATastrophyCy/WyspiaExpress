@@ -27,6 +27,40 @@ public final class ConfigSystemTest {
         Files.createDirectories(path.getParent());
         Files.writeString(path, text);
     }
+    private static void checkLiveSettings(ConfigSchema schema, Map<String, Object> defaults) throws Exception {
+        String enabled = "gamemodes.sameRoleMode.enableGamemode", chance = "gamemodes.sameRoleMode.chance";
+        check(schema.liveFields().stream().map(ConfigSchema.LiveField::key).toList().containsAll(List.of(enabled, chance,
+                "gamemodes.neutralModeChance", "gamemodes.minimumPlayersForNeutralMode")),"gamemode settings are live");
+        check(schema.decodeLive(chance, new JsonPrimitive(0.25)).equals(0.25),"live value typed");
+        rejects(() -> schema.decodeLive(chance, new JsonPrimitive(1.5)),"live value range");
+        rejects(() -> schema.decodeLive("rules.freeze", new JsonPrimitive(true)),"setting not marked live");
+        rejects(() -> schema.decodeLive("gamemodes.typo", new JsonPrimitive(true)),"unknown live setting");
+        var changed = schema.withChanges(defaults, Map.of(enabled, true, chance, 1.0),"full chance");
+        check(changed.get(chance).equals(1.0) && defaults.get(chance).equals(0.1),"changes leave the original profile alone");
+        rejects(() -> schema.withChanges(defaults, Map.of(enabled, true, chance, 1.1),"over"),"enabled chances above 100%");
+
+        Path dir = Files.createTempDirectory("wyspia-live-settings");
+        write(dir,"gamemodes.json5","// top\n{\n// my note\nneutralModeChance: 0.4, sameRoleMode: {chance: 0.2}}");
+        write(dir,"gamemodes/wyspiaexpress/killer_modded/rules.json5","{gold:{passiveIncome:9}}");
+        ConfigFiles.load(dir,schema);
+        String before = Files.readString(dir.resolve("gamemodes.json5")), rules = Files.readString(dir.resolve("rules.json5"));
+        ConfigFiles.saveSettings(dir, Map.of(enabled, true, chance, 0.35, "gamemodes.minimumPlayersForNeutralMode", 14));
+        String after = Files.readString(dir.resolve("gamemodes.json5"));
+        check(after.contains("my note"),"saving keeps authored comments");
+        check(after.lines().count() == before.lines().count() && after.lines().filter(line -> !before.contains(line)).count() == 3,
+                "saving changes only the edited lines");
+        check(Files.readString(dir.resolve("rules.json5")).equals(rules),"saving leaves other files alone");
+        var reloaded = ConfigFiles.load(dir,schema).get("shared");
+        check(reloaded.get(enabled).equals(true) && reloaded.get(chance).equals(0.35)
+                && reloaded.get("gamemodes.minimumPlayersForNeutralMode").equals(14)
+                && reloaded.get("gamemodes.neutralModeChance").equals(0.4),"saved settings survive a restart");
+        check(ConfigFiles.isOverridden(dir,"wyspiaexpress:killer_modded","rules.gold.passiveIncome"),"mode override found");
+        check(!ConfigFiles.isOverridden(dir,"wyspiaexpress:killer_modded","rules.gold.killerKillGold")
+                && !ConfigFiles.isOverridden(dir,"wyspiaexpress:true_neutral_modded","rules.gold.passiveIncome"),"inherited value is not an override");
+        write(dir,"gamemodes.json5","{broken");
+        rejects(() -> { try { ConfigFiles.saveSettings(dir, Map.of(enabled, false)); } catch (IOException e) { throw new UncheckedIOException(e); } },"broken file");
+        check(Files.readString(dir.resolve("gamemodes.json5")).equals("{broken"),"broken file is not overwritten");
+    }
     public static void main(String[] args) throws Exception {
         compilerRejects("@ConfigModel(\"Duplicate\") public static class A { public int x=1; } @ConfigModel(\"Duplicate\") public static class B { public int y=2; }", "already generated");
         compilerRejects("@ConfigModel(\"Recursive\") public static class A { public A self=this; }", "Recursive model");
@@ -52,6 +86,8 @@ public final class ConfigSystemTest {
         check(decoded.size()>500,"complete schema collected");
         check(decoded.get("tasks.minTaskDelaySeconds").equals(30),"typed int");
         check(decoded.get("mode.hideGamemode").equals(false),"gamemode role restrictions visible by default");
+        check(decoded.get("gamemodes.sameRoleMode.enableGamemode").equals(false)
+                && decoded.get("gamemodes.sameRoleMode.chance").equals(0.1),"random gamemode off by default");
         check(decoded.get("rules.maxTimeForDeathBonus").equals(-1),"civilian death time limit disabled by default");
         check(decoded.get("rules.inventoryTrash.enabled").equals(false),"inventory trash disabled until configured");
         check(((List<?>) decoded.get("rules.inventoryTrash.items")).isEmpty(),"inventory trash item list starts empty");
@@ -233,6 +269,8 @@ public final class ConfigSystemTest {
         rejects(()->ConfigBundle.decode(Arrays.copyOf(bundle.compressed(),10),bundle.digest(),schema),"truncated gzip");
         rejects(()->ConfigBundle.decode(new byte[ConfigBundle.MAX_BYTES+1],bundle.digest(),schema),"oversized transfer");
         try{roundtrip.profile("shared").put("rules.freeze",false);throw new AssertionError("mutable snapshot");}catch(UnsupportedOperationException expected){checks++;}
+
+        checkLiveSettings(schema, decoded);
 
         Path nested = Files.createTempDirectory("wyspia-nested-mode");
         write(nested,"gamemodes/example/nested/mode/rules.json5","{freezeTimer:49}");

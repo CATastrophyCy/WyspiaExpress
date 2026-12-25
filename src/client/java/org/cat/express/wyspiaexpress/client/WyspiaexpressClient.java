@@ -44,6 +44,7 @@ import org.cat.express.wyspiaexpress.client.items.ThrowablePreview;
 import org.cat.express.wyspiaexpress.client.roles.NoTargetAbilityUtil;
 import org.cat.express.wyspiaexpress.client.roles.TargetAbilityUtil;
 import org.cat.express.wyspiaexpress.client.ui.InventoryAbilityPanel;
+import org.cat.express.wyspiaexpress.client.ui.LiveSettingsScreen;
 import org.cat.express.wyspiaexpress.client.ui.PlayerSettingsScreen;
 import org.cat.express.wyspiaexpress.client.ui.ReadyTeleportScreen;
 import org.cat.express.wyspiaexpress.client.ui.RoundCapHud;
@@ -73,6 +74,7 @@ public class WyspiaexpressClient implements ClientModInitializer {
     public void onInitializeClient() {
         FrameModel.init();
         PlayerSettingsScreen.register();
+        LiveSettingsScreen.register();
         PlayerProfileUtil.registerPronouns();
         InventoryTrash.register();
         registerGuidebook();

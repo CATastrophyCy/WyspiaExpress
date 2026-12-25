@@ -1,6 +1,7 @@
 package org.cat.express.wyspiaexpress.game.gamemode;
 
 import org.cat.express.wyspiaexpress.components.roles.LoversComponent;
+import dev.doctor4t.wathe.api.GameMode;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameTimeComponent;
@@ -36,6 +37,7 @@ import org.cat.express.wyspiaexpress.components.roles.LichReviveComponent;
 import org.cat.express.wyspiaexpress.config.GameConfigs;
 import org.cat.express.wyspiaexpress.shop.ShopUtil;
 import org.cat.express.wyspiaexpress.util.RoleUtil;
+import pro.fazeclan.river.stupid_express.constants.SEModifiers;
 import pro.fazeclan.river.stupid_express.constants.SERoles;
 
 import java.util.*;
@@ -185,9 +187,14 @@ final class RoundBuilder {
         return gameWorld.areWeightsEnabled() ? selectionWeights.applyAsDouble(pool, player) : 1;
     }
 
-    int killerQuota() {
-        int groups = participants.size() / GameConfigs.killerDividend(gameWorld);
-        return (int) (groups * WyspiaExpress.MODE_CONFIG.killerPerDividend());
+    int killerQuota() { return killerQuota(gameWorld.getGameMode()); }
+
+    /** Killer count another mode would have with these players. */
+    int killerQuota(GameMode mode) {
+        var settings = GameConfigs.serverBundle().profile(mode.identifier.toString());
+        int dividend = (Integer) settings.get("mode.killerDividend");
+        if (dividend == -1) dividend = gameWorld.getKillerDividend();
+        return (int) (participants.size() / dividend * (Double) settings.get("mode.killerPerDividend"));
     }
 
     int neutralQuota(int dividend) {
@@ -490,6 +497,9 @@ final class RoundBuilder {
     }
 
     private boolean canReceiveModifier(ServerPlayerEntity player, Modifier modifier) {
+        // Stupid Express searches for a civilian partner forever if there is none.
+        if (modifier == SEModifiers.LOVERS && participants.stream().noneMatch(other -> other != player
+                && gameWorld.isInnocent(other) && !gameWorld.isRole(other, WatheRoles.VIGILANTE))) return false;
         if (modifier.canOnlyBeAppliedTo != null && gameWorld.getRole(player) != null &&
                 !modifier.canOnlyBeAppliedTo.contains(gameWorld.getRole(player))) {
             return false;
@@ -529,6 +539,8 @@ final class RoundBuilder {
     }
 
     private void notifyRoleAssignments() {
+        // Same role rounds must not change anyone's chances in later rounds.
+        boolean countsTowardsWeights = gameWorld.getGameMode() != WyspiaExpress.SAME_ROLE_GAMEMODE;
         // Notify role listeners only after the complete role map is populated.
         for (ServerPlayerEntity player : participants) {
             Role role = gameWorld.getRole(player);
@@ -536,7 +548,7 @@ final class RoundBuilder {
 
             ShopUtil.giveStartingGold(player, gameWorld);
             ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role);
-            RoleCategoryStatisticsManager.getInstance().recordRoundRole(player, role);
+            if (countsTowardsWeights) RoleCategoryStatisticsManager.getInstance().recordRoundRole(player, role);
         }
     }
 

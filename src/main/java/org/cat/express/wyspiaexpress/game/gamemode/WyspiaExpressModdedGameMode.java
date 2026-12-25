@@ -40,6 +40,9 @@ import java.util.UUID;
 import java.util.ArrayList;
 
 public class WyspiaExpressModdedGameMode extends GameMode {
+    /** The mode that randomly picked this one, if any. */
+    protected GameMode launcher;
+
     public WyspiaExpressModdedGameMode(Identifier identifier) {
         this(identifier, 6);
     }
@@ -51,6 +54,9 @@ public class WyspiaExpressModdedGameMode extends GameMode {
     public boolean isRoleAllowed(Role role) { return true; }
 
     public boolean isKillerRoleAllowed(Role role) { return true; }
+
+    /** Restore the mode that randomly picked this one once the round is over. */
+    void returnTo(GameMode launcher) { this.launcher = launcher; }
 
     @Override
     public void initializeGame(ServerWorld world, GameWorldComponent gameWorld, List<ServerPlayerEntity> players) {
@@ -110,6 +116,10 @@ public class WyspiaExpressModdedGameMode extends GameMode {
     @Override
     public void finalizeGame(ServerWorld world, GameWorldComponent gameWorld) {
         WorldModifierComponent.KEY.get(world).getModifiers().clear();
+        if (launcher != null) {
+            gameWorld.setGameMode(launcher);
+            launcher = null;
+        }
     }
 
     @Override

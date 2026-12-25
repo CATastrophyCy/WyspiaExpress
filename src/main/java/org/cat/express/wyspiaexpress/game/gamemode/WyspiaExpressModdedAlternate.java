@@ -42,6 +42,7 @@ public final class WyspiaExpressModdedAlternate extends WyspiaExpressModdedGameM
     public static GameMode automaticStartMode(GameMode selected) {
         return selected == WyspiaExpress.KILLER_MODDED_GAMEMODE
                 || selected == WyspiaExpress.TRUE_NEUTRAL_MODDED_GAMEMODE
+                || selected == WyspiaExpress.SAME_ROLE_GAMEMODE
                 ? WyspiaExpress.ALTERNATE_GAMEMODE : selected;
     }
 }
