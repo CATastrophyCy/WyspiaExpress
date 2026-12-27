@@ -77,7 +77,7 @@
 	// Physician: modify price of Pill.
 	PhysicianPillPrice: 300,
 	// Robot: modify duration and cooldown of ability.
-	RobotAbilityDuration: 20,
+	RobotAbilityDuration: 25,
 	RobotAbilityCooldown: 90,
 	// Technician: modify price of props and Capture Device parameter.
 	TechnicianWrenchPrice: 100,

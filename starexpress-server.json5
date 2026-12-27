@@ -8,7 +8,7 @@
 		// The Starstruck's ability cooldown, in seconds.
 		"abilityCooldown": 90,
 		// The Starstruck's ability duration, in seconds.
-		"abilityDuration": 20,
+		"abilityDuration": 25,
 		// When enabled, the Starstruck's movement speed will be changed while their ability is active.
 		"abilityAffectsMovementSpeed": false,
 		// The Starstruck's movement speed while walking with their ability active. (Default: 0.12F, WATHE Default: 0.07F)

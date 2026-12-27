@@ -10,5 +10,14 @@
 	// Minimum amount of players for alternate mode to start a true neutral round. At least 12 players are still needed
 	"minimumPlayersForNeutralMode": 12,
 	// Chance of alternate mode starting a true neutral round. 0.5 means 50%
-	"neutralModeChance": 0.4
+	"neutralModeChance": 0.5,
+	// Random gamemode where everyone is a Hitman, or everyone is a Lover (50/50)
+	"sameRoleMode": {
+		// Let this gamemode replace rounds started with the modded or alternate mode
+		"enableGamemode": true,
+		// Share of those rounds that use this gamemode. 0.1 means 10%
+		"chance": 0.0909,
+		// Minimum amount of players for this gamemode to replace a round
+		"minimumPlayers": 12
+	}
 }

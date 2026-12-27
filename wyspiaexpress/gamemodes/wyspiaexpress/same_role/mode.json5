@@ -1,0 +1,4 @@
+{
+    // The start announcement shows the killer count from killer_modded
+    hideGamemode: true
+}

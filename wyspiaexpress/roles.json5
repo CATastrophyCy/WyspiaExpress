@@ -617,7 +617,9 @@
 					"playersPerAdditionalSpawn": 0,
 					"maximumSpawn": 5,
 					"seePoison": true
-				}
+				},
+				// Amount of coin received every minute for each living player nearby
+				"payoutPerPlayer": 20
 			},
 			// Config options for AMNESIAC
 			"amnesiacConfig": {
@@ -1308,9 +1310,9 @@
 					"enableShop": true,
 					"shopEntries": [
 						"PAN;250;-1;TOOL",
-						"COOKED_PORKCHOP;75;-1;TOOL",
-						"COOKED_CHIKEN;75;-1;TOOL",
-						"COOKED_BEEF;75;-1;TOOL",
+						"COOKED_PORKCHOP;35;-1;TOOL",
+						"COOKED_CHIKEN;35;-1;TOOL",
+						"COOKED_BEEF;35;-1;TOOL",
 						"NOTE;50;-1;TOOL"
 					],
 					"passiveIncome": true,
