@@ -13,8 +13,6 @@ public class RoleBasicConfig {
 
     public List<String> shopEntries = new ArrayList<>();
 
-    public boolean passiveIncome = false;
-
     @ConfigRange(min = 0, max = Integer.MAX_VALUE)
     public int passiveIncomeAmount = 0;
 

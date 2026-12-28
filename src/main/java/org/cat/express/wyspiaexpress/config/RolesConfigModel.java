@@ -21,7 +21,6 @@ public class RolesConfigModel {
     === ROLE CONFIGURATION GUIDE ===
     Inside each role's 'basic' config, you can configure:
     - enableShop: Whether this role has access to the shop, as well as rendering the money hud
-    - passiveIncome: Whether this role gets passive income in HML
     - passiveIncomeAmount: Gold every 10 seconds in WyspiaExpress gamemodes. Set to 0 to disable
     - taskIncome: Gold received for completing a task, before modifier bonuses
     - items & itemAmount: Starting items and their quantities
