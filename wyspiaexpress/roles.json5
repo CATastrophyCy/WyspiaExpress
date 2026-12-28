@@ -497,7 +497,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;100;-1;TOOL",
-						"BLACKOUT;100;-1;TOOL",
+						//"BLACKOUT;100;-1;TOOL",
 						"NOTE;10;-1;TOOL"
 					],
 					"passiveIncomeAmount": 3,
@@ -554,7 +554,7 @@
 						"FAKE_REVOLVER;200;-1;TOOL",
 						"KNOCKOUT_DRUG;200;-1;POISON",
 						"MASTER_KEY;175;-1;TOOL",
-						"BLACKOUT;200;-1;TOOL",
+						//"BLACKOUT;200;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -584,7 +584,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -686,7 +686,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -760,7 +760,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;125;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -997,7 +997,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"ACID_BARREL;225;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1027,7 +1027,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;50;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1057,7 +1057,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;150;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1089,7 +1089,7 @@
 						"LOCKPICK;50;-1;TOOL",
 						"CROWBAR;25;-1;TOOL",
 						"BODY_BAG;150;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
@@ -1122,7 +1122,7 @@
 						"SMOKE_BOMB;100;-1;TOOL",
 						"LOCKPICK;50;-1;TOOL",
 						"ACID_BARREL;175;-1;TOOL",
-						"BLACKOUT;250;-1;TOOL",
+					//	"BLACKOUT;250;-1;TOOL",
 						"FIRECRACKER;5;-1;TOOL",
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
