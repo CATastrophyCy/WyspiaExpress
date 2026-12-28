@@ -8,7 +8,6 @@
 	/*  === ROLE CONFIGURATION GUIDE ===
 	    Inside each role's 'basic' config, you can configure:
 	    - enableShop: Whether this role has access to the shop, as well as rendering the money hud
-	    - passiveIncome: Whether this role gets passive income in HML
 	    - passiveIncomeAmount: Gold every 10 seconds in WyspiaExpress gamemodes. Set to 0 to disable
 	    - taskIncome: Gold received for completing a task, before modifier bonuses
 	    - items & itemAmount: Starting items and their quantities
@@ -53,7 +52,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": ["PILL", "CROWBAR", "KNOCKOUT_DRUG"],
@@ -96,7 +94,6 @@
 			"basic": {
 				"enableShop": true,
 				"shopEntries": [],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
 				"taskIncome": 0,
 				"items": [],
@@ -117,7 +114,6 @@
 					"NOTE;50;-1;TOOL",
 					"MEGAPHONE;50;-1;TOOL"
 				],
-				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
 				"taskIncome": 50,
 				"items": [
@@ -149,7 +145,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
 				"taskIncome": 15,
 				"items": [],
@@ -192,7 +187,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
 				"taskIncome": 15,
 				"items": [],
@@ -212,7 +206,6 @@
 				"shopEntries": [
 					"FUN_BOX;75;-1;TOOL"
 				],
-				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
 				"taskIncome": 50,
 				"items": [],
@@ -265,7 +258,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 3,
 				"taskIncome": 30,
 				"items": [],
@@ -301,7 +293,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 0,
 					"items": [],
@@ -330,7 +321,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
@@ -369,7 +359,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 0,
 					"items": [],
@@ -399,7 +388,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
@@ -430,7 +418,6 @@
 					"NOTE;10;-1;TOOL",
 					"MEGAPHONE;10;-1;TOOL"
 				],
-				"passiveIncome": true,
 				"passiveIncomeAmount": 5,
 				"taskIncome": 50,
 				"items": [],
@@ -462,7 +449,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -484,7 +470,6 @@
 					"NOTE;75;-1;TOOL",
 					"MEGAPHONE;75;-1;TOOL"
 				],
-				"passiveIncome": false,
 				"passiveIncomeAmount": 0,
 				"taskIncome": 50,
 				"items": [],
@@ -515,7 +500,6 @@
 						"BLACKOUT;100;-1;TOOL",
 						"NOTE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [
@@ -541,7 +525,6 @@
 				"basic": {
 					"enableShop": false,
 					"shopEntries": [],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -576,7 +559,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -607,7 +589,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 15,
 					"items": [],
@@ -631,7 +612,6 @@
 						"SENSE_DEAD;25;-1;TOOL",
 						"NOTE;50;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -649,7 +629,6 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": ["SMOKE_BOMB;50;-1;TOOL"],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
@@ -678,7 +657,6 @@
 						"CROWBAR;100;-1;TOOL",
 						"SMOKE_BOMB;125;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
@@ -713,7 +691,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [
@@ -752,7 +729,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -789,7 +765,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -813,7 +788,6 @@
 						"NOTE;75;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -836,7 +810,6 @@
 						"MEGAPHONE;50;-1;TOOL",
 						"BODY_BAG;75;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -857,7 +830,6 @@
 						"NOTE;50;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -875,7 +847,6 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -895,7 +866,6 @@
 					"shopEntries": [
 						"DEFENSE_VIAL;250;-1;POISON"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -918,7 +888,6 @@
 						"NOTE;50;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -943,7 +912,6 @@
 						"NOTE;15;-1;TOOL",
 						"MEGAPHONE;15;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
@@ -967,7 +935,6 @@
 						"SENSE_DEAD;25;-1;TOOL",
 						"BODY_BAG;100;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
@@ -999,7 +966,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 15,
 					"items": [],
@@ -1036,7 +1002,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -1067,7 +1032,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -1098,7 +1062,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -1131,7 +1094,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -1165,7 +1127,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 3,
 					"taskIncome": 15,
 					"items": [],
@@ -1186,7 +1147,6 @@
 						"NOTE;50;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -1204,7 +1164,6 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -1224,7 +1183,6 @@
 				"basic": {
 					"enableShop": true,
 					"shopEntries": [],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -1242,7 +1200,6 @@
 				"basic": {
 					"enableShop": false,
 					"shopEntries": [],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 0,
 					"items": [],
@@ -1264,7 +1221,6 @@
 						"NOTE;50;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -1291,7 +1247,6 @@
 						"NOTE;50;-1;TOOL",
 						"MEGAPHONE;50;-1;TOOL"
 					],
-					"passiveIncome": false,
 					"passiveIncomeAmount": 0,
 					"taskIncome": 50,
 					"items": [],
@@ -1315,7 +1270,6 @@
 						"COOKED_BEEF;35;-1;TOOL",
 						"NOTE;50;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -1343,7 +1297,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [],
@@ -1371,7 +1324,6 @@
 						"NOTE;10;-1;TOOL",
 						"MEGAPHONE;10;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 30,
 					"items": [
@@ -1410,7 +1362,6 @@
 						"CROWBAR;100;-1;TOOL",
 						"LOCKPICK;125;-1;TOOL"
 					],
-					"passiveIncome": true,
 					"passiveIncomeAmount": 5,
 					"taskIncome": 50,
 					"items": [
