@@ -2,7 +2,7 @@
 	// Enable role picking for killers
 	"enableRolePicking": true,
 	// Number of roles to pick
-	"pickRoles": 3,
+	"pickRoles": 2,
 	// Amount of time, in seconds before a random role is assigned instead
 	"randomRoleTime": 120,
 	/*  === ROLE CONFIGURATION GUIDE ===
