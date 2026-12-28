@@ -59,7 +59,7 @@
 				"minimumPlayerSpawn": 12,
 				"maximumPlayerSpawn": 99,
 				"playersPerAdditionalSpawn": 12,
-				"maximumSpawn": 3,
+				"maximumSpawn": 4,
 				"seePoison": true
 			},
 			// Coins received for killing your target
@@ -424,8 +424,8 @@
 				"itemAmount": [],
 				"minimumPlayerSpawn": 12,
 				"maximumPlayerSpawn": 99,
-				"playersPerAdditionalSpawn": 24,
-				"maximumSpawn": 2,
+				"playersPerAdditionalSpawn": 12,
+				"maximumSpawn": 3,
 				"seePoison": true
 			},
 			// Teleport cooldown, in seconds
@@ -1372,7 +1372,7 @@
 					],
 					"minimumPlayerSpawn": 12,
 					"maximumPlayerSpawn": 99,
-					"playersPerAdditionalSpawn": 24,
+					"playersPerAdditionalSpawn": 12,
 					"maximumSpawn": 3,
 					"seePoison": true
 				}
