@@ -62,8 +62,8 @@
 	HackerRefreshAbilityCooldownPrice: 600,
 	HackerRefreshPotionEffectPrice: 300,
 	// Hunter: modify price and cooldown of ability.
-	HunterAbilityPrice: 50,
-	HunterAbilityCooldown: 15,
+	HunterAbilityPrice: 75,
+	HunterAbilityCooldown: 60,
 	// Judge: modify price and cooldown of ability.
 	JudgeAbilityPrice: 150,
 	JudgeAbilityGlowing: 45,

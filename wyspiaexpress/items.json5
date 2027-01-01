@@ -9,6 +9,8 @@
 		"psychoModeCooldown": 300,
 		// Cooldown for BLACKOUT, in seconds
 		"blackOutCooldown": 210,
+		// Time after a blackout ends before any player can use BLACKOUT again, in seconds
+		"blackOutSharedCooldown": 210,
 		// Cooldown for POWER_RESTORE, in seconds
 		"powerRestoreCooldown": 240,
 		// Configuration for LOVERS_PHONE
@@ -47,6 +49,40 @@
 			"duration": 90,
 			// Reporting sound volume
 			"volume": 0.5
+		},
+		// Configuration for MAGNIFYING_GLASS
+		"magnifyingGlassConfig": {
+			// Basic item configuration
+			"basic": {
+				"renderItemOnHand": false,
+				"canPunchPlayers": false,
+				"dropOnDeath": false
+			},
+			// Show the name, role and age of a corpse
+			"inspectCorpse": true,
+			// Cooldown after inspecting a corpse, in seconds
+			"corpseCooldown": 60,
+			// Tell whether a food or drink tray has been dosed
+			"inspectTray": true,
+			// Cooldown after inspecting a tray, in seconds
+			"trayCooldown": 90,
+			// Tell whether a bed has a scorpion
+			"inspectBed": true,
+			// Cooldown after inspecting a bed, in seconds
+			"bedCooldown": 90,
+			// Show the round timer and cap when sneaking and using the item
+			"inspectTime": true,
+			// Cooldown after checking the round timer, in seconds
+			"timeCooldown": 45
+		},
+		// Configuration for NOTEBOOK
+		"notebookConfig": {
+			// Basic item configuration
+			"basic": {
+				"renderItemOnHand": false,
+				"canPunchPlayers": false,
+				"dropOnDeath": false
+			}
 		},
 		// Configuration for TAPE
 		"tapeConfig": {

@@ -21,10 +21,11 @@
 		"items": [
 			"wathe:key", "wathe:letter", "wyspiaexpress:fake_revolver", "noellesroles:fake_knife","wathe:knife", "wathe:lockpick",
 			"wathe:scorpion", "wathe:poison_vial", "noellesroles:delusion_vial", "wathe:body_bag",
-			"wyspiaexpress:megaphone", "wathe:note", "wathe:firecracker", "wyspiaexpress:tape", "starexpress:tape",
+			"wyspiaexpress:megaphone", "wyspiaexpress:notebook", "wathe:note", "wathe:firecracker", "wyspiaexpress:tape", "starexpress:tape",
 			"kinswathe:knockout_drug", "kinswathe:hunting_knife", "kinswathe:blowgun", "kinswathe:poison_injector",
 			"wathe:crowbar", "kinswathe:medical_kit", "kinswathe:capture_device", "kinswathe:pan", "kinswathe:dream_imprint",
 			"wyspiaexpress:smoke_bomb", "kinswathe:wrench",
+			"kinswathe:sulfuric_acid_barrel", "wyspiaexpress:villain_revolver", "wyspiaexpress:delusion_scorpion",
 			"minecraft:white_carpet", "minecraft:orange_carpet", "minecraft:magenta_carpet", "minecraft:light_blue_carpet",
 			"minecraft:yellow_carpet", "minecraft:lime_carpet", "minecraft:pink_carpet", "minecraft:gray_carpet",
 			"minecraft:light_gray_carpet", "minecraft:cyan_carpet", "minecraft:purple_carpet", "minecraft:blue_carpet",
@@ -50,7 +51,7 @@
 		// Enable infinite psycho shield, slow and time loss from hits. Duration and cooldowns always apply
 		"rework": true,
 		// Psycho duration, in seconds
-		"duration": 60,
+		"duration": 55,
 		// Blocked hits before the slow and duration penalties start
 		"freeHits": 0,
 		// Movement slow per hit after the free hits. 0.15 = 15%

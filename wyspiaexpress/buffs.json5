@@ -1,0 +1,387 @@
+{
+    // Let Random Buff appear in the true neutral draft.
+    enabled: true,
+
+    timedOffers: true,
+    firstOfferSeconds: 50,
+    extraSecondsPerOffer: 25,
+    maximumDelaySeconds: 150,
+
+    buyOffers: true,
+    firstOfferPrice: 150,
+    extraPricePerOffer: 25,
+    purchaseCooldownSeconds: 120,
+    refreshOffers: true,
+    refreshPrice: 0,
+    refreshesPerOffer: 1,
+    refreshOrigins: false,
+
+    // Relative weights. Zero disables a rarity.
+    rarity: {
+        common: 60,
+        uncommon: 20,
+        rare: 5,
+        epic: 1
+    },
+    gAbilitySlots: 1,
+    inventoryAbilitySlots: 2,
+    // Maximum coin per Avaricious perk payout. Set to -1 for no limit
+    avariciousMaxPayout: 60,
+    // Buff IDs skipped when everyone plays the same role
+    sameRoleDisabledBuffs: ["dreamer"],
+    groupLimits: {
+        g_abilities: 1,
+        inventory_abilities: 2
+    },
+
+    // Each entry needs a name. Pool is ORIGIN, BUFF or BOTH.
+    // Set buffRarity to use a different rarity in regular offers.
+    // Rarity is COMMON, UNCOMMON, RARE or EPIC.
+    // Use weight, minimumRoundSeconds and maxRank to control how often it can show up.
+    // Group limits default to one. Requires and incompatibleWith contain other buff IDs.
+    // Each effect has a type and value. Item, instinct and passive effects also use amount.
+    // GIVE_ITEM uses an item ID and a count. SHOP_ITEM uses ITEM;PRICE;LIMIT;TYPE.
+    // INSTINCT uses an RGB hex strinAnd a range in blocks.
+    // G_ABILITY and INVENTORY_ABILITY use a registered ability ID and cooldownSeconds (0 for no cooldown).
+    // Set cost and reward in coins. Set durationSeconds for Phantom or Judge and delaySeconds for Recaller.
+    // PASSIVE uses a mechanic ID and an amount per rank.
+    // Icon is an item ID, or a texture path ending in .png such as a guidebook illustration. Without one, a buff gets the default icon.
+    // Description colors: §b for item grants, §6 for shop items and prices, §c for ability and effect keywords, §e for rewards and stat boosts. End colored text with §r.
+    entries: {
+        // Origins
+        vigilante: {
+            name: "Vigilante",
+            description: "Gain a §bRevolver§r. Unlock §6Revolver (300)§r.",
+            icon: "wathe:revolver",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "GIVE_ITEM", "value": "wathe:revolver", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "REVOLVER;300;-1;WEAPON", "amount": 1}
+            ]
+        },
+        locksmith: {
+            name: "Locksmith",
+            description: "Gain a §bLockpick§r. Unlock §6Lockpick (75)§r and §6Wrench (50)§r.",
+            icon: "wathe:lockpick",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "GIVE_ITEM", "value": "wathe:lockpick", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "LOCKPICK;75;-1;TOOL"},
+                {"type": "SHOP_ITEM", "value": "WRENCH;50;-1;TOOL"},
+            ]
+        },
+        cook: {
+            name: "Cook",
+            description: "Unlock §6Pan (150)§r and §6free food§r. Passively highlight §cplayers who recently ate§r.",
+            icon: "kinswathe:pan",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "PAN;150;-1;TOOL"},
+                {"type": "SHOP_ITEM", "value": "COOKED_BEEF;0;-1;TOOL"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:cook_instinct", "amount": 1},
+            ]
+        },
+        gambler: {
+            name: "Gambler",
+            description: "Unlock §6Fun Box (40)§r.",
+            icon: "wyspiaexpress:textures/guidebook/roles/gambler.png",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "FUN_BOX;40;-1;TOOL"},
+            ]
+        },
+        poisoner: {
+            name: "Poisoner",
+            description: "Unlock §6Scorpion (30)§r and §6Poison Vial (60)§r. Passively see §cplayers you poisoned§r in red.",
+            icon: "wathe:poison_vial",
+            pool: "BOTH",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:poisoned_instinct", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "SCORPION;30;-1;POISON"},
+                {"type": "SHOP_ITEM", "value": "POISON_VIAL;60;-1;POISON"},
+            ]
+        },
+        trapper: {
+            name: "Trapper",
+            description: "Unlock §6Capture Device (35)§r and see §call placed capture device§r.",
+            icon: "kinswathe:capture_device",
+            pool: "BOTH",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "CAPTURE_DEVICE;35;-1;TOOL"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:trapper_vision", "amount": 1},
+            ]
+        },
+        recaller: {
+            name: "Recaller",
+            description: "Ability: §cmark a spot to teleport back§r. There is a §c2s stun§r before teleporting. 30s cooldown.",
+            icon: "minecraft:ender_pearl",
+            pool: "BOTH",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "G_ABILITY", "value": "wyspiaexpress:recall", "cooldownSeconds": 30, "delaySeconds": 2},
+            ]
+        },
+        vulture: {
+            name: "Vulture",
+            description: "Ability: §ceat bodies§r to earn §e50 coins§r. Eating briefly slows you and makes noise. 30s cooldown. Instinct will highlight §cuneaten bodies§r.",
+            icon: "minecraft:bone",
+            pool: "BOTH",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "G_ABILITY", "value": "wyspiaexpress:vulture", "cooldownSeconds": 30, "reward": 50},
+                {"type": "PASSIVE", "value": "wyspiaexpress:vulture_instinct", "amount": 1},
+            ]
+        },
+        dreamer: {
+            name: "Dreamer",
+            description: "Unlock §6Delusion Vial (15)§r and §6Delusion Scorpion (15)§r. Earn §e40 coins§r when you delude another player. Passively see §cplayers you deluded§r in pink.",
+            icon: "noellesroles:delusion_vial",
+            pool: "BOTH",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:deluded_instinct", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "DELUSION_VIAL;15;-1;POISON"},
+                {"type": "SHOP_ITEM", "value": "DELUSION_SCORPION;15;-1;POISON"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:delusion_reward", "amount": 40},
+            ]
+        },
+        avaricious: {
+            name: "Avaricious",
+            description: "Earn §e15 coins§r per nearby player each minute, up to §e60 coins§r per payout.",
+            icon: "minecraft:gold_ingot",
+            pool: "BOTH",
+            rarity: "RARE",
+            buffRarity: "UNCOMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:avaricious_income", "amount": 15},
+            ]
+        },
+        phantom: {
+            name: "Phantom",
+            description: "Ability: turn §cinvisible§r for 30s. 150s cooldown.",
+            icon: "minecraft:phantom_membrane",
+            pool: "BOTH",
+            rarity: "RARE",
+            effects: [
+                {"type": "G_ABILITY", "value": "wyspiaexpress:phantom", "cooldownSeconds": 150, "durationSeconds": 30},
+            ]
+        },
+        judge: {
+            name: "Judge",
+            description: "Inventory ability: summon a lighting to make a player §cglow§r for 45s. No cost. 30s cooldown.",
+            icon: "minecraft:lightning_rod",
+            pool: "BOTH",
+            rarity: "RARE",
+            effects: [
+                {"type": "INVENTORY_ABILITY", "value": "wyspiaexpress:judge", "cooldownSeconds": 30, "durationSeconds": 45},
+            ]
+        },
+        creature_of_the_night: {
+            name: "Creature of the Night!",
+            description: "Gain §cnight vision§r and unlock §6free Blackout§r.",
+            icon: "wathe:blackout",
+            pool: "BOTH",
+            rarity: "EPIC",
+            buffRarity: "RARE",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:night_vision", "amount": 1},
+                {"type": "PASSIVE", "value": "wyspiaexpress:see_blackout_timer", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "BLACKOUT;0;-1;TOOL"},
+            ]
+        },
+        patient_0: {
+            name: "Patient 0",
+            description: "Unlock §6Pill (300)§r.",
+            icon: "kinswathe:pill",
+            pool: "BOTH",
+            rarity: "EPIC",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "PILL;300;-1;TOOL"},
+            ]
+        },
+
+        // Regular buffs
+        bartender: {
+            name: "Bartender",
+            description: "Unlock §6free drink§r and gain §cBartender’s passive Instinct§r.",
+            icon: "wyspiaexpress:textures/guidebook/roles/bartender.png",
+            rarity: "COMMON",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "MARTINI;0;-1;TOOL"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:bartender_instinct", "amount": 1},
+            ]
+        },
+        taskmaster: {
+            name: "Taskmaster",
+            description: "Earn §e25 extra coins§r per task.",
+            icon: "minecraft:writable_book",
+            rarity: "COMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:task_income", "amount": 25},
+            ]
+        },
+        magnate: {
+            name: "Magnate",
+            description: "Gain §e5 extra passive coins§r every 10 seconds.",
+            icon: "minecraft:gold_nugget",
+            rarity: "COMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:passive_income", "amount": 5},
+            ]
+        },
+        athlete: {
+            name: "Athlete",
+            description: "Gain §e15 seconds§r extra maximum stamina.",
+            icon: "minecraft:leather_boots",
+            rarity: "COMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:stamina_seconds", "amount": 15},
+            ]
+        },
+        muzzler: {
+            name: "Muzzler",
+            description: "Gain §b4 Tapes§r and unlock §6Tape (25)§r. Earn §e10 coins every 10 seconds§r per §cmuzzled civilian§r.",
+            icon: "wyspiaexpress:tape",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "GIVE_ITEM", "value": "wyspiaexpress:tape", "amount": 4},
+                {"type": "SHOP_ITEM", "value": "TAPE;25;-1;TOOL"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:muzzled_player_income", "amount": 10},
+            ]
+        },
+        morphling: {
+            name: "Morphling",
+            description: "Inventory ability: §ccopy another player’s appearance§r. No cooldown or duration limit.",
+            icon: "wyspiaexpress:textures/guidebook/roles/morphling.png",
+            pool: "BOTH",
+            rarity: "COMMON",
+            effects: [
+                {"type": "INVENTORY_ABILITY", "value": "wyspiaexpress:morphling", "cooldownSeconds": 0},
+            ]
+        },
+        kidnapper: {
+            name: "Kidnapper",
+            description: "Gain a §bKnockout Drug§r and unlock §6Knockout Drug (75)§r.",
+            icon: "kinswathe:knockout_drug",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "GIVE_ITEM", "value": "kinswathe:knockout_drug", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "KNOCKOUT_DRUG;75;-1;TOOL"},
+            ]
+        },
+        real_robot: {
+            name: "Real Robot",
+            description: "Become §cimmune to cold and poison§r.",
+            icon: "wyspiaexpress:textures/guidebook/roles/robot.png",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:cold_immunity", "amount": 1},
+                {"type": "PASSIVE", "value": "wyspiaexpress:poison_immunity", "amount": 1},
+            ]
+        },
+        protected: {
+            name: "Protected",
+            description: "Gain a §bPill§r.",
+            icon: "kinswathe:pill",
+            rarity: "UNCOMMON",
+            incompatibleWith: ["patient_0"],
+            effects: [
+                {"type": "GIVE_ITEM", "value": "kinswathe:pill", "amount": 1},
+            ]
+        },
+        bodymaker: {
+            name: "Bodymaker",
+            description: "Inventory ability: §ccreate a fake corpse§r to earn §e30 coins§r. 60s cooldown.",
+            icon: "minecraft:skeleton_skull",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "INVENTORY_ABILITY", "value": "wyspiaexpress:bodymaker", "cooldownSeconds": 60, "reward": 30},
+            ]
+        },
+        cleaner: {
+            name: "Cleaner",
+            description: "Gain a §bSulfuric Acid Barrel§r. Earn §e30 coins§r when you §cdissolve a corpse§r with it.",
+            icon: "kinswathe:sulfuric_acid_barrel",
+            rarity: "UNCOMMON",
+            incompatibleWith: ["bodymaker"],
+            effects: [
+                {"type": "GIVE_ITEM", "value": "kinswathe:sulfuric_acid_barrel", "amount": 1},
+                {"type": "PASSIVE", "value": "wyspiaexpress:body_cleanup_reward", "amount": 30},
+            ]
+        },
+        hunter: {
+            name: "Hunter",
+            description: "Unlock §6Hunting Knife (150)§r.",
+            icon: "kinswathe:hunting_knife",
+            rarity: "UNCOMMON",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "HUNTING_KNIFE;150;-1;WEAPON"},
+            ]
+        },
+        drugmaker: {
+            name: "Drugmaker",
+            description: "Unlock §6Poison Injector (125)§r and §6Blowgun (200)§r. Earn §e30 coins§r when you first poison another player. Passively see §cplayers you poisoned§r in red.",
+            icon: "kinswathe:poison_injector",
+            rarity: "RARE",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:poisoned_instinct", "amount": 1},
+                {"type": "SHOP_ITEM", "value": "POISON_INJECTOR;125;-1;POISON"},
+                {"type": "SHOP_ITEM", "value": "BLOWGUN;200;-1;WEAPON"},
+                {"type": "PASSIVE", "value": "wyspiaexpress:poison_reward", "amount": 30},
+            ]
+        },
+        psychopath: {
+            name: "Psychopath",
+            description: "Unlock §6Psycho Mode (400)§r.",
+            icon: "wathe:psycho_mode",
+            rarity: "RARE",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "PSYCHO_MODE;400;-1;WEAPON"},
+            ]
+        },
+        bomber: {
+            name: "Bomber",
+            description: "Unlock §6Grenade (350)§r and §6Smoke Bomb (50)§r.",
+            icon: "wathe:grenade",
+            rarity: "RARE",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "GRENADE;350;-1;WEAPON"},
+                {"type": "SHOP_ITEM", "value": "SMOKE_BOMB;50;-1;TOOL"},
+            ]
+        },
+        weapon_master: {
+            name: "Weapon Master",
+            description: "Ability: §crefresh weapon cooldowns§r for §650 coins§r. 60s cooldown.",
+            icon: "kinswathe:icon_weapon_cooldown_refresh",
+            rarity: "RARE",
+            effects: [
+                {"type": "G_ABILITY", "value": "wyspiaexpress:weapon_master", "cooldownSeconds": 60, "cost": 50},
+            ]
+        },
+        villain: {
+            name: "Villain",
+            description: "Unlock §6Villain’s Revolver (300)§r.",
+            icon: "wyspiaexpress:textures/guidebook/roles/licence_villian.png",
+            rarity: "EPIC",
+            effects: [
+                {"type": "SHOP_ITEM", "value": "VILLAIN_REVOLVER;300;-1;WEAPON"},
+            ]
+        },
+        invisible: {
+            name: "Invisible",
+            description: "You are §cinvisible to other players’ Instinct§r. §cJudge§r cannot mark you.",
+            icon: "minecraft:ender_eye",
+            rarity: "EPIC",
+            effects: [
+                {"type": "PASSIVE", "value": "wyspiaexpress:invisible_to_instinct", "amount": 1},
+            ]
+        },
+    }
+}
